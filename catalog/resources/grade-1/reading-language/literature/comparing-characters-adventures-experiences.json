@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "id": "comparing-characters-adventures-experiences",
+  "status": "published",
+  "routing": {
+    "slug": "comparing-characters-adventures-experiences",
+    "aliases": []
+  },
+  "publication": {
+    "publishedAt": "2026-11-25",
+    "updatedAt": "2026-11-25"
+  },
+  "title": "Comparing Characters' Adventures and Experiences",
+  "description": "Compare how two story characters feel, respond to help, and experience similar and different events through picture-supported reading activities.",
+  "learningFocus": [
+    "Compare and contrast the adventures and experiences of characters in stories (RL.1.9)."
+  ],
+  "adultGuidance": "Comparing two characters helps your child see how stories can be alike and different. Read both stories with your child and talk about the pictures. Ask how Maya and Theo felt, what helped them, and what was different. Then let your child tell you one way they are alike and one way they are different.",
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "reading-language",
+    "topic": "literature",
+    "skills": [
+      "comparing-characters"
+    ]
+  },
+  "keywords": [
+    "comparing characters worksheets",
+    "Grade 1 literature worksheets",
+    "character adventures and experiences",
+    "compare and contrast characters",
+    "RL.1.9 worksheets"
+  ],
+  "pages": [
+    {"label": "Two Adventures"},
+    {"label": "How Are They Alike?"},
+    {"label": "How Are They Different?"},
+    {"label": "Alike and Different"},
+    {"label": "Tell About Both"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/reading/comparing-characters-adventures-experiences/comparing-characters-adventures-experiences.pdf",
+    "answerKeyPdf": "worksheets/grade-1/reading/comparing-characters-adventures-experiences/comparing-characters-adventures-experiences-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/reading/comparing-characters-adventures-experiences/comparing-characters-adventures-experiences",
+    "previewDirectory": "thumbnails/grade-1/reading/literature/comparing-characters-adventures-experiences",
+    "preview": {
+      "width": 1224,
+      "height": 1584,
+      "dpi": 144,
+      "format": "png"
+    }
+  },
+  "seo": {
+    "title": "Comparing Characters Worksheets | Grade 1",
+    "description": "Five free Grade 1 worksheets for comparing characters' adventures and experiences with picture-supported stories and activities."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/comparing-characters-adventures-experiences.json",
+    "generatorConfig": null
+  },
+  "ordering": {
+    "catalog": 159,
+    "withinTopic": 1
+  },
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=comparing-characters-adventures-experiences",
+    "backHref": "topic.html?grade=Grade%201&subject=Reading%20%26%20Language&topic=Literature",
+    "backLabel": "Back to Literature"
+  }
+}

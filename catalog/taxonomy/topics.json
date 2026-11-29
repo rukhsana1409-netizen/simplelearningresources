@@ -357,18 +357,25 @@
     "order": 7
   },
   {
+    "id": "literature",
+    "label": "Literature",
+    "grade": "grade-1",
+    "subject": "reading-language",
+    "order": 8
+  },
+  {
     "id": "informational-reading",
     "label": "Informational Reading",
     "grade": "grade-1",
     "subject": "reading-language",
-    "order": 8
+    "order": 9
   },
   {
     "id": "writing",
     "label": "Writing",
     "grade": "grade-1",
     "subject": "reading-language",
-    "order": 9
+    "order": 10
   },
   {
     "id": "advanced-phonics",

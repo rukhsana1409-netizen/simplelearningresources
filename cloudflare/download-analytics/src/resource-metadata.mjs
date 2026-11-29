@@ -2310,5 +2310,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Mine, Yours, His, Hers, Ours, Theirs",
       "Someone, Anyone, Everyone, Everything"
     ]
+  },
+  "comparing-characters-adventures-experiences": {
+    "title": "Comparing Characters' Adventures and Experiences",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "reading-language",
+      "topic": "literature"
+    },
+    "pages": [
+      "Two Adventures",
+      "How Are They Alike?",
+      "How Are They Different?",
+      "Alike and Different",
+      "Tell About Both"
+    ]
   }
 });
