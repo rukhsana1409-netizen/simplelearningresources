@@ -2339,5 +2339,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Which Book Is It From?",
       "Which Book Would You Pick?"
     ]
+  },
+  "ask-and-speak-up-at-school": {
+    "title": "Ask and Speak Up at School",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "communication-life-skills",
+      "topic": "self-advocacy-and-safety"
+    },
+    "pages": [
+      "Ask a Question to Learn",
+      "Say It Is Hard and Ask for Help",
+      "Ask for a Break",
+      "Tell the Right Adult",
+      "Now I Can Say It"
+    ]
   }
 });

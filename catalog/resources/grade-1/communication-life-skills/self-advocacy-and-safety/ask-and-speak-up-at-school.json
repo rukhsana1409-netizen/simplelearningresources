@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "id": "ask-and-speak-up-at-school",
+  "status": "published",
+  "routing": {
+    "slug": "ask-and-speak-up-at-school",
+    "aliases": []
+  },
+  "publication": {
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01"
+  },
+  "title": "Ask and Speak Up at School",
+  "description": "Practice asking questions, requesting help or a break, choosing a trusted adult, and clearly sharing what is needed at school.",
+  "learningFocus": [
+    "Ask questions to clear up confusion about topics and texts under discussion (SL.1.1(c)).",
+    "Ask and answer questions about what a speaker says to gather information or clarify something not understood (SL.1.3)."
+  ],
+  "adultGuidance": "Speaking up helps your child get help and learn more. Help your child use the whole sentence, in speech, gestures, pictures, or AAC, not just one word. Point to the picture and ask who can help. Let your child practice the words first. Then let your child try the words at school when they need help.",
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "communication-life-skills",
+    "topic": "self-advocacy-and-safety",
+    "skills": [
+      "ask-and-speak-up-at-school"
+    ]
+  },
+  "keywords": [
+    "Grade 1 self advocacy worksheets",
+    "asking for help at school",
+    "speaking up at school worksheets",
+    "school communication skills",
+    "SL.1.3 worksheets"
+  ],
+  "pages": [
+    {"label": "Ask a Question to Learn"},
+    {"label": "Say It Is Hard and Ask for Help"},
+    {"label": "Ask for a Break"},
+    {"label": "Tell the Right Adult"},
+    {"label": "Now I Can Say It"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/communication/ask-and-speak-up-at-school/ask-and-speak-up-at-school.pdf",
+    "answerKeyPdf": "worksheets/grade-1/communication/ask-and-speak-up-at-school/ask-and-speak-up-at-school-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/communication/ask-and-speak-up-at-school/ask-and-speak-up-at-school",
+    "previewDirectory": "thumbnails/grade-1/communication/self-advocacy-and-safety/ask-and-speak-up-at-school",
+    "preview": {
+      "width": 1224,
+      "height": 1584,
+      "dpi": 144,
+      "format": "png"
+    }
+  },
+  "seo": {
+    "title": "Ask for Help at School Worksheets | Grade 1",
+    "description": "Five free Grade 1 worksheets for asking questions, requesting help or a break, and speaking to trusted adults at school."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/ask-and-speak-up-at-school.json",
+    "generatorConfig": null
+  },
+  "ordering": {
+    "catalog": 161,
+    "withinTopic": 1
+  },
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=ask-and-speak-up-at-school",
+    "backHref": "topic.html?grade=Grade%201&subject=Communication%20%26%20Life%20Skills&topic=Self-Advocacy%20%26%20Safety",
+    "backLabel": "Back to Self-Advocacy & Safety"
+  }
+}

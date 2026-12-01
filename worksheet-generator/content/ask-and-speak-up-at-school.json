@@ -1,0 +1,14 @@
+{
+  "title": "Ask and Speak Up at School",
+  "grade": "Grade 1",
+  "subject": "Communication & Life Skills",
+  "filename": "ask-and-speak-up-at-school.pdf",
+  "answer_key_pdf": "worksheets/grade-1/communication/ask-and-speak-up-at-school/ask-and-speak-up-at-school-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "ask-and-speak-up-at-school",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/communication/ask-and-speak-up-at-school/ask-and-speak-up-at-school",
+    "preview_directory": "thumbnails/grade-1/communication/self-advocacy-and-safety/ask-and-speak-up-at-school",
+    "preview_dpi": 144
+  }
+}
