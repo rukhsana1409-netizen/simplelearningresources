@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "id": "story-book-or-information-book",
+  "status": "published",
+  "routing": {
+    "slug": "story-book-or-information-book",
+    "aliases": []
+  },
+  "publication": {
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28"
+  },
+  "title": "Story Book or Information Book?",
+  "description": "Learn how story books and information books are different by sorting covers, reading short examples, and choosing books for different purposes.",
+  "learningFocus": [
+    "Explain major differences between books that tell stories and books that give information (RL.1.5)."
+  ],
+  "adultGuidance": "Some books tell stories and some teach facts. Help your child ask: does it tell about characters and what happens to them, or teach facts about a topic? Stories can be real-life or make-believe. Point to the characters in a story book and the real things in an information book. Then let your child sort a book of their own.",
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "reading-language",
+    "topic": "literature",
+    "skills": [
+      "book-types"
+    ]
+  },
+  "keywords": [
+    "story book or information book worksheets",
+    "Grade 1 literature worksheets",
+    "story books and information books",
+    "fiction and nonfiction book types",
+    "RL.1.5 worksheets"
+  ],
+  "pages": [
+    {"label": "Meet the Two Kinds"},
+    {"label": "Sort the Books"},
+    {"label": "Which Book Is It From?"},
+    {"label": "Which Book Would You Pick?"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/reading/story-book-or-information-book/story-book-or-information-book.pdf",
+    "answerKeyPdf": "worksheets/grade-1/reading/story-book-or-information-book/story-book-or-information-book-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/reading/story-book-or-information-book/story-book-or-information-book",
+    "previewDirectory": "thumbnails/grade-1/reading/literature/story-book-or-information-book",
+    "preview": {
+      "width": 1224,
+      "height": 1584,
+      "dpi": 144,
+      "format": "png"
+    }
+  },
+  "seo": {
+    "title": "Story or Information Book Worksheets | Grade 1",
+    "description": "Four free Grade 1 worksheets for identifying story books and information books through covers, short texts, and reading purposes."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/story-book-or-information-book.json",
+    "generatorConfig": null
+  },
+  "ordering": {
+    "catalog": 160,
+    "withinTopic": 2
+  },
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=story-book-or-information-book",
+    "backHref": "topic.html?grade=Grade%201&subject=Reading%20%26%20Language&topic=Literature",
+    "backLabel": "Back to Literature"
+  }
+}

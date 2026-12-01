@@ -1,0 +1,14 @@
+{
+  "title": "Story Book or Information Book?",
+  "grade": "Grade 1",
+  "subject": "Reading & Language",
+  "filename": "story-book-or-information-book.pdf",
+  "answer_key_pdf": "worksheets/grade-1/reading/story-book-or-information-book/story-book-or-information-book-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "story-book-or-information-book",
+    "expected_page_count": 4,
+    "page_pdf_directory": "worksheets/grade-1/reading/story-book-or-information-book/story-book-or-information-book",
+    "preview_directory": "thumbnails/grade-1/reading/literature/story-book-or-information-book",
+    "preview_dpi": 144
+  }
+}

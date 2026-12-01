@@ -2325,5 +2325,19 @@ export const RESOURCE_METADATA = Object.freeze({
       "Alike and Different",
       "Tell About Both"
     ]
+  },
+  "story-book-or-information-book": {
+    "title": "Story Book or Information Book?",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "reading-language",
+      "topic": "literature"
+    },
+    "pages": [
+      "Meet the Two Kinds",
+      "Sort the Books",
+      "Which Book Is It From?",
+      "Which Book Would You Pick?"
+    ]
   }
 });
