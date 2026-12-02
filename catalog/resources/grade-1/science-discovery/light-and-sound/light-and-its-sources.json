@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "light-and-its-sources",
+  "status": "published",
+  "routing": {"slug": "light-and-its-sources", "aliases": []},
+  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-02"},
+  "title": "Light and Its Sources",
+  "description": "A seven-page Grade 1 Science mini-textbook about light, natural and human-made light sources, reflection, and how light helps us see.",
+  "learningFocus": [
+    "Understand that light is a form of energy that helps us see.",
+    "Identify the Sun, stars, and fireflies as natural light sources.",
+    "Identify lamps, flashlights, and streetlights as human-made light sources.",
+    "Explain that we see an object when light reflects from it and reaches our eyes."
+  ],
+  "adultGuidance": "Read one or two pages at a time and pause to name light sources around you. On the reflection page, trace the arrows from the Sun to the ball and then to the eye. Ask your child to explain the diagram in their own words. Save the recap page for a quick review after reading.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["light-and-its-sources-practice"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["light-and-its-sources-book"]
+  },
+  "keywords": ["Grade 1 light mini textbook", "light sources for kids", "natural and human-made light", "how light helps us see", "light reflection Grade 1"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "What Is Light?"},
+    {"label": "What Is a Light Source?"},
+    {"label": "Natural Light Sources"},
+    {"label": "Human-Made Light Sources"},
+    {"label": "How Does Light Help Us See?"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Light and Its Sources Mini-Textbook | Grade 1 Science",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about light sources, reflection, and how light helps us see."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/light-and-its-sources.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 162, "withinTopic": 1},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=light-and-its-sources",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}

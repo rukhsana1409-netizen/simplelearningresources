@@ -192,7 +192,14 @@ def collect_resource_assets(repository_root: Path, config_path: Path) -> list[Up
                 Path(answer_key_pdf),
             )
         )
-    validate_assets(assets, expected_page_count=contract.expected_page_count)
+    validate_assets(
+        assets,
+        expected_page_count=contract.expected_page_count,
+        expected_preview_dimensions=(
+            round(8.5 * contract.preview_dpi),
+            11 * contract.preview_dpi,
+        ),
+    )
     return assets
 
 
@@ -223,7 +230,9 @@ def validate_unique_keys(assets: Iterable[UploadAsset]) -> None:
 
 
 def validate_assets(
-    assets: list[UploadAsset], expected_page_count: int | None = None
+    assets: list[UploadAsset],
+    expected_page_count: int | None = None,
+    expected_preview_dimensions: tuple[int, int] | None = None,
 ) -> None:
     if not assets:
         raise ValueError("Upload allowlist is empty.")
@@ -251,9 +260,18 @@ def validate_assets(
                     )
         elif asset.mime_type == "image/png":
             preview = pymupdf.Pixmap(asset.local_path)
-            if (preview.width, preview.height) != (1224, 1584):
+            dimensions = (preview.width, preview.height)
+            allowed_dimensions = (
+                {expected_preview_dimensions}
+                if expected_preview_dimensions is not None
+                else {(1224, 1584), (2550, 3300)}
+            )
+            if dimensions not in allowed_dimensions:
+                expected_label = " or ".join(
+                    f"{width}x{height}" for width, height in sorted(allowed_dimensions)
+                )
                 raise ValueError(
-                    f"Preview must be 1224x1584: {asset.local_path} is "
+                    f"Preview must be {expected_label}: {asset.local_path} is "
                     f"{preview.width}x{preview.height}"
                 )
         if asset.page_number is not None:

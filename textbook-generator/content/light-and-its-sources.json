@@ -1,0 +1,13 @@
+{
+  "title": "Light and Its Sources",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "light-and-its-sources.pdf",
+  "asset_output": {
+    "resource_id": "light-and-its-sources",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources",
+    "preview_directory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources",
+    "preview_dpi": 300
+  }
+}

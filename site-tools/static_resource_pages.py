@@ -165,7 +165,34 @@ def render_page(
     by_id = {item["id"]: item for item in resources}
     related = [by_id[resource_id] for resource_id in related_ids]
     page_count = len(resource["pages"])
-    complete_download_label = "Download Worksheet" if page_count == 1 else "Download Complete Pack"
+    resource_type = effective_resource_type(resource)
+    is_textbook = resource_type == "mini-textbook"
+    resource_type_label = (
+        "Science mini-textbook"
+        if is_textbook
+        else "Worksheet"
+        if resource_type == "worksheet"
+        else "Worksheet pack"
+    )
+    resource_type_detail = (
+        f'\n            <dt>Type</dt><dd>{escape(resource_type_label)}</dd>'
+        if is_textbook
+        else ""
+    )
+    context_topic_tags = (
+        f'<li>{escape(resource_type_label)}</li>\n          <li>{escape(labels["topic"])}</li>'
+        if is_textbook
+        else f'<li>{escape(labels["topic"])}</li>'
+    )
+    complete_download_label = (
+        "Download Full Book"
+        if is_textbook
+        else "Download Worksheet"
+        if page_count == 1
+        else "Download Complete Pack"
+    )
+    pages_heading = "Book pages" if is_textbook else "Worksheet pages"
+    page_gallery_label = "Book page previews" if is_textbook else "Worksheet page previews"
     bundle_url = _absolute_url(asset_origin, resource["assets"]["bundlePdf"])
     answer_key_action = ""
     if resource["assets"].get("answerKeyPdf"):
@@ -216,6 +243,9 @@ def render_page(
 
     page_gallery_class = "page-preview-gallery page-preview-gallery--large" if page_count > 8 else "page-preview-gallery"
     preview_intro = (
+        f"Preview and read each of the {page_count} book pages."
+        if is_textbook
+        else
         f"Browse all {page_count} pages. Preview or download each activity separately."
         if page_count > 8
         else f"Preview and download each of the {page_count} worksheet pages."
@@ -245,7 +275,7 @@ def render_page(
         <div class="review-approved-summary" data-review-summary hidden></div>
         <div class="review-list" data-review-list hidden></div>
         <form class="review-form" data-review-form novalidate>
-          <h3>Rate this worksheet pack</h3>
+          <h3>Rate this {"mini-textbook" if is_textbook else "worksheet pack"}</h3>
           <p class="review-form-intro">Your rating will be reviewed before it appears publicly.</p>
           <fieldset class="review-stars">
             <legend>Your rating <span aria-hidden="true">*</span></legend>
@@ -324,7 +354,7 @@ def render_page(
         <h1>{escape(resource['title'])}</h1>{review_title_markup}
         <p class="resource-page-summary">{escape(resource['description'])}</p>
         <ul class="resource-context-tags" aria-label="Resource details">
-          <li>{escape(labels['topic'])}</li>
+          {context_topic_tags}
           <li>{escape(', '.join(labels['skills']))}</li>
           <li>{page_count} {"page" if page_count == 1 else "pages"}</li>
         </ul>
@@ -332,10 +362,10 @@ def render_page(
       </header>
       <section class="resource-preview-section" aria-labelledby="pages-heading">
         <div class="resource-section-heading">
-          <h2 id="pages-heading">Worksheet pages</h2>
+          <h2 id="pages-heading">{pages_heading}</h2>
           <p>{preview_intro}</p>
         </div>
-        <div class="{page_gallery_class}" aria-label="Worksheet page previews">
+        <div class="{page_gallery_class}" aria-label="{page_gallery_label}">
 {chr(10).join(preview_cards)}
         </div>
       </section>{review_markup}
@@ -351,7 +381,7 @@ def render_page(
           <dl class="resource-details">
             <dt>Grade</dt><dd>{escape(labels['grade'])}</dd>
             <dt>Subject</dt><dd>{escape(labels['subject'])}</dd>
-            <dt>Topic</dt><dd>{escape(labels['topic'])}</dd>
+            <dt>Topic</dt><dd>{escape(labels['topic'])}</dd>{resource_type_detail}
             <dt>Skills</dt><dd>{escape(', '.join(labels['skills']))}</dd>
             <dt>Pages</dt><dd>{page_count}</dd>
           </dl>

@@ -423,7 +423,9 @@ def validate_catalog(
             _require_string(resource["adultGuidance"], "adultGuidance", resource_id)
         if "language" in resource and not LANGUAGE_PATTERN.fullmatch(resource["language"]):
             raise CatalogValidationError(f"{resource_id}: language must be a valid language tag")
-        if resource.get("resourceType", "worksheet") not in {"worksheet", "worksheet-pack"}:
+        if resource.get("resourceType", "worksheet") not in {
+            "worksheet", "worksheet-pack", "mini-textbook"
+        }:
             raise CatalogValidationError(f"{resource_id}: resourceType is unsupported")
         related_resources = resource.get("relatedResources")
         if related_resources is not None and (
@@ -508,9 +510,13 @@ def validate_catalog(
             assets.get("previewDirectory"), "assets.previewDirectory", resource_id
         )
         preview = assets.get("preview")
-        if preview != {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}:
+        valid_preview_contracts = (
+            {"width": 1224, "height": 1584, "dpi": 144, "format": "png"},
+            {"width": 2550, "height": 3300, "dpi": 300, "format": "png"},
+        )
+        if preview not in valid_preview_contracts:
             raise CatalogValidationError(
-                f"{resource_id}: preview contract must be 1224x1584, 144 DPI PNG"
+                f"{resource_id}: preview contract must be a supported US Letter PNG"
             )
 
         seo = resource.get("seo")

@@ -2354,5 +2354,37 @@ export const RESOURCE_METADATA = Object.freeze({
       "Tell the Right Adult",
       "Now I Can Say It"
     ]
+  },
+  "light-and-its-sources": {
+    "title": "Light and Its Sources",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "Cover",
+      "What Is Light?",
+      "What Is a Light Source?",
+      "Natural Light Sources",
+      "Human-Made Light Sources",
+      "How Does Light Help Us See?",
+      "Remember These Facts"
+    ]
+  },
+  "light-and-its-sources-practice": {
+    "title": "Light and Its Sources Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "What Gives Off Light?",
+      "Natural or Human-Made?",
+      "Light Helps Us See",
+      "Follow the Light",
+      "Show What You Know"
+    ]
   }
 });

@@ -929,5 +929,12 @@
     "grade": "kindergarten",
     "subject": "social-studies",
     "order": 4
+  },
+  {
+    "id": "light-and-sound",
+    "label": "Light & Sound",
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "order": 7
   }
 ]

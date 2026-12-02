@@ -61,7 +61,7 @@ class Step4TaxonomyNavigationTests(unittest.TestCase):
                 value = self.generated["topics"][keys[subject["id"]]].get(grade["id"], "")
                 actual = value.split("|") if value else []
                 self.assertEqual(actual, expected)
-        self.assertEqual(len(self.taxonomy["topics"]), 133)
+        self.assertEqual(len(self.taxonomy["topics"]), 134)
 
     def test_kindergarten_taxonomy_contains_only_populated_topics(self):
         resource_topics = {

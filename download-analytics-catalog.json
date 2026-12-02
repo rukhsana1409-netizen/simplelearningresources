@@ -1,6 +1,6 @@
 {
-  "version": "80e4db16981d8aa4",
-  "resourceCount": 160,
+  "version": "526dcaafc05fcf13",
+  "resourceCount": 162,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2355,6 +2355,38 @@
         "Ask for a Break",
         "Tell the Right Adult",
         "Now I Can Say It"
+      ]
+    },
+    "light-and-its-sources": {
+      "title": "Light and Its Sources",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "science-discovery",
+        "topic": "light-and-sound"
+      },
+      "pages": [
+        "Cover",
+        "What Is Light?",
+        "What Is a Light Source?",
+        "Natural Light Sources",
+        "Human-Made Light Sources",
+        "How Does Light Help Us See?",
+        "Remember These Facts"
+      ]
+    },
+    "light-and-its-sources-practice": {
+      "title": "Light and Its Sources Practice",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "science-discovery",
+        "topic": "light-and-sound"
+      },
+      "pages": [
+        "What Gives Off Light?",
+        "Natural or Human-Made?",
+        "Light Helps Us See",
+        "Follow the Light",
+        "Show What You Know"
       ]
     }
   }

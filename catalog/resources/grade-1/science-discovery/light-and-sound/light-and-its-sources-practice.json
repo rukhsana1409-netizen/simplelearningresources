@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "light-and-its-sources-practice",
+  "status": "published",
+  "routing": {"slug": "light-and-its-sources-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-02"},
+  "title": "Light and Its Sources Practice",
+  "description": "Practice identifying natural and human-made light sources, deciding when light makes seeing possible, and following reflected light.",
+  "learningFocus": [
+    "Identify objects that give off their own light.",
+    "Sort natural and human-made light sources.",
+    "Recognize that light must be present for us to see.",
+    "Trace how light travels from a source to an object and then to an eye.",
+    "Apply key ideas about light sources and reflection."
+  ],
+  "adultGuidance": "Read the Light and Its Sources book together first. Let your child point, circle, and draw, and talk about each picture together. Ask whether each thing makes its own light or only reflects light. Praise every good try, and help your child look around at home for a light source and something that reflects light.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["light-and-its-sources"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["light-and-its-sources-practice"]
+  },
+  "keywords": ["Grade 1 light worksheets", "light sources practice", "natural and human-made light", "light reflection worksheet", "how light helps us see worksheet"],
+  "pages": [
+    {"label": "What Gives Off Light?"},
+    {"label": "Natural or Human-Made?"},
+    {"label": "Light Helps Us See"},
+    {"label": "Follow the Light"},
+    {"label": "Show What You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Light and Its Sources Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets to identify light sources, explore reflection, and understand how light helps us see."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/light-and-its-sources-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 163, "withinTopic": 2},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=light-and-its-sources-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}
