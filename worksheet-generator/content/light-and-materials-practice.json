@@ -1,0 +1,14 @@
+{
+  "title": "Light and Materials Practice",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "light-and-materials-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "light-and-materials-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice",
+    "preview_directory": "thumbnails/grade-1/science/light-and-sound/light-and-materials-practice",
+    "preview_dpi": 300
+  }
+}

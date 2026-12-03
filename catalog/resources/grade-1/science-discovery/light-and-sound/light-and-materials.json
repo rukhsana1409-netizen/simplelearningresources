@@ -13,7 +13,7 @@
   ],
   "adultGuidance": "Read one or two pages at a time after reviewing Light and Its Sources. Pause at each diagram and trace what happens to the light. Ask your child whether familiar materials are transparent, translucent, or opaque. On the shadow page, point from the light source to the object and then to the shadow.",
   "resourceType": "mini-textbook",
-  "relatedResources": ["light-and-its-sources"],
+  "relatedResources": ["light-and-materials-practice", "light-and-its-sources"],
   "taxonomy": {
     "grade": "grade-1",
     "subject": "science-discovery",

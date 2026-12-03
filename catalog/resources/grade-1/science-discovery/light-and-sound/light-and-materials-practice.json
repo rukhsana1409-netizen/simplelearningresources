@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "light-and-materials-practice",
+  "status": "published",
+  "routing": {"slug": "light-and-materials-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "title": "Light and Materials Practice",
+  "description": "Five Grade 1 Science worksheets about transparent, translucent, and opaque materials, how light passes through materials, and how shadows form.",
+  "learningFocus": [
+    "Classify familiar materials as transparent, translucent, or opaque.",
+    "Compare how light passes through or is blocked by different materials.",
+    "Describe what can be seen through clear, blurry, and blocking materials.",
+    "Draw shadows extending away from a light source.",
+    "Apply key ideas about light and materials independently."
+  ],
+  "adultGuidance": "Talk about light and materials as you go through the day. Look through a window, a thin curtain, and a closed door. Ask what the child can see and why. When you are outside, look at shadows together and notice where they fall. Let the child try the flashlight activity and describe what happens in their own words.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["light-and-materials"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["light-and-materials-practice"]
+  },
+  "keywords": ["Grade 1 light worksheets", "transparent translucent opaque worksheets", "light and materials practice", "shadow worksheets Grade 1", "materials and light science"],
+  "pages": [
+    {"label": "Transparent, Translucent, or Opaque?"},
+    {"label": "What Can Light Pass Through?"},
+    {"label": "Can You See Through It?"},
+    {"label": "Light and Shadows"},
+    {"label": "Show What You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Light and Materials Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets about transparent, translucent, and opaque materials, light transmission, and shadows."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/light-and-materials-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 165, "withinTopic": 4},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=light-and-materials-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}

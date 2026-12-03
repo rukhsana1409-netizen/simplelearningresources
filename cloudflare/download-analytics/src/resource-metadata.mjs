@@ -2403,5 +2403,37 @@ export const RESOURCE_METADATA = Object.freeze({
       "How Do Shadows Form?",
       "Remember These Facts"
     ]
+  },
+  "light-and-materials-practice": {
+    "title": "Light and Materials Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "Transparent, Translucent, or Opaque?",
+      "What Can Light Pass Through?",
+      "Can You See Through It?",
+      "Light and Shadows",
+      "Show What You Know"
+    ]
+  },
+  "sound-and-vibrations": {
+    "title": "Sound and Vibrations",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "Cover",
+      "What Is Sound?",
+      "How Vibrations Make Sound",
+      "Vibrating Objects",
+      "How Sound Travels to Our Ears",
+      "Loud and Soft, High and Low",
+      "Remember These Facts"
+    ]
   }
 });

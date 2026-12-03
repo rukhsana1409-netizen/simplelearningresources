@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "sound-and-vibrations",
+  "status": "published",
+  "routing": {"slug": "sound-and-vibrations", "aliases": []},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "title": "Sound and Vibrations",
+  "description": "A seven-page Grade 1 Science mini-textbook about how vibrations make sound, how sound travels, and how sounds can be loud, soft, high, or low.",
+  "learningFocus": [
+    "Understand that sounds are made when objects vibrate.",
+    "Identify familiar objects that vibrate to make sounds.",
+    "Explain that sound travels through the air to our ears.",
+    "Compare loud and soft sounds and high and low sounds."
+  ],
+  "adultGuidance": "Read one or two pages at a time and pause to notice sounds around you. Invite your child to gently tap a drum, pluck a rubber band, or flick a ruler with adult help. Ask what is vibrating and how the sound changes. Use the final page to review the main ideas together.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["light-and-materials", "light-and-its-sources"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["sound-and-vibrations-book"]
+  },
+  "keywords": ["Grade 1 sound mini textbook", "sound and vibrations for kids", "how sound travels", "loud and soft sounds", "high and low sounds Grade 1"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "What Is Sound?"},
+    {"label": "How Vibrations Make Sound"},
+    {"label": "Vibrating Objects"},
+    {"label": "How Sound Travels to Our Ears"},
+    {"label": "Loud and Soft, High and Low"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Sound and Vibrations Mini-Textbook | Grade 1 Science",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about vibrations, how sound travels, and loud, soft, high, and low sounds."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/sound-and-vibrations.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 166, "withinTopic": 5},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=sound-and-vibrations",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}

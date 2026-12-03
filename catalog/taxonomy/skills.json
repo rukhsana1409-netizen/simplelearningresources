@@ -1230,5 +1230,21 @@
     "order": 3,
     "subject": "science-discovery",
     "topic": "light-and-sound"
+  },
+  {
+    "grade": "grade-1",
+    "id": "light-and-materials-practice",
+    "label": "Light and Materials: Practice",
+    "order": 4,
+    "subject": "science-discovery",
+    "topic": "light-and-sound"
+  },
+  {
+    "grade": "grade-1",
+    "id": "sound-and-vibrations-book",
+    "label": "Sound and Vibrations: Learn",
+    "order": 5,
+    "subject": "science-discovery",
+    "topic": "light-and-sound"
   }
 ]

@@ -54,16 +54,44 @@ class GradeOneLightResourcesTests(unittest.TestCase):
 
     def test_light_and_materials_uses_the_shared_textbook_reader(self):
         textbook = self.by_id["light-and-materials"]
+        practice = self.by_id["light-and-materials-practice"]
         self.assertEqual(textbook["ordering"]["catalog"], 164)
+        self.assertEqual(practice["ordering"]["catalog"], 165)
         self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(practice["resourceType"], "worksheet-pack")
+        self.assertEqual(textbook["relatedResources"][0], practice["id"])
+        self.assertEqual(practice["relatedResources"], [textbook["id"]])
         self.assertEqual(len(textbook["pages"]), 7)
         html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
         self.assertIn("Download Complete Book (PDF)", html)
         self.assertIn('body class="static-resource-page static-resource-page--textbook"', html)
         self.assertEqual(html.count('class="textbook-reader-page"'), 7)
         self.assertNotIn('class="page-download"', html)
-        self.assertIn("Light and Its Sources", html)
-        self.assertEqual(related_ids, ["light-and-its-sources"])
+        self.assertIn("Open Practice Worksheets", html)
+        self.assertIn("Light and Materials Practice", html)
+        self.assertEqual(related_ids, ["light-and-materials-practice", "light-and-its-sources"])
+
+    def test_light_and_materials_practice_links_back_to_book(self):
+        practice = self.by_id["light-and-materials-practice"]
+        html, related_ids = render_page(practice, self.resources, self.site, self.taxonomy)
+        self.assertIn("Download Complete Pack", html)
+        self.assertIn("Download Parent Guide", html)
+        self.assertIn("Light and Materials", html)
+        self.assertEqual(related_ids, ["light-and-materials"])
+
+    def test_sound_and_vibrations_uses_shared_textbook_reader(self):
+        textbook = self.by_id["sound-and-vibrations"]
+        self.assertEqual(textbook["ordering"]["catalog"], 166)
+        self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(len(textbook["pages"]), 7)
+        self.assertNotIn("answerKeyPdf", textbook["assets"])
+        html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
+        self.assertIn("Science mini-textbook", html)
+        self.assertIn("Download Complete Book (PDF)", html)
+        self.assertIn('class="textbook-reader" data-textbook-reader', html)
+        self.assertEqual(html.count('class="textbook-reader-page"'), 7)
+        self.assertNotIn('class="page-download"', html)
+        self.assertEqual(related_ids, ["light-and-materials", "light-and-its-sources"])
 
     def test_topic_listing_is_resource_type_aware(self):
         topic = (ROOT / "topic.html").read_text(encoding="utf-8")
@@ -133,6 +161,17 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         )
         self.assertEqual(materials["asset_output"]["expected_page_count"], 7)
         self.assertNotIn("answer_key_pdf", materials)
+
+        materials_practice = json.loads(
+            (ROOT / "worksheet-generator/content/light-and-materials-practice.json").read_text(encoding="utf-8")
+        )
+        sound = json.loads(
+            (ROOT / "textbook-generator/content/sound-and-vibrations.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(materials_practice["asset_output"]["expected_page_count"], 5)
+        self.assertTrue(materials_practice["answer_key_pdf"].endswith("-parent-guide.pdf"))
+        self.assertEqual(sound["asset_output"]["expected_page_count"], 7)
+        self.assertNotIn("answer_key_pdf", sound)
 
 
 if __name__ == "__main__":
