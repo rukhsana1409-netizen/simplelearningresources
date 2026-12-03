@@ -1,4 +1,5 @@
 import json
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -81,8 +82,13 @@ class GradeOneLightResourcesTests(unittest.TestCase):
 
     def test_sound_and_vibrations_uses_shared_textbook_reader(self):
         textbook = self.by_id["sound-and-vibrations"]
+        practice = self.by_id["sound-and-vibrations-practice"]
         self.assertEqual(textbook["ordering"]["catalog"], 166)
+        self.assertEqual(practice["ordering"]["catalog"], 167)
         self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(practice["resourceType"], "worksheet-pack")
+        self.assertEqual(textbook["relatedResources"][0], practice["id"])
+        self.assertEqual(practice["relatedResources"], [textbook["id"]])
         self.assertEqual(len(textbook["pages"]), 7)
         self.assertNotIn("answerKeyPdf", textbook["assets"])
         html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
@@ -91,7 +97,36 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn('class="textbook-reader" data-textbook-reader', html)
         self.assertEqual(html.count('class="textbook-reader-page"'), 7)
         self.assertNotIn('class="page-download"', html)
-        self.assertEqual(related_ids, ["light-and-materials", "light-and-its-sources"])
+        self.assertEqual(
+            related_ids,
+            ["sound-and-vibrations-practice", "light-and-materials", "light-and-its-sources"],
+        )
+
+    def test_sound_and_vibrations_practice_links_back_to_book(self):
+        practice = self.by_id["sound-and-vibrations-practice"]
+        html, related_ids = render_page(practice, self.resources, self.site, self.taxonomy)
+        self.assertIn("Download Complete Pack", html)
+        self.assertIn("Download Parent Guide", html)
+        self.assertIn("Sound and Vibrations", html)
+        self.assertEqual(related_ids, ["sound-and-vibrations"])
+
+    def test_corrected_light_and_materials_assets_are_locked(self):
+        expected = {
+            "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice.pdf": "aa36f2a1225450cc31aae3776606b73e781899ec98b28a0fb5f78b49cfe4fcc0",
+            "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-p2-what-can-light-pass-through.pdf": "97a85084715acc2ced019bc47b80628596ac6a4539fbcf1625e4b71b233796c5",
+            "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-parent-guide.pdf": "84045678e5cce8caddeba596075cccd1db199d7548b3402f5b44684943b05f45",
+            "worksheets/grade-1/science/light-and-materials-practice/preview-2.png": "818588e48c49ef24b99cc78c5eeb9234523a5e2d17afbf51fa2b9d1e055fde89",
+            "worksheets/grade-1/science/light-and-materials-practice/preview-guide.png": "6fe490c8671be0f49d99ff45de9801c1578b327930375db61258ff0f6e79d0b5",
+        }
+        for relative_path, expected_hash in expected.items():
+            actual_hash = hashlib.sha256((ROOT / relative_path).read_bytes()).hexdigest()
+            self.assertEqual(actual_hash, expected_hash, relative_path)
+
+        resource = self.by_id["light-and-materials-practice"]
+        self.assertTrue(resource["assets"]["bundlePdf"].endswith("-v2.pdf"))
+        self.assertTrue(resource["assets"]["answerKeyPdf"].endswith("-v2-parent-guide.pdf"))
+        self.assertTrue(resource["assets"]["pagePdfDirectory"].endswith("-v2"))
+        self.assertTrue(resource["assets"]["previewDirectory"].endswith("-v2"))
 
     def test_topic_listing_is_resource_type_aware(self):
         topic = (ROOT / "topic.html").read_text(encoding="utf-8")
@@ -168,10 +203,15 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         sound = json.loads(
             (ROOT / "textbook-generator/content/sound-and-vibrations.json").read_text(encoding="utf-8")
         )
+        sound_practice = json.loads(
+            (ROOT / "worksheet-generator/content/sound-and-vibrations-practice.json").read_text(encoding="utf-8")
+        )
         self.assertEqual(materials_practice["asset_output"]["expected_page_count"], 5)
         self.assertTrue(materials_practice["answer_key_pdf"].endswith("-parent-guide.pdf"))
         self.assertEqual(sound["asset_output"]["expected_page_count"], 7)
         self.assertNotIn("answer_key_pdf", sound)
+        self.assertEqual(sound_practice["asset_output"]["expected_page_count"], 5)
+        self.assertTrue(sound_practice["answer_key_pdf"].endswith("-parent-guide.pdf"))
 
 
 if __name__ == "__main__":

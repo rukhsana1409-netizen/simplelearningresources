@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "sound-and-vibrations-practice",
+  "status": "published",
+  "routing": {"slug": "sound-and-vibrations-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "title": "Sound and Vibrations Practice",
+  "description": "Five Grade 1 Science worksheets about objects that vibrate, how sound travels, and how sounds can be loud, soft, high, or low.",
+  "learningFocus": [
+    "Identify familiar objects that make sounds.",
+    "Match vibrating objects with actions that make them vibrate.",
+    "Show how sound travels through the air to our ears.",
+    "Compare loud and soft sounds and high and low sounds.",
+    "Apply key ideas about sound and vibrations independently."
+  ],
+  "adultGuidance": "Talk about sounds as you go through the day. Ask what makes each sound and what is vibrating. Listen for loud and soft sounds, and for high and low sounds. Let your child try the rubber band activity and describe what happens in their own words.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["sound-and-vibrations"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["sound-and-vibrations-practice"]
+  },
+  "keywords": ["Grade 1 sound worksheets", "sound and vibrations practice", "how sound travels worksheet", "loud and soft sounds", "high and low sounds Grade 1"],
+  "pages": [
+    {"label": "What Makes a Sound?"},
+    {"label": "What Vibrates to Make a Sound?"},
+    {"label": "How Does Sound Travel?"},
+    {"label": "Loud or Soft? High or Low?"},
+    {"label": "Show What You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/sound-and-vibrations-practice/sound-and-vibrations-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/sound-and-vibrations-practice/sound-and-vibrations-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/sound-and-vibrations-practice/sound-and-vibrations-practice",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Sound and Vibrations Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets about vibrating objects, how sound travels, and loud, soft, high, and low sounds."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/sound-and-vibrations-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 167, "withinTopic": 6},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=sound-and-vibrations-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}

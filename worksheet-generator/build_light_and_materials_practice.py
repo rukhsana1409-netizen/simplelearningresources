@@ -133,10 +133,11 @@ P1_ANSWERS = {
     "book": "opaque",
 }
 
-P2_INSTRUCTION = "Draw the light. Follow the dotted lines."
+P2_INSTRUCTION = "Trace the light paths. See what happens to the light."
 P2_LABELS = ["Most light passes through",
              "Light spreads out",
              "Light is blocked"]
+P2_MATERIALS = ["Clear Glass", "Frosted Glass", "Wood"]
 
 P3_INSTRUCTION = "Circle the words that tell what you see."
 # The same red ball in all three scenes. The word choices are
@@ -517,11 +518,11 @@ def build_p2_page(path):
     # a material panel in the middle. The child draws the
     # arrows along the faint dotted pathways.
     panels = [
-        ("window", "Most light passes through", 505),
-        ("frosted", "Light spreads out", 345),
-        ("wood", "Light is blocked", 185),
+        ("window", "Clear Glass", "Most light passes through", 505),
+        ("frosted", "Frosted Glass", "Light spreads out", 345),
+        ("wood", "Wood", "Light is blocked", 185),
     ]
-    for kind, label, cy in panels:
+    for kind, material, label, cy in panels:
         _sun(pdf, 95, cy, 26, rays=8, ray_len=12)
         _sun_label(pdf, 95, cy - 42)
         if kind == "window":
@@ -545,6 +546,12 @@ def build_p2_page(path):
             # To the board, and stopping there.
             for dy in (-28, 0, 28):
                 _dotted_path(pdf, 145, cy + dy, 250, cy + dy)
+        # Material label above the panel, centred over it.
+        _fit(material, "Helvetica-Bold", 13, 400,
+             "material label")
+        pdf.setFillColor(NAVY)
+        pdf.setFont("Helvetica-Bold", 13)
+        pdf.drawCentredString(305, cy + 62, material)
         _fit(label, "Helvetica-Bold", 13, 400, "panel label")
         pdf.setFillColor(NAVY)
         pdf.setFont("Helvetica-Bold", 13)
@@ -673,10 +680,11 @@ GUIDE_SECTIONS = [
         "Page 1: Ask your child to name each picture first. "
         "Then let your child draw a line from each picture "
         "to transparent, translucent, or opaque.",
-        "Page 2: Trace the dotted lines together first. Then "
-        "let your child draw the arrows: straight through "
-        "the clear window, spreading out after the frosted "
-        "glass, stopping at the board.",
+        "Page 2: Trace the light paths together first. Then "
+        "let your child trace the dotted lines and see what "
+        "happens to the light: straight through the Clear "
+        "Glass, spreading out after the Frosted Glass, "
+        "stopping at the Wood.",
         "Page 3: Talk about each picture first. Ask: Can you "
         "see the ball? Is it clear, blurry, or gone? Then "
         "let your child circle the word.",
@@ -699,9 +707,10 @@ GUIDE_SECTIONS = [
         ("Page 1", "Window and water bottle to transparent. "
                    "Frosted glass and curtain to translucent. "
                    "Wooden board and book to opaque."),
-        ("Page 2", "Clear window: arrows go straight through. "
-                   "Frosted glass: arrows spread out. Wooden "
-                   "board: arrows stop."),
+        ("Page 2", "Clear Glass: the light passes straight "
+                   "through. Frosted Glass: the light passes "
+                   "through but spreads out. Wood: the light "
+                   "is blocked."),
         ("Page 3", "Clear window: clearly. Frosted glass: "
                    "blurry. Wooden board: cannot see."),
         ("Page 4", "The shadow starts at the trunk and goes "
@@ -718,7 +727,7 @@ GUIDE_SECTIONS = [
         "Page 1: Name each picture together first. Ask: Can "
         "light pass through it? Can you see through it "
         "clearly?",
-        "Page 2: Trace one dotted line together, then let "
+        "Page 2: Trace one light path together, then let "
         "your child do the rest.",
         "Page 3: Cover the frosted glass picture and ask: Is "
         "the ball clear or blurry? Then uncover it.",
@@ -757,7 +766,9 @@ def build_parent_guide(path):
         pdf.setFillColor(TEAL)
         pdf.setFont("Helvetica-Bold", 13)
         pdf.drawString(40, y, heading)
-        y -= 16
+        # Tightened from 16 so the longer revised Page 2
+        # entries still fit on one page.
+        y -= 14
         pdf.setFillColor(NAVY)
         if heading == "Answers":
             for label, text in items:
@@ -773,7 +784,8 @@ def build_parent_guide(path):
                 y = _guide_text(pdf, 56, y, para, size=11,
                                 max_w=500, leading=12)
                 y -= 1
-        y -= 4
+        # Tightened from 4 for the same reason.
+        y -= 2
     assert y >= 70, "Parent Guide overflowed: ended at y=%.1f" % y
     pdf.setFillColor(ADULT_GREY)
     pdf.setFont("Helvetica", 10)
@@ -921,9 +933,11 @@ def main():
     for frag in [P1_INSTRUCTION] + \
             [label for _, label in P1_ITEMS] + P1_WORDS:
         assert frag in p1, "Page 1 fragment missing: %r" % frag
-    # Page 2: the instruction and the three exact labels.
+    # Page 2: the instruction, the three material labels,
+    # and the three exact behavior labels.
     p2 = bundle_pages_text[1]
-    for frag in [P2_INSTRUCTION] + P2_LABELS + ["Sun"]:
+    for frag in [P2_INSTRUCTION] + P2_MATERIALS + P2_LABELS + \
+            ["Sun"]:
         assert frag in p2, "Page 2 fragment missing: %r" % frag
     # Page 3: the instruction and the three choice words.
     p3 = bundle_pages_text[2]
@@ -949,7 +963,11 @@ def main():
         for p in PdfReader(guide).pages)
     guide_norm = " ".join(guide_text.split())
     for frag in ["Window and water bottle to transparent.",
-                 "Clear window: arrows go straight through.",
+                 "Clear Glass: the light passes straight "
+                 "through.",
+                 "Frosted Glass: the light passes through but "
+                 "spreads out.",
+                 "Wood: the light is blocked.",
                  "Clear window: clearly.",
                  "The shadow starts at the trunk and goes to "
                  "the right, away from the Sun.",

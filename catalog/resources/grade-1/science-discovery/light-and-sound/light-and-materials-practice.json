@@ -31,10 +31,10 @@
     {"label": "Show What You Know"}
   ],
   "assets": {
-    "bundlePdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice.pdf",
-    "answerKeyPdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-parent-guide.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice",
-    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials-practice",
+    "bundlePdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-v2.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-v2-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice-v2",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials-practice-v2",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

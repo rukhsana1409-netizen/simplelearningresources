@@ -1,0 +1,14 @@
+{
+  "title": "Sound and Vibrations Practice",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "sound-and-vibrations-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/sound-and-vibrations-practice/sound-and-vibrations-practice-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "sound-and-vibrations-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/science/sound-and-vibrations-practice/sound-and-vibrations-practice",
+    "preview_directory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations-practice",
+    "preview_dpi": 300
+  }
+}

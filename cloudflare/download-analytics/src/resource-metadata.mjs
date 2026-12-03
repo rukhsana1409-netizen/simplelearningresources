@@ -2435,5 +2435,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Loud and Soft, High and Low",
       "Remember These Facts"
     ]
+  },
+  "sound-and-vibrations-practice": {
+    "title": "Sound and Vibrations Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "What Makes a Sound?",
+      "What Vibrates to Make a Sound?",
+      "How Does Sound Travel?",
+      "Loud or Soft? High or Low?",
+      "Show What You Know"
+    ]
   }
 });
