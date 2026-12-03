@@ -2386,5 +2386,22 @@ export const RESOURCE_METADATA = Object.freeze({
       "Follow the Light",
       "Show What You Know"
     ]
+  },
+  "light-and-materials": {
+    "title": "Light and Materials",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "light-and-sound"
+    },
+    "pages": [
+      "Cover",
+      "What Happens When Light Reaches an Object?",
+      "Transparent Materials",
+      "Translucent Materials",
+      "Opaque Materials",
+      "How Do Shadows Form?",
+      "Remember These Facts"
+    ]
   }
 });

@@ -1,6 +1,6 @@
 {
-  "version": "526dcaafc05fcf13",
-  "resourceCount": 162,
+  "version": "dfbad7a53f0233c2",
+  "resourceCount": 163,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2387,6 +2387,23 @@
         "Light Helps Us See",
         "Follow the Light",
         "Show What You Know"
+      ]
+    },
+    "light-and-materials": {
+      "title": "Light and Materials",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "science-discovery",
+        "topic": "light-and-sound"
+      },
+      "pages": [
+        "Cover",
+        "What Happens When Light Reaches an Object?",
+        "Transparent Materials",
+        "Translucent Materials",
+        "Opaque Materials",
+        "How Do Shadows Form?",
+        "Remember These Facts"
       ]
     }
   }

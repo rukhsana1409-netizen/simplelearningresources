@@ -42,18 +42,19 @@ class StaticResourcePageTests(unittest.TestCase):
         published = [resource for resource in self.resources if resource["status"] == "published"]
         retired = [resource for resource in self.resources if resource["status"] == "retired"]
         pages = list((self.output_root / "resources").glob("*/index.html"))
-        self.assertEqual(len(published), 162)
-        self.assertEqual(len(pages), 162)
-        self.assertEqual(self.result["publishedResourceCount"], 162)
-        self.assertEqual(self.validation["validatedPageCount"], 162)
+        expected_count = len(published)
+        self.assertEqual(len(pages), expected_count)
+        self.assertEqual(self.result["publishedResourceCount"], expected_count)
+        self.assertEqual(self.validation["validatedPageCount"], expected_count)
         for resource in retired:
             self.assertFalse((self.output_root / "resources" / resource["routing"]["slug"]).exists())
 
     def test_manifest_maps_unique_clean_urls_to_catalog_resources(self):
         manifest = json.loads((self.output_root / "manifest.json").read_text(encoding="utf-8"))
         entries = manifest["resources"]
-        self.assertEqual(len({entry["resourceId"] for entry in entries}), 162)
-        self.assertEqual(len({entry["cleanPath"] for entry in entries}), 162)
+        expected_count = len([resource for resource in self.resources if resource["status"] == "published"])
+        self.assertEqual(len({entry["resourceId"] for entry in entries}), expected_count)
+        self.assertEqual(len({entry["cleanPath"] for entry in entries}), expected_count)
         self.assertTrue(all(entry["cleanPath"].startswith("resources/") for entry in entries))
         self.assertTrue(all(entry["cleanPath"].endswith("/index.html") for entry in entries))
 

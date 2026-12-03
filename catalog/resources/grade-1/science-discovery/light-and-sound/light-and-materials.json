@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "id": "light-and-materials",
+  "status": "published",
+  "routing": {"slug": "light-and-materials", "aliases": []},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "title": "Light and Materials",
+  "description": "A seven-page Grade 1 Science mini-textbook about transparent, translucent, and opaque materials and how shadows form.",
+  "learningFocus": [
+    "Understand that a material is what something is made of.",
+    "Compare how transparent, translucent, and opaque materials affect light.",
+    "Explain that a shadow forms when an opaque object blocks light."
+  ],
+  "adultGuidance": "Read one or two pages at a time after reviewing Light and Its Sources. Pause at each diagram and trace what happens to the light. Ask your child whether familiar materials are transparent, translucent, or opaque. On the shadow page, point from the light source to the object and then to the shadow.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["light-and-its-sources"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "light-and-sound",
+    "skills": ["light-and-materials-book"]
+  },
+  "keywords": ["Grade 1 light mini textbook", "transparent translucent opaque for kids", "light and materials", "how shadows form", "materials and light Grade 1"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "What Happens When Light Reaches an Object?"},
+    {"label": "Transparent Materials"},
+    {"label": "Translucent Materials"},
+    {"label": "Opaque Materials"},
+    {"label": "How Do Shadows Form?"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/light-and-materials/light-and-materials.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/light-and-materials/light-and-materials",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Light and Materials Mini-Textbook | Grade 1 Science",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about materials that transmit or block light and how shadows form."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/light-and-materials.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 164, "withinTopic": 3},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=light-and-materials",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
+    "backLabel": "Back to Light & Sound"
+  }
+}

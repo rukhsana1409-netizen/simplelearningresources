@@ -267,7 +267,7 @@ def render_page(
             None,
         )
         practice_action = (
-            f'<a class="textbook-practice-action" href="/{clean_resource_path(practice_resource)}">Open Practice Worksheets</a>'
+            f'\n            <a class="textbook-practice-action" href="/{clean_resource_path(practice_resource)}">Open Practice Worksheets</a>'
             if practice_resource
             else ""
         )
@@ -284,8 +284,7 @@ def render_page(
             <li>{page_count} pages</li>
           </ul>
           <div class="textbook-hero-actions">
-            <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>
-            {practice_action}
+            <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{practice_action}
           </div>
         </div>"""
         preview_markup = f"""      <section class="resource-preview-section resource-preview-section--textbook" aria-labelledby="pages-heading">

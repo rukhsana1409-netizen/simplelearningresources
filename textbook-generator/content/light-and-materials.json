@@ -1,0 +1,13 @@
+{
+  "title": "Light and Materials",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "light-and-materials.pdf",
+  "asset_output": {
+    "resource_id": "light-and-materials",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/light-and-materials/light-and-materials",
+    "preview_directory": "thumbnails/grade-1/science/light-and-sound/light-and-materials",
+    "preview_dpi": 300
+  }
+}

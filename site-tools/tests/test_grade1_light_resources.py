@@ -52,6 +52,19 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertNotIn("Worksheet pages", html)
         self.assertEqual(related_ids, ["light-and-its-sources-practice"])
 
+    def test_light_and_materials_uses_the_shared_textbook_reader(self):
+        textbook = self.by_id["light-and-materials"]
+        self.assertEqual(textbook["ordering"]["catalog"], 164)
+        self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(len(textbook["pages"]), 7)
+        html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
+        self.assertIn("Download Complete Book (PDF)", html)
+        self.assertIn('body class="static-resource-page static-resource-page--textbook"', html)
+        self.assertEqual(html.count('class="textbook-reader-page"'), 7)
+        self.assertNotIn('class="page-download"', html)
+        self.assertIn("Light and Its Sources", html)
+        self.assertEqual(related_ids, ["light-and-its-sources"])
+
     def test_topic_listing_is_resource_type_aware(self):
         topic = (ROOT / "topic.html").read_text(encoding="utf-8")
         runtime = (ROOT / "site-tools/generate_production_runtime.py").read_text(encoding="utf-8")
@@ -114,6 +127,12 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertNotIn("answer_key_pdf", textbook)
         self.assertEqual(practice["asset_output"]["expected_page_count"], 5)
         self.assertTrue(practice["answer_key_pdf"].endswith("-parent-guide.pdf"))
+
+        materials = json.loads(
+            (ROOT / "textbook-generator/content/light-and-materials.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(materials["asset_output"]["expected_page_count"], 7)
+        self.assertNotIn("answer_key_pdf", materials)
 
 
 if __name__ == "__main__":
