@@ -658,6 +658,7 @@
     .textbook-reader-page img {
         max-height:none;
         width:100%;
+        height:auto;
     }
     .textbook-reader-page figcaption {
         margin-top:7px;

@@ -86,6 +86,10 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn(".resource-page-hero--textbook", css)
         self.assertIn("gap:16px", css)
         self.assertIn("min-height:0", css)
+        self.assertRegex(
+            css,
+            r"(?s)@media \(max-width:520px\).*?\.textbook-reader-page img \{.*?height:auto",
+        )
 
     def test_practice_page_links_back_to_textbook(self):
         html, related_ids = render_page(
