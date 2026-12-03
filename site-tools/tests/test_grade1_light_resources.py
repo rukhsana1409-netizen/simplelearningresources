@@ -40,6 +40,7 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn("Science mini-textbook", html)
         self.assertIn("Download Complete Book (PDF)", html)
         self.assertIn('class="textbook-hero-cover"', html)
+        self.assertIn('body class="static-resource-page static-resource-page--textbook"', html)
         self.assertIn('class="textbook-reader" data-textbook-reader', html)
         self.assertIn('data-textbook-reader-previous', html)
         self.assertIn('data-textbook-reader-next', html)
@@ -76,8 +77,15 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         )
         self.assertRegex(
             css,
-            r"(?s)@media \(max-width:520px\).*?\.textbook-reader-controls \{\s*grid-template-columns:1fr 1fr",
+            r"(?s)@media \(max-width:520px\).*?\.textbook-reader-controls \{.*?grid-template-columns:1fr 1fr",
         )
+        self.assertIn(".static-resource-page--textbook .resource-page-main", css)
+        self.assertIn("width:calc(100% - 16px)", css)
+        self.assertIn(".resource-preview-section--textbook", css)
+        self.assertIn("padding:14px 6px 16px", css)
+        self.assertIn(".resource-page-hero--textbook", css)
+        self.assertIn("gap:16px", css)
+        self.assertIn("min-height:0", css)
 
     def test_practice_page_links_back_to_textbook(self):
         html, related_ids = render_page(

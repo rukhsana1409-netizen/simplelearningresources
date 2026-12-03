@@ -369,6 +369,7 @@ def render_page(
 
     hero_markup = hero_markup.replace("__REVIEW_TITLE__", review_title_markup)
     structured = structured_data(resource, site, labels, indexes)
+    body_class = "static-resource-page static-resource-page--textbook" if is_textbook else "static-resource-page"
     html = f"""<!doctype html>
 <html lang="{escape(effective_language(resource), quote=True)}">
 <head>
@@ -399,7 +400,7 @@ def render_page(
   <script src="../../download-analytics.js" defer></script>
 {review_script}  <script type="application/ld+json">{_json_script(structured)}</script>
 </head>
-<body class="static-resource-page">
+<body class="{body_class}">
   <a class="resource-skip-link" href="#main-content">Skip to main content</a>
   <nav class="main-nav" aria-label="Primary navigation">
     <a class="logo" href="/index.html"><img class="logo-mark" src="/site-icon-source.png" alt="" width="34" height="34"><span>Learning Made Simple</span></a>
