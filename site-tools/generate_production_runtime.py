@@ -43,6 +43,7 @@ def resource_line(resource: dict, indexes: dict) -> str:
     fields = [f"{key}:{js_string(value)}" for key, value in values]
     fields.append(f"keywords:{json.dumps(resource['keywords'], ensure_ascii=False, separators=(',', ':'))}")
     fields.extend((
+        f"resourceType:{js_string(resource.get('resourceType', 'worksheet'))}",
         f"pdfPath:{js_string(assets['bundlePdf'])}",
         f"thumbnailPath:{js_string(assets['previewDirectory'] + '/page-01.png')}",
         f"pageCount:{len(resource['pages'])}",

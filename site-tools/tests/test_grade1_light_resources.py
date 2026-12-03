@@ -38,11 +38,46 @@ class GradeOneLightResourcesTests(unittest.TestCase):
             self.taxonomy,
         )
         self.assertIn("Science mini-textbook", html)
-        self.assertIn("Download Full Book", html)
-        self.assertIn('id="pages-heading">Book pages</h2>', html)
-        self.assertIn("Preview and read each of the 7 book pages.", html)
+        self.assertIn("Download Complete Book (PDF)", html)
+        self.assertIn('class="textbook-hero-cover"', html)
+        self.assertIn('class="textbook-reader" data-textbook-reader', html)
+        self.assertIn('data-textbook-reader-previous', html)
+        self.assertIn('data-textbook-reader-next', html)
+        self.assertIn('data-textbook-reader-counter', html)
+        self.assertEqual(html.count('class="textbook-reader-page"'), 7)
+        self.assertNotIn('class="page-download"', html)
+        self.assertNotIn('class="resource-page-preview"', html)
+        self.assertIn("Open Practice Worksheets", html)
         self.assertNotIn("Worksheet pages", html)
         self.assertEqual(related_ids, ["light-and-its-sources-practice"])
+
+    def test_topic_listing_is_resource_type_aware(self):
+        topic = (ROOT / "topic.html").read_text(encoding="utf-8")
+        runtime = (ROOT / "site-tools/generate_production_runtime.py").read_text(encoding="utf-8")
+        reader_script = (ROOT / "site-tools/templates/resource-pages.js").read_text(encoding="utf-8")
+        self.assertIn("f\"resourceType:{js_string(resource.get('resourceType', 'worksheet'))}\"", runtime)
+        self.assertIn('resource.resourceType === "mini-textbook"', topic)
+        self.assertIn('(Mini-Textbook)', topic)
+        self.assertIn('View Textbook', topic)
+        self.assertIn('View Worksheets', topic)
+        self.assertIn('Explore science mini-textbooks and printable practice worksheets.', topic)
+        self.assertIn('[data-textbook-reader]', reader_script)
+        self.assertIn('touchstart', reader_script)
+        self.assertIn('touchend', reader_script)
+
+    def test_textbook_reader_styles_preserve_page_shape_and_mobile_layout(self):
+        css = (ROOT / "site-tools/templates/resource-pages.css").read_text(encoding="utf-8")
+        self.assertIn(".resource-page-hero--textbook", css)
+        self.assertIn("aspect-ratio:8.5 / 11", css)
+        self.assertIn("object-fit:contain", css)
+        self.assertRegex(
+            css,
+            r"(?s)@media \(max-width:768px\).*?\.resource-page-hero--textbook \{\s*grid-template-columns:minmax\(0,1fr\)",
+        )
+        self.assertRegex(
+            css,
+            r"(?s)@media \(max-width:520px\).*?\.textbook-reader-controls \{\s*grid-template-columns:1fr 1fr",
+        )
 
     def test_practice_page_links_back_to_textbook(self):
         html, related_ids = render_page(

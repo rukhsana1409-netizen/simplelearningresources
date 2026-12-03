@@ -5,6 +5,49 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    document.querySelectorAll("[data-textbook-reader]").forEach((reader) => {
+        const pages = Array.from(reader.querySelectorAll("[data-textbook-reader-page]"));
+        const previous = reader.querySelector("[data-textbook-reader-previous]");
+        const next = reader.querySelector("[data-textbook-reader-next]");
+        const counter = reader.querySelector("[data-textbook-reader-counter]");
+        if (!pages.length || !previous || !next || !counter) return;
+
+        let currentPage = 0;
+        let touchStartX = null;
+        const showPage = (index) => {
+            currentPage = Math.max(0, Math.min(index, pages.length - 1));
+            pages.forEach((page, pageIndex) => {
+                page.hidden = pageIndex !== currentPage;
+            });
+            previous.disabled = currentPage === 0;
+            next.disabled = currentPage === pages.length - 1;
+            counter.textContent = `Page ${currentPage + 1} of ${pages.length}`;
+        };
+
+        previous.addEventListener("click", () => showPage(currentPage - 1));
+        next.addEventListener("click", () => showPage(currentPage + 1));
+        reader.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                showPage(currentPage - 1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                showPage(currentPage + 1);
+            }
+        });
+        reader.addEventListener("touchstart", (event) => {
+            touchStartX = event.changedTouches[0]?.clientX ?? null;
+        }, {passive:true});
+        reader.addEventListener("touchend", (event) => {
+            if (touchStartX === null) return;
+            const distance = (event.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+            touchStartX = null;
+            if (Math.abs(distance) < 45) return;
+            showPage(currentPage + (distance < 0 ? 1 : -1));
+        }, {passive:true});
+        showPage(0);
+    });
+
     const navigation = document.querySelector(".main-nav");
     const toggle = navigation?.querySelector(".mobile-menu-toggle");
     const mobileQuery = window.matchMedia("(max-width: 768px)");

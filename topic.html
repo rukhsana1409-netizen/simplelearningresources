@@ -55,8 +55,16 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector('meta[name="robots"]').content = "noindex,follow";
         return;
     }
-    document.getElementById("topic-description").textContent = "Choose a printable worksheet pack.";
-    document.getElementById("topic-list").innerHTML = resources.map((resource) => `<li><span class="resource-name">${resource.title}</span><a class="resource-view-action" href="${resource.previewHref}">View Worksheet</a></li>`).join("");
+    const mixedScienceResources = subject === "Science & Discovery" && resources.some((resource) => resource.resourceType === "mini-textbook");
+    document.getElementById("topic-description").textContent = mixedScienceResources
+        ? "Explore science mini-textbooks and printable practice worksheets."
+        : "Choose a printable worksheet pack.";
+    document.getElementById("topic-list").innerHTML = resources.map((resource) => {
+        const isTextbook = resource.resourceType === "mini-textbook";
+        const title = isTextbook ? `${resource.title} (Mini-Textbook)` : resource.title;
+        const action = isTextbook ? "View Textbook" : resource.pageCount > 1 ? "View Worksheets" : "View Worksheet";
+        return `<li><span class="resource-name">${title}</span><a class="resource-view-action" href="${resource.previewHref}">${action}</a></li>`;
+    }).join("");
     document.getElementById("topic-resources").hidden = false;
 });
 </script>

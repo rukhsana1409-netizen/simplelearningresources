@@ -42,6 +42,7 @@ def _catalog_record(resource, indexes, site):
         "subject": subject_label,
         "topic": topic_label,
         "skill": skill_label,
+        "resourceType": resource.get("resourceType", "worksheet"),
         "keywords": resource["keywords"],
         "bundlePdf": assets["bundlePdf"],
         "thumbnailPath": f"{assets['previewDirectory']}/page-01.png",
@@ -93,7 +94,7 @@ def main() -> None:
         )
 
     compared_fields = (
-        "id", "slug", "title", "description", "grade", "subject", "topic", "skill",
+        "id", "slug", "title", "description", "grade", "subject", "topic", "skill", "resourceType",
         "keywords", "bundlePdf", "thumbnailPath", "pageCount", "pageLabels",
         "pagePdfDirectory", "previewDirectory", "backHref", "backLabel",
         "previewHref", "legacyPreviewHref", "seo", "order", "pdfUrl", "thumbnailUrl",

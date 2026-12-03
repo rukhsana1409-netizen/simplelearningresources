@@ -185,14 +185,14 @@ def render_page(
         else f'<li>{escape(labels["topic"])}</li>'
     )
     complete_download_label = (
-        "Download Full Book"
+        "Download Complete Book (PDF)"
         if is_textbook
         else "Download Worksheet"
         if page_count == 1
         else "Download Complete Pack"
     )
-    pages_heading = "Book pages" if is_textbook else "Worksheet pages"
-    page_gallery_label = "Book page previews" if is_textbook else "Worksheet page previews"
+    pages_heading = "Read the book" if is_textbook else "Worksheet pages"
+    page_gallery_label = "Interactive book reader" if is_textbook else "Worksheet page previews"
     bundle_url = _absolute_url(asset_origin, resource["assets"]["bundlePdf"])
     answer_key_action = ""
     if resource["assets"].get("answerKeyPdf"):
@@ -204,6 +204,7 @@ def render_page(
     topic_href = _topic_href(resource, indexes)
 
     preview_cards = []
+    textbook_pages = []
     for index in range(page_count):
         number = index + 1
         label = page_label(resource, index)
@@ -211,6 +212,13 @@ def render_page(
         preview_url = _absolute_url(asset_origin, f"{resource['assets']['previewDirectory']}/page-{number:02d}.png")
         pdf_url = _absolute_url(asset_origin, f"{resource['assets']['pagePdfDirectory']}/page-{number:02d}.pdf")
         loading = "eager" if index == 0 else "lazy"
+        if is_textbook:
+            hidden = "" if index == 0 else " hidden"
+            textbook_pages.append(f"""          <figure class="textbook-reader-page" data-textbook-reader-page data-page-number="{number}"{hidden}>
+            <img src="{escape(preview_url, quote=True)}" alt="{escape(alt, quote=True)}" width="{resource['assets']['preview']['width']}" height="{resource['assets']['preview']['height']}" loading="{loading}" decoding="async">
+            <figcaption>{escape(label)}</figcaption>
+          </figure>""")
+            continue
         preview_cards.append(f"""        <article class="resource-page-preview">
         <h3>{escape(label)}</h3>
         <a class="resource-preview-link" href="{escape(pdf_url, quote=True)}" aria-label="Open {escape(label, quote=True)} PDF">
@@ -243,7 +251,7 @@ def render_page(
 
     page_gallery_class = "page-preview-gallery page-preview-gallery--large" if page_count > 8 else "page-preview-gallery"
     preview_intro = (
-        f"Preview and read each of the {page_count} book pages."
+        "Use Previous and Next, the arrow keys, or swipe to read each page."
         if is_textbook
         else
         f"Browse all {page_count} pages. Preview or download each activity separately."
@@ -252,6 +260,71 @@ def render_page(
         if page_count > 1
         else "Preview the worksheet before downloading."
     )
+
+    if is_textbook:
+        practice_resource = next(
+            (item for item in related if effective_resource_type(item) != "mini-textbook"),
+            None,
+        )
+        practice_action = (
+            f'<a class="textbook-practice-action" href="/{clean_resource_path(practice_resource)}">Open Practice Worksheets</a>'
+            if practice_resource
+            else ""
+        )
+        hero_markup = f"""        <div class="textbook-hero-cover">
+          <img src="{escape(social_image, quote=True)}" alt="Cover of {escape(resource['title'], quote=True)}" width="{resource['assets']['preview']['width']}" height="{resource['assets']['preview']['height']}" loading="eager" decoding="async">
+        </div>
+        <div class="textbook-hero-content">
+          <p class="eyebrow">{escape(labels['grade'])} &bull; {escape(labels['subject'])}</p>
+          <h1>{escape(resource['title'])}</h1>__REVIEW_TITLE__
+          <p class="resource-page-summary">{escape(resource['description'])}</p>
+          <ul class="resource-context-tags" aria-label="Resource details">
+            {context_topic_tags}
+            <li>{escape(', '.join(labels['skills']))}</li>
+            <li>{page_count} pages</li>
+          </ul>
+          <div class="textbook-hero-actions">
+            <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>
+            {practice_action}
+          </div>
+        </div>"""
+        preview_markup = f"""      <section class="resource-preview-section resource-preview-section--textbook" aria-labelledby="pages-heading">
+        <div class="resource-section-heading">
+          <h2 id="pages-heading">{pages_heading}</h2>
+          <p>{preview_intro}</p>
+        </div>
+        <div class="textbook-reader" data-textbook-reader tabindex="0" aria-label="{page_gallery_label}">
+          <div class="textbook-reader-stage">
+{chr(10).join(textbook_pages)}
+          </div>
+          <div class="textbook-reader-controls">
+            <button type="button" data-textbook-reader-previous disabled aria-label="Previous book page">&#8592; Previous</button>
+            <p data-textbook-reader-counter aria-live="polite">Page 1 of {page_count}</p>
+            <button type="button" data-textbook-reader-next aria-label="Next book page">Next &#8594;</button>
+          </div>
+        </div>
+      </section>"""
+        hero_class = "resource-page-hero resource-page-hero--textbook"
+    else:
+        hero_markup = f"""        <p class="eyebrow">{escape(labels['grade'])} &bull; {escape(labels['subject'])}</p>
+        <h1>{escape(resource['title'])}</h1>__REVIEW_TITLE__
+        <p class="resource-page-summary">{escape(resource['description'])}</p>
+        <ul class="resource-context-tags" aria-label="Resource details">
+          {context_topic_tags}
+          <li>{escape(', '.join(labels['skills']))}</li>
+          <li>{page_count} {"page" if page_count == 1 else "pages"}</li>
+        </ul>
+        <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{answer_key_action}"""
+        preview_markup = f"""      <section class="resource-preview-section" aria-labelledby="pages-heading">
+        <div class="resource-section-heading">
+          <h2 id="pages-heading">{pages_heading}</h2>
+          <p>{preview_intro}</p>
+        </div>
+        <div class="{page_gallery_class}" aria-label="{page_gallery_label}">
+{chr(10).join(preview_cards)}
+        </div>
+      </section>"""
+        hero_class = "resource-page-hero"
 
     review_script = ""
     review_markup = ""
@@ -294,6 +367,7 @@ def render_page(
         <p class="review-form-status" data-review-form-status role="status" aria-live="polite"></p>
       </section>"""
 
+    hero_markup = hero_markup.replace("__REVIEW_TITLE__", review_title_markup)
     structured = structured_data(resource, site, labels, indexes)
     html = f"""<!doctype html>
 <html lang="{escape(effective_language(resource), quote=True)}">
@@ -349,26 +423,10 @@ def render_page(
     </ol>
   </nav>
     <article>
-      <header class="resource-page-hero">
-        <p class="eyebrow">{escape(labels['grade'])} &bull; {escape(labels['subject'])}</p>
-        <h1>{escape(resource['title'])}</h1>{review_title_markup}
-        <p class="resource-page-summary">{escape(resource['description'])}</p>
-        <ul class="resource-context-tags" aria-label="Resource details">
-          {context_topic_tags}
-          <li>{escape(', '.join(labels['skills']))}</li>
-          <li>{page_count} {"page" if page_count == 1 else "pages"}</li>
-        </ul>
-        <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{answer_key_action}
+      <header class="{hero_class}">
+{hero_markup}
       </header>
-      <section class="resource-preview-section" aria-labelledby="pages-heading">
-        <div class="resource-section-heading">
-          <h2 id="pages-heading">{pages_heading}</h2>
-          <p>{preview_intro}</p>
-        </div>
-        <div class="{page_gallery_class}" aria-label="{page_gallery_label}">
-{chr(10).join(preview_cards)}
-        </div>
-      </section>{review_markup}
+{preview_markup}{review_markup}
       <div class="resource-support-grid">
         <section class="resource-support-card" aria-labelledby="learning-focus-heading">
           <h2 id="learning-focus-heading">Learning focus</h2>
@@ -563,7 +621,9 @@ def validate_output(output_root: Path = SHADOW_ROOT) -> dict[str, int]:
             _require(source, escape(focus), resource["id"], "learning focus")
         for label in [labels["grade"], labels["subject"], labels["topic"], *labels["skills"]]:
             _require(source, escape(label), resource["id"], "taxonomy label")
-        if source.count('class="resource-page-preview"') != len(resource["pages"]):
+        is_textbook = effective_resource_type(resource) == "mini-textbook"
+        preview_class = 'class="textbook-reader-page"' if is_textbook else 'class="resource-page-preview"'
+        if source.count(preview_class) != len(resource["pages"]):
             raise StaticPageValidationError(
                 f"{resource['id']}: generated preview count does not match catalog pages"
             )
@@ -576,7 +636,8 @@ def validate_output(output_root: Path = SHADOW_ROOT) -> dict[str, int]:
             _require(source, escape(label), resource["id"], f"page {number} label")
             _require(source, escape(alt, quote=True), resource["id"], f"page {number} alt text")
             _require(source, _absolute_url(site["assetOrigin"], preview_path), resource["id"], f"page {number} preview")
-            _require(source, _absolute_url(site["assetOrigin"], pdf_path), resource["id"], f"page {number} download")
+            if not is_textbook:
+                _require(source, _absolute_url(site["assetOrigin"], pdf_path), resource["id"], f"page {number} download")
         _require(source, _absolute_url(site["assetOrigin"], resource["assets"]["bundlePdf"]), resource["id"], "bundle download")
         if resource["assets"].get("answerKeyPdf"):
             _require(

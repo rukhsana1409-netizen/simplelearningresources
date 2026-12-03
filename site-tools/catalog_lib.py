@@ -773,6 +773,7 @@ def extract_live_registry(directory_path: Path) -> list[dict[str, Any]]:
                 "subject": _js_string(obj, "subject"),
                 "topic": _js_string(obj, "topic"),
                 "skill": _js_string(obj, "skill"),
+                "resourceType": _js_optional_string(obj, "resourceType") or "worksheet",
                 "keywords": _js_string_array(obj, "keywords"),
                 "bundlePdf": _js_string(obj, "pdfPath"),
                 "thumbnailPath": _js_string(obj, "thumbnailPath"),
