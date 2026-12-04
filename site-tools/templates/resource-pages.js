@@ -53,6 +53,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
     if (!navigation || !toggle) return;
 
+    // Keep the existing resource navigation and add the two site sections as peers.
+    const aboutLink = navigation.querySelector('.nav-links > a[href="/about.html"]');
+    if (aboutLink) {
+        [
+            ["/blog/", "Blog"],
+            ["/exclusive-printables/", "Exclusive Printables"]
+        ].forEach(([href, label]) => {
+            const link = document.createElement("a");
+            link.href = href;
+            link.textContent = label;
+            aboutLink.before(link);
+        });
+    }
+
     const closeNavigation = () => {
         navigation.classList.remove("mobile-menu-open");
         navigation.querySelectorAll(".dropdown").forEach((dropdown) => {

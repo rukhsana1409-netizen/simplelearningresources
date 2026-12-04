@@ -229,7 +229,9 @@ def render_primary_navigation(taxonomy: dict, site: dict) -> str:
         '<div class="dropdown"><a href="worksheets.html">Resources</a><div class="dropdown-menu">'
         f'<a href="worksheets.html">All Resources</a>{subject_links}{collection_links}</div></div>'
         '<div class="dropdown"><a href="preschool.html">By Grade</a><div class="dropdown-menu">'
-        f'{grade_links}</div></div><a href="about.html">About</a><a href="contact.html">Contact</a>'
+        f'{grade_links}</div></div>'
+        '<a href="/blog/">Blog</a><a href="/exclusive-printables/">Exclusive Printables</a>'
+        '<a href="about.html">About</a><a href="contact.html">Contact</a>'
     )
     return (
         f"{NAV_START_MARKER} sha256={catalog_digest()}\n"

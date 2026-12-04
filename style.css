@@ -31,6 +31,9 @@ a { transition:all .2s ease; }
 .main-nav .nav-links { display:flex; align-items:center; gap:28px; }
 .main-nav .nav-links a { color:var(--text); text-decoration:none; font-weight:600; font-size:15px; }
 .main-nav .nav-links a:hover { color:var(--primary); }
+@media (961px <= width <= 1150px) {
+    .main-nav .nav-links { gap:14px; flex-wrap:wrap; justify-content:flex-end; }
+}
 .dropdown {
     position: relative;
     z-index: 1000;
