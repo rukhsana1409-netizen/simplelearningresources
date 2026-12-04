@@ -142,6 +142,35 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn('touchstart', reader_script)
         self.assertIn('touchend', reader_script)
 
+    def test_grade_one_science_resources_are_split_between_light_and_sound(self):
+        expected_topics = {
+            "light-and-its-sources": "light",
+            "light-and-its-sources-practice": "light",
+            "light-and-materials": "light",
+            "light-and-materials-practice": "light",
+            "sound-and-vibrations": "sound",
+            "sound-and-vibrations-practice": "sound",
+        }
+        for resource_id, topic_id in expected_topics.items():
+            resource = self.by_id[resource_id]
+            self.assertEqual(resource["taxonomy"]["topic"], topic_id)
+            self.assertEqual(resource["legacy"]["backLabel"], f"Back to {topic_id.title()}")
+            self.assertIn(f"topic={topic_id.title()}", resource["legacy"]["backHref"])
+
+        grade_one_topics = {
+            topic["id"]: topic
+            for topic in self.taxonomy["topics"]
+            if topic["grade"] == "grade-1" and topic["subject"] == "science-discovery"
+        }
+        self.assertIn("light", grade_one_topics)
+        self.assertIn("sound", grade_one_topics)
+        self.assertNotIn("light-and-sound", grade_one_topics)
+
+    def test_old_grade_one_light_and_sound_route_redirects_to_light(self):
+        topic_page = (ROOT / "topic.html").read_text(encoding="utf-8")
+        self.assertIn('topic === "Light & Sound"', topic_page)
+        self.assertIn('query.set("topic", "Light")', topic_page)
+
     def test_textbook_reader_styles_preserve_page_shape_and_mobile_layout(self):
         css = (ROOT / "site-tools/templates/resource-pages.css").read_text(encoding="utf-8")
         self.assertIn(".resource-page-hero--textbook", css)

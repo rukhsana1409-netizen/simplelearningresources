@@ -2360,7 +2360,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "light"
     },
     "pages": [
       "Cover",
@@ -2377,7 +2377,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "light"
     },
     "pages": [
       "What Gives Off Light?",
@@ -2392,7 +2392,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "light"
     },
     "pages": [
       "Cover",
@@ -2409,7 +2409,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "light"
     },
     "pages": [
       "Transparent, Translucent, or Opaque?",
@@ -2424,7 +2424,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "sound"
     },
     "pages": [
       "Cover",
@@ -2441,7 +2441,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "light-and-sound"
+      "topic": "sound"
     },
     "pages": [
       "What Makes a Sound?",

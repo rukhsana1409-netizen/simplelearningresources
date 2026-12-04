@@ -931,10 +931,17 @@
     "order": 4
   },
   {
-    "id": "light-and-sound",
-    "label": "Light & Sound",
+    "id": "light",
+    "label": "Light",
     "grade": "grade-1",
     "subject": "science-discovery",
     "order": 7
+  },
+  {
+    "id": "sound",
+    "label": "Sound",
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "order": 8
   }
 ]

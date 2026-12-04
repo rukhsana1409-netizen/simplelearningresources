@@ -18,7 +18,7 @@
   "taxonomy": {
     "grade": "grade-1",
     "subject": "science-discovery",
-    "topic": "light-and-sound",
+    "topic": "light",
     "skills": ["light-and-its-sources-book"]
   },
   "keywords": ["Grade 1 light mini textbook", "light sources for kids", "natural and human-made light", "how light helps us see", "light reflection Grade 1"],
@@ -49,7 +49,7 @@
   "ordering": {"catalog": 162, "withinTopic": 1},
   "legacy": {
     "previewHref": "resource-preview.html?resource=light-and-its-sources",
-    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
-    "backLabel": "Back to Light & Sound"
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light",
+    "backLabel": "Back to Light"
   }
 }

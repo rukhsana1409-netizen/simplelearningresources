@@ -38,6 +38,11 @@ document.addEventListener("DOMContentLoaded", () => {
         location.replace(`topic.html?${query.toString()}`);
         return;
     }
+    if (grade === "Grade 1" && subject === "Science & Discovery" && topic === "Light & Sound") {
+        query.set("topic", "Light");
+        location.replace(`topic.html?${query.toString()}`);
+        return;
+    }
     const seoMetadata = grade === "Preschool" && subject === "Math"
         ? window.preschoolMathTopicSeoMetadata[topic]
         : grade === "Preschool" && subject === "Reading & Language"

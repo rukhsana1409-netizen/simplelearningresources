@@ -19,7 +19,7 @@
   "taxonomy": {
     "grade": "grade-1",
     "subject": "science-discovery",
-    "topic": "light-and-sound",
+    "topic": "light",
     "skills": ["light-and-its-sources-practice"]
   },
   "keywords": ["Grade 1 light worksheets", "light sources practice", "natural and human-made light", "light reflection worksheet", "how light helps us see worksheet"],
@@ -49,7 +49,7 @@
   "ordering": {"catalog": 163, "withinTopic": 2},
   "legacy": {
     "previewHref": "resource-preview.html?resource=light-and-its-sources-practice",
-    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light%20%26%20Sound",
-    "backLabel": "Back to Light & Sound"
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Light",
+    "backLabel": "Back to Light"
   }
 }

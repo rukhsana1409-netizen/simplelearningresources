@@ -1213,7 +1213,7 @@
     "label": "Light and Its Sources: Learn",
     "order": 1,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "light"
   },
   {
     "grade": "grade-1",
@@ -1221,7 +1221,7 @@
     "label": "Light and Its Sources: Practice",
     "order": 2,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "light"
   },
   {
     "grade": "grade-1",
@@ -1229,7 +1229,7 @@
     "label": "Light and Materials: Learn",
     "order": 3,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "light"
   },
   {
     "grade": "grade-1",
@@ -1237,7 +1237,7 @@
     "label": "Light and Materials: Practice",
     "order": 4,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "light"
   },
   {
     "grade": "grade-1",
@@ -1245,7 +1245,7 @@
     "label": "Sound and Vibrations: Learn",
     "order": 5,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "sound"
   },
   {
     "grade": "grade-1",
@@ -1253,6 +1253,6 @@
     "label": "Sound and Vibrations: Practice",
     "order": 6,
     "subject": "science-discovery",
-    "topic": "light-and-sound"
+    "topic": "sound"
   }
 ]
