@@ -224,7 +224,10 @@ def render_page(
         <a class="resource-preview-link" href="{escape(pdf_url, quote=True)}" aria-label="Open {escape(label, quote=True)} PDF">
           <img src="{escape(preview_url, quote=True)}" alt="{escape(alt, quote=True)}" width="{resource['assets']['preview']['width']}" height="{resource['assets']['preview']['height']}" loading="{loading}" decoding="async">
         </a>
-        <a class="page-download" href="{escape(pdf_url, quote=True)}?download=1" download>Download {escape(label)}</a>
+        <div class="page-actions">
+          <a class="page-download" href="{escape(pdf_url, quote=True)}?download=1" download>Download {escape(label)}</a>
+          <a class="page-print" href="{escape(pdf_url, quote=True)}" target="_blank" rel="noopener">Print Worksheet</a>
+        </div>
       </article>""")
 
     learning_items = "\n".join(f"          <li>{escape(item)}</li>" for item in resource["learningFocus"])

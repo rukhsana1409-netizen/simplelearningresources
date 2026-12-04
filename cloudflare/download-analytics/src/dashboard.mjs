@@ -118,7 +118,7 @@ export const queryDashboardData = async (analytics, requestedRange, now = new Da
   const samplingAwareQuery = `
       SELECT index1, blob1, double1, SUM(_sample_interval) AS clicks
       FROM events.analyticsEngine."lms_download_clicks"
-      WHERE timestamp >= $start AND index1 != $controlledId AND blob1 IN ('pack', 'supporting', 'page', 'pack-download', 'supporting-download', 'page-download')
+      WHERE timestamp >= $start AND index1 != $controlledId AND blob1 IN ('pack', 'supporting', 'page', 'pack-download', 'supporting-download', 'page-download', 'preview-open', 'print-intent')
       GROUP BY index1, blob1, double1
     `;
   let result;
@@ -135,7 +135,7 @@ export const queryDashboardData = async (analytics, requestedRange, now = new Da
       query: `
         SELECT index1, blob1, double1, COUNT(*) AS clicks
         FROM events.analyticsEngine."lms_download_clicks"
-        WHERE timestamp >= $start AND index1 != $controlledId AND blob1 IN ('pack', 'supporting', 'page', 'pack-download', 'supporting-download', 'page-download')
+        WHERE timestamp >= $start AND index1 != $controlledId AND blob1 IN ('pack', 'supporting', 'page', 'pack-download', 'supporting-download', 'page-download', 'preview-open', 'print-intent')
         GROUP BY index1, blob1, double1
       `,
       params,
@@ -179,7 +179,7 @@ export const buildDashboardData = (rows, range, now = new Date(), catalog = {}) 
   for (const row of rows) {
     const resourceId = String(row.index1 ?? row.resource_id);
     if (resourceId === CONTROLLED_TEST_RESOURCE_ID) continue;
-    const item = counts.get(resourceId) || {pack: 0, supporting: 0, pages: new Map(), legacyPages: new Map()};
+    const item = counts.get(resourceId) || {pack: 0, supporting: 0, previews: 0, prints: 0, pages: new Map(), legacyPages: new Map()};
     const clicks = Math.max(0, Number(row.clicks) || 0);
     const pageNumber = Number(row.double1 ?? row.page_number);
     const downloadType = row.blob1 ?? row.download_type;
@@ -191,11 +191,13 @@ export const buildDashboardData = (rows, range, now = new Date(), catalog = {}) 
     if (downloadType === "page" && Number.isInteger(pageNumber) && pageNumber >= 1) {
       item.legacyPages.set(pageNumber, (item.legacyPages.get(pageNumber) || 0) + clicks);
     }
+    if (downloadType === "preview-open" && Number.isInteger(pageNumber) && pageNumber >= 1) item.previews += clicks;
+    if (downloadType === "print-intent" && Number.isInteger(pageNumber) && pageNumber >= 1) item.prints += clicks;
     counts.set(resourceId, item);
   }
 
   const knownResources = Object.entries(resourceMetadata).map(([id, metadata]) => {
-    const item = counts.get(id) || {pack: 0, supporting: 0, pages: new Map(), legacyPages: new Map()};
+    const item = counts.get(id) || {pack: 0, supporting: 0, previews: 0, prints: 0, pages: new Map(), legacyPages: new Map()};
     const pages = metadata.pages.map((label, index) => ({
       number: index + 1,
       label,
@@ -213,6 +215,9 @@ export const buildDashboardData = (rows, range, now = new Date(), catalog = {}) 
       individualPageClicks,
       supportingPdfClicks: item.supporting,
       legacyPdfLinkClicks,
+      previewOpens: item.previews,
+      printClicks: item.prints,
+      activityClicks: downloadClicks + legacyPdfLinkClicks + item.previews + item.prints,
       downloadClicks,
       totalClicks: downloadClicks + legacyPdfLinkClicks,
       pages,
@@ -242,13 +247,16 @@ export const buildDashboardData = (rows, range, now = new Date(), catalog = {}) 
         individualPageClicks,
         supportingPdfClicks: item.supporting,
         legacyPdfLinkClicks,
+      previewOpens: item.previews,
+      printClicks: item.prints,
+      activityClicks: downloadClicks + legacyPdfLinkClicks + item.previews + item.prints,
         downloadClicks,
         totalClicks: downloadClicks + legacyPdfLinkClicks,
         pages,
       };
     });
   const resources = [...knownResources, ...unknownResources]
-    .sort((left, right) => right.totalClicks - left.totalClicks || left.title.localeCompare(right.title));
+    .sort((left, right) => right.activityClicks - left.activityClicks || left.title.localeCompare(right.title));
 
   return {
     range,
@@ -264,7 +272,9 @@ export const buildDashboardData = (rows, range, now = new Date(), catalog = {}) 
       individualPageClicks: totals.individualPageClicks + resource.individualPageClicks,
       supportingPdfClicks: totals.supportingPdfClicks + resource.supportingPdfClicks,
       legacyPdfLinkClicks: totals.legacyPdfLinkClicks + resource.legacyPdfLinkClicks,
-    }), {totalClicks: 0, downloadClicks: 0, fullPackClicks: 0, individualPageClicks: 0, supportingPdfClicks: 0, legacyPdfLinkClicks: 0}),
+      previewOpens: totals.previewOpens + resource.previewOpens,
+      printClicks: totals.printClicks + resource.printClicks,
+    }), {totalClicks: 0, downloadClicks: 0, fullPackClicks: 0, individualPageClicks: 0, supportingPdfClicks: 0, legacyPdfLinkClicks: 0, previewOpens: 0, printClicks: 0}),
     resources,
   };
 };
@@ -276,12 +286,12 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, character => ({
 export const renderDashboard = (data, errorMessage = null) => {
   const nonce = crypto.randomUUID().replaceAll("-", "");
   const resources = data?.resources || [];
-  const activeResources = resources.filter(resource => resource.totalClicks > 0);
+  const activeResources = resources.filter(resource => resource.activityClicks > 0);
   const displayedResources = activeResources.length ? activeResources : resources;
   const range = data?.range || "7";
   const worksheetRows = displayedResources.map(resource => `
       <details class="worksheet">
-        <summary><span><strong>${escapeHtml(resource.title)}</strong><small>${resource.fullPackClicks.toLocaleString()} packs · ${resource.individualPageClicks.toLocaleString()} pages · ${resource.supportingPdfClicks.toLocaleString()} supporting PDFs · ${resource.legacyPdfLinkClicks.toLocaleString()} legacy PDF-link clicks</small></span><b>${resource.totalClicks.toLocaleString()}</b></summary>
+        <summary><span><strong>${escapeHtml(resource.title)}</strong><small>${resource.fullPackClicks.toLocaleString()} packs · ${resource.individualPageClicks.toLocaleString()} pages · ${resource.supportingPdfClicks.toLocaleString()} supporting PDFs · ${resource.previewOpens.toLocaleString()} previews · ${resource.printClicks.toLocaleString()} print clicks · ${resource.legacyPdfLinkClicks.toLocaleString()} legacy PDF-link clicks</small></span><b>${resource.activityClicks.toLocaleString()}</b></summary>
         <div class="pages"><div><span>Complete pack downloads</span><strong>${resource.fullPackClicks.toLocaleString()}</strong></div><div><span>Supporting PDF downloads</span><strong>${resource.supportingPdfClicks.toLocaleString()}</strong></div><div><span>Ambiguous legacy PDF-link clicks</span><strong>${resource.legacyPdfLinkClicks.toLocaleString()}</strong></div>${resource.pages.map(page => `<div><span>Page ${page.number}: ${escapeHtml(page.label)}</span><strong>${page.clicks.toLocaleString()} downloads${page.legacyClicks ? ` · ${page.legacyClicks.toLocaleString()} legacy clicks` : ""}</strong></div>`).join("")}</div>
       </details>`).join("");
   const statusMessage = errorMessage
@@ -314,6 +324,8 @@ export const renderDashboard = (data, errorMessage = null) => {
       <article><span>Full-pack clicks</span><strong>${data ? data.totals.fullPackClicks.toLocaleString() : "—"}</strong></article>
       <article><span>Individual-page clicks</span><strong>${data ? data.totals.individualPageClicks.toLocaleString() : "—"}</strong></article>
       <article><span>Supporting-PDF clicks</span><strong>${data ? data.totals.supportingPdfClicks.toLocaleString() : "—"}</strong></article>
+      <article><span>Preview Opens</span><strong>${data ? data.totals.previewOpens.toLocaleString() : "—"}</strong></article>
+      <article><span>Print Clicks</span><strong>${data ? data.totals.printClicks.toLocaleString() : "—"}</strong></article>
       <article><span>Ambiguous legacy PDF-link clicks</span><strong>${data ? data.totals.legacyPdfLinkClicks.toLocaleString() : "—"}</strong></article>
     </section>
     <p id="status" role="status"${errorMessage ? ' class="error"' : ""}>${statusMessage}</p>

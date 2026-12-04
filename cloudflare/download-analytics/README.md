@@ -1,6 +1,6 @@
 # PDF download analytics Worker
 
-This Worker records aggregate clicks on intentional worksheet PDF download controls from Learning Made Simple pages in Cloudflare Workers Analytics Engine. It stores only the resource id, download type, and page number. It does not read or store cookies, IP addresses, user agents, referrers, or visitor identifiers. Preview links, direct visits to CDN PDF URLs, bookmarks, and downloads initiated inside a browser PDF viewer are outside this metric.
+This Worker records aggregate clicks on intentional worksheet PDF download controls from Learning Made Simple pages in Cloudflare Workers Analytics Engine. It also records worksheet preview opens and clicks on the website's Print Worksheet controls as separate usage metrics. It stores only the resource id, event type, and page number. It does not read or store cookies, IP addresses, user agents, referrers, or visitor identifiers. Direct visits to CDN PDF URLs, bookmarks, and actions initiated inside a browser PDF viewer remain outside these metrics.
 
 New browser events use version 2 and the `pack-download`, `page-download`, and `supporting-download` event types. The Worker continues to read version 1 events. Historical version 1 `page` events are reported separately as ambiguous legacy PDF-link clicks because they may include preview opens. They are preserved but excluded from Popular Worksheets rankings.
 
@@ -19,7 +19,7 @@ npx wrangler login
 npx wrangler deploy --config cloudflare/download-analytics/wrangler.toml
 ```
 
-The approved endpoint is `https://lms-download-analytics.rukhsana1409.workers.dev/download`. After deploying the Worker, verify `/health` before deploying the website.
+The approved download endpoint is `https://lms-download-analytics.rukhsana1409.workers.dev/download`. Anonymous worksheet usage events use `/worksheet-event`. Preview opens and Print Worksheet clicks never contribute to download totals or Popular Worksheets rankings. A Print Worksheet click records intent to open the PDF for printing, not completed printing. After deploying the Worker, verify `/health` before deploying the website.
 
 After the initial approved deployment, `.github/workflows/deploy-download-analytics.yml` validates and deploys this Worker when its code or generated catalog metadata changes on `main`. Configure repository Actions secrets named `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The API token needs only the account permissions required to deploy this existing Worker and its Analytics Engine binding. A failed validation or deployment remains visible as a failed GitHub Actions run and does not silently update production.
 
@@ -82,7 +82,7 @@ The separate dashboard paths are `/game-dashboard` and
 `/game-dashboard/data`. `GAME_DASHBOARD_ENABLED` stays `false` until a
 Cloudflare Access application protects both `/game-dashboard` and
 `/game-dashboard/*`. Verify anonymous requests to both paths receive an Access
-login redirect while `/health`, `/download`, and `/game-event` remain public.
+login redirect while `/health`, `/download`, `/worksheet-event`, and `/game-event` remain public.
 Only then set `GAME_DASHBOARD_ENABLED = "true"` and deploy the Worker.
 
 The private dashboard uses `America/Detroit` calendar-day boundaries for Today, Last 7 days, and Last 30 days. The standard `site-tools/generate_production_runtime.py` publishing step writes `download-analytics-catalog.json` from the authoritative resource catalog and fails if the published counts differ. The website deploy therefore refreshes dashboard labels without requiring a separate Worker deploy. Dashboard requests use the hosted catalog URL by default and fetch that versioned snapshot without browser or CDN caching; `CATALOG_METADATA_URL` may override the default. The Worker-bundled metadata remains a read-only availability fallback. Events with resource ids that are absent from both snapshots remain included with an uncataloged-resource label so catalog drift cannot hide genuine clicks.
@@ -107,4 +107,4 @@ The Worker contains a read-only dashboard at `/dashboard`, backed by the account
 python site-tools/generate_download_analytics_metadata.py
 ```
 
-`DASHBOARD_ENABLED` remained `false` until a path-specific Cloudflare Access application protected both `/dashboard` and `/dashboard/*`, and anonymous requests to `/dashboard` and `/dashboard/data` were verified to receive Access login redirects. Do not protect the whole Worker because `/download` must remain public.
+`DASHBOARD_ENABLED` remained `false` until a path-specific Cloudflare Access application protected both `/dashboard` and `/dashboard/*`, and anonymous requests to `/dashboard` and `/dashboard/data` were verified to receive Access login redirects. Do not protect the whole Worker because `/download` and `/worksheet-event` must remain public.

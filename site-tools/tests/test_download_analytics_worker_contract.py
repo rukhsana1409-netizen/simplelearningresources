@@ -15,7 +15,8 @@ class DownloadAnalyticsWorkerContractTests(unittest.TestCase):
         self.assertIn('const ALLOWED_ORIGIN = "https://simplelearningresources.com";', self.worker)
         self.assertIn('["version", "resourceId", "downloadType", "pageNumber"]', self.worker)
         self.assertIn('const MAX_BODY_BYTES = 1024;', self.worker)
-        self.assertIn('url.pathname !== "/download"', self.worker)
+        self.assertIn('["/download", "/worksheet-event", "/game-event"]', self.worker)
+        self.assertIn('["preview-open", "print-intent"]', self.worker)
 
     def test_worker_does_not_read_or_store_visitor_identifiers(self):
         lowered = self.worker.lower()

@@ -112,6 +112,27 @@ test("records one v2 supporting PDF download event", async () => {
   assert.deepEqual(writes, [{indexes: ["story-elements"], blobs: ["supporting-download"], doubles: [0]}]);
 });
 
+test("records preview and print usage separately from downloads", async () => {
+  for (const [eventType, pageNumber] of [["preview-open", 1], ["print-intent", 2]]) {
+    const {response, writes} = await invoke(
+      {version: 1, resourceId: "pronouns", eventType, pageNumber},
+      {url: "https://worker.example/worksheet-event"},
+    );
+    assert.equal(response.status, 204);
+    assert.deepEqual(writes, [{indexes: ["pronouns"], blobs: [eventType], doubles: [pageNumber]}]);
+  }
+});
+
+test("worksheet usage rejects visitor data and untrusted origins", async () => {
+  const payload = {version: 1, resourceId: "pronouns", eventType: "preview-open", pageNumber: 1};
+  const withVisitor = await invoke({...payload, visitorId: "not-allowed"}, {url: "https://worker.example/worksheet-event"});
+  assert.equal(withVisitor.response.status, 400);
+  assert.deepEqual(withVisitor.writes, []);
+  const untrusted = await invoke(payload, {url: "https://worker.example/worksheet-event", origin: "https://example.com"});
+  assert.equal(untrusted.response.status, 403);
+  assert.deepEqual(untrusted.writes, []);
+});
+
 test("continues accepting legacy v1 download events without rewriting them", async () => {
   const {response, writes} = await invoke({version: 1, resourceId: "story-elements", downloadType: "page", pageNumber: 2});
   assert.equal(response.status, 204);
@@ -199,6 +220,8 @@ test("dashboard separates ambiguous legacy page clicks from intentional download
     {index1: "pronouns", blob1: "page", double1: 1, clicks: 7},
     {index1: "pronouns", blob1: "page-download", double1: 2, clicks: 5},
     {index1: "pronouns", blob1: "supporting-download", double1: 0, clicks: 1},
+    {index1: "pronouns", blob1: "preview-open", double1: 1, clicks: 9},
+    {index1: "pronouns", blob1: "print-intent", double1: 2, clicks: 2},
   ], "7", new Date("2026-11-24T12:00:00Z"), catalog);
   const resource = data.resources[0];
   assert.equal(resource.fullPackClicks, 5);
@@ -207,6 +230,8 @@ test("dashboard separates ambiguous legacy page clicks from intentional download
   assert.equal(resource.legacyPdfLinkClicks, 7);
   assert.equal(resource.downloadClicks, 11);
   assert.equal(resource.totalClicks, 18);
+  assert.equal(resource.previewOpens, 9);
+  assert.equal(resource.printClicks, 2);
   assert.equal(resource.pages[0].clicks, 0);
   assert.equal(resource.pages[0].legacyClicks, 7);
   assert.deepEqual(data.totals, {
@@ -216,7 +241,23 @@ test("dashboard separates ambiguous legacy page clicks from intentional download
     individualPageClicks: 5,
     supportingPdfClicks: 1,
     legacyPdfLinkClicks: 7,
+    previewOpens: 9,
+    printClicks: 2,
   });
+});
+
+test("popular worksheets excludes preview and print usage", async () => {
+  const catalog = {resources: {
+    previews: {title: "Preview Only", pages: ["Page 1"]},
+    downloads: {title: "Downloaded", pages: ["Page 1"]},
+  }};
+  const analytics = {query: async () => ({data: [
+    {index1: "previews", blob1: "preview-open", double1: 1, clicks: 500},
+    {index1: "previews", blob1: "print-intent", double1: 1, clicks: 100},
+    {index1: "downloads", blob1: "page-download", double1: 1, clicks: 1},
+  ]})};
+  const result = await queryPopularWorksheetIds(analytics, new Date("2026-12-04T12:00:00Z"), catalog, 5);
+  assert.deepEqual(result.resourceIds, ["downloads"]);
 });
 
 test("popular worksheets endpoint exposes only cached resource ids to the site origin", async () => {
@@ -448,7 +489,7 @@ test("returns catalog-backed analytics and excludes controlled events", async ()
   assert.equal(response.status, 200);
   const data = await response.json();
   assert.equal(data.range, "30");
-  assert.deepEqual(data.totals, {totalClicks: 7, downloadClicks: 4, fullPackClicks: 4, individualPageClicks: 0, supportingPdfClicks: 0, legacyPdfLinkClicks: 3});
+  assert.deepEqual(data.totals, {totalClicks: 7, downloadClicks: 4, fullPackClicks: 4, individualPageClicks: 0, supportingPdfClicks: 0, legacyPdfLinkClicks: 3, previewOpens: 0, printClicks: 0});
   assert.equal(data.resources[0].id, "follow-directions");
   assert.equal(data.resources[0].pages[1].clicks, 0);
   assert.equal(data.resources[0].pages[1].legacyClicks, 3);
@@ -549,7 +590,7 @@ test("unknown resources remain visible in totals with a fallback label", () => {
     {index1: "future-resource", blob1: "supporting", double1: 0, clicks: 1},
     {index1: "analytics-deployment-check", blob1: "pack", double1: 0, clicks: 99},
   ], "7");
-  assert.deepEqual(data.totals, {totalClicks: 6, downloadClicks: 3, fullPackClicks: 2, individualPageClicks: 0, supportingPdfClicks: 1, legacyPdfLinkClicks: 3});
+  assert.deepEqual(data.totals, {totalClicks: 6, downloadClicks: 3, fullPackClicks: 2, individualPageClicks: 0, supportingPdfClicks: 1, legacyPdfLinkClicks: 3, previewOpens: 0, printClicks: 0});
   assert.equal(data.resources[0].id, "future-resource");
   assert.equal(data.resources[0].title, "Uncataloged resource: future-resource");
   assert.deepEqual(data.resources[0].pages, [{number: 4, label: "Page 4", clicks: 0, legacyClicks: 3}]);

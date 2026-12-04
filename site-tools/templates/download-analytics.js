@@ -1,4 +1,6 @@
 const DOWNLOAD_ANALYTICS_ENDPOINT = "https://lms-download-analytics.rukhsana1409.workers.dev/download";
+const WORKSHEET_USAGE_ENDPOINT = "https://lms-download-analytics.rukhsana1409.workers.dev/worksheet-event";
+const recentWorksheetUsageEvents = new Map();
 
 const downloadAnalyticsResourceId = () => {
     const cleanResourceMatch = window.location.pathname.match(/^\/resources\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
@@ -31,11 +33,15 @@ const downloadAnalyticsEvent = (link) => {
 };
 
 const sendDownloadAnalytics = (analyticsEvent) => {
-    if (!DOWNLOAD_ANALYTICS_ENDPOINT) return;
+    sendWorksheetAnalytics(DOWNLOAD_ANALYTICS_ENDPOINT, analyticsEvent);
+};
+
+const sendWorksheetAnalytics = (endpoint, analyticsEvent) => {
+    if (!endpoint) return;
     const body = JSON.stringify(analyticsEvent);
     try {
-        if (navigator.sendBeacon?.(DOWNLOAD_ANALYTICS_ENDPOINT, new Blob([body], {type: "text/plain;charset=UTF-8"}))) return;
-        fetch(DOWNLOAD_ANALYTICS_ENDPOINT, {
+        if (navigator.sendBeacon?.(endpoint, new Blob([body], {type: "text/plain;charset=UTF-8"}))) return;
+        fetch(endpoint, {
             method: "POST",
             body,
             headers: {"Content-Type": "text/plain;charset=UTF-8"},
@@ -48,9 +54,35 @@ const sendDownloadAnalytics = (analyticsEvent) => {
     }
 };
 
+const worksheetUsageEvent = (link) => {
+    const resourceId = downloadAnalyticsResourceId();
+    if (!resourceId) return null;
+    const eventType = link.matches(".resource-preview-link")
+        ? "preview-open"
+        : link.matches(".page-print")
+            ? "print-intent"
+            : null;
+    if (!eventType) return null;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== "https://assets.simplelearningresources.com") return null;
+    const pageMatch = url.pathname.match(/\/page-(\d{2})\.pdf$/i);
+    if (!pageMatch) return null;
+    return {version: 1, resourceId, eventType, pageNumber: Number(pageMatch[1])};
+};
+
+const sendWorksheetUsage = (analyticsEvent) => {
+    const key = `${analyticsEvent.resourceId}:${analyticsEvent.eventType}:${analyticsEvent.pageNumber}`;
+    const now = Date.now();
+    if (now - (recentWorksheetUsageEvents.get(key) || 0) < 1000) return;
+    recentWorksheetUsageEvents.set(key, now);
+    sendWorksheetAnalytics(WORKSHEET_USAGE_ENDPOINT, analyticsEvent);
+};
+
 document.addEventListener("click", (event) => {
     const link = event.target.closest?.("a");
     if (!link) return;
     const analyticsEvent = downloadAnalyticsEvent(link);
     if (analyticsEvent) sendDownloadAnalytics(analyticsEvent);
+    const usageEvent = worksheetUsageEvent(link);
+    if (usageEvent) sendWorksheetUsage(usageEvent);
 });

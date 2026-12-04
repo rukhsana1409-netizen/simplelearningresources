@@ -22,6 +22,8 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
         self.assertIn('downloadType: "pack-download"', self.script)
         self.assertIn('downloadType: "page-download"', self.script)
         self.assertIn('downloadType: "supporting-download"', self.script)
+        self.assertIn('"preview-open"', self.script)
+        self.assertIn('"print-intent"', self.script)
         self.assertIn('navigator.sendBeacon', self.script)
         self.assertIn('keepalive: true', self.script)
         self.assertIn('credentials: "omit"', self.script)
@@ -36,6 +38,8 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
         self.assertIn('class="resource-preview-link"', sample)
         self.assertNotIn('class="resource-preview-link" download', sample)
         self.assertIn('class="answer-key-download"', sample)
+        self.assertIn('class="page-print"', sample)
+        self.assertIn('>Print Worksheet</a>', sample)
 
     def test_every_published_resource_uses_download_semantics_consistently(self):
         resource_pages = sorted((ROOT / "resources").glob("*/index.html"))
@@ -48,15 +52,39 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
             for fragment in html.split('class="resource-preview-link"')[1:]:
                 opening_tag = fragment.split(">", 1)[0]
                 self.assertNotIn(" download", opening_tag, page.as_posix())
+            self.assertEqual(
+                html.count('class="page-print"'),
+                html.count('class="resource-preview-link"'),
+                page.as_posix(),
+            )
+            for fragment in html.split('class="page-print"')[1:]:
+                opening_tag = fragment.split(">", 1)[0]
+                self.assertIn('target="_blank"', opening_tag, page.as_posix())
+                self.assertIn('rel="noopener"', opening_tag, page.as_posix())
 
     def test_tracking_uses_the_approved_workers_dev_endpoint(self):
         self.assertIn(
             'const DOWNLOAD_ANALYTICS_ENDPOINT = "https://lms-download-analytics.rukhsana1409.workers.dev/download";',
             self.script,
         )
-        self.assertIn('if (!DOWNLOAD_ANALYTICS_ENDPOINT) return;', self.script)
+        self.assertIn('if (!endpoint) return;', self.script)
+        self.assertIn('const WORKSHEET_USAGE_ENDPOINT = "https://lms-download-analytics.rukhsana1409.workers.dev/worksheet-event";', self.script)
+
+    def test_print_controls_stack_on_narrow_mobile_screens(self):
+        for path in (
+            ROOT / "resource-pages.css",
+            ROOT / "site-tools" / "templates" / "resource-pages.css",
+        ):
+            css = path.read_text(encoding="utf-8")
+            mobile = css.split("@media (max-width:520px)", 1)[1]
+            self.assertIn(".page-actions", mobile)
+            self.assertIn("grid-template-columns:1fr", mobile)
 
     def test_clean_and_legacy_pages_load_shared_download_script(self):
+        self.assertEqual(
+            self.script,
+            (ROOT / "site-tools" / "templates" / "download-analytics.js").read_text(encoding="utf-8"),
+        )
         self.assertEqual(self.clean_page_template.count('<script src="../../download-analytics.js" defer></script>'), 1)
         self.assertEqual(self.legacy.count('<script src="download-analytics.js" defer></script>'), 1)
         resource_pages = sorted((ROOT / "resources").glob("*/index.html"))

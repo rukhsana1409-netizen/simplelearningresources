@@ -259,13 +259,19 @@
     aspect-ratio:8.5 / 11;
     object-fit:contain;
 }
-.resource-page-preview .page-download {
+.page-actions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:14px;
+}
+.resource-page-preview .page-download,
+.resource-page-preview .page-print {
     display:flex;
     align-items:center;
     justify-content:center;
     width:100%;
     min-height:48px;
-    margin-top:14px;
     padding:9px 12px;
     border:1px solid rgba(47,125,115,.26);
     border-radius:8px;
@@ -277,7 +283,8 @@
     text-align:center;
     text-decoration:none;
 }
-.resource-page-preview .page-download:hover {
+.resource-page-preview .page-download:hover,
+.resource-page-preview .page-print:hover {
     border-color:var(--primary);
     background:#d5ebe7;
 }
@@ -557,6 +564,9 @@
     }
 }
 @media (max-width:520px) {
+    .page-actions {
+        grid-template-columns:1fr;
+    }
     .static-resource-page {
         --resource-section-padding-inline:16px;
         --resource-section-padding-block:20px;

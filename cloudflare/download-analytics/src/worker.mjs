@@ -102,6 +102,18 @@ const parseEvent = (value) => {
   throw new Error("invalid download event");
 };
 
+const parseWorksheetUsageEvent = (value) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("invalid payload");
+  const allowedKeys = new Set(["version", "resourceId", "eventType", "pageNumber"]);
+  if (Object.keys(value).some(key => !allowedKeys.has(key)) || value.version !== 1) throw new Error("invalid usage event");
+  if (typeof value.resourceId !== "string" || value.resourceId.length > 96 || !RESOURCE_ID.test(value.resourceId)) {
+    throw new Error("invalid resourceId");
+  }
+  if (!["preview-open", "print-intent"].includes(value.eventType)) throw new Error("invalid usage event type");
+  if (!Number.isInteger(value.pageNumber) || value.pageNumber < 1 || value.pageNumber > 100) throw new Error("invalid pageNumber");
+  return {resourceId: value.resourceId, eventType: value.eventType, pageNumber: value.pageNumber};
+};
+
 const parseGameEvent = (value) => {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("invalid payload");
   if (typeof value.gameId !== "string" || value.gameId.length > 96 || !RESOURCE_ID.test(value.gameId)) {
@@ -238,7 +250,7 @@ export default {
         return renderGameDashboard(null, "Game analytics are temporarily unavailable. Please try again.");
       }
     }
-    if (url.pathname !== "/download" && url.pathname !== "/game-event") return response(404, "not found\n");
+    if (!["/download", "/worksheet-event", "/game-event"].includes(url.pathname)) return response(404, "not found\n");
 
     const origin = request.headers.get("Origin");
     if (origin !== ALLOWED_ORIGIN) return response(403, "forbidden\n");
@@ -263,6 +275,13 @@ export default {
           indexes: [`game--${gameEvent.gameId}`],
           ...point,
         }));
+      } else if (url.pathname === "/worksheet-event") {
+        const usageEvent = parseWorksheetUsageEvent(value);
+        env.DOWNLOAD_ANALYTICS.writeDataPoint({
+          indexes: [usageEvent.resourceId],
+          blobs: [usageEvent.eventType],
+          doubles: [usageEvent.pageNumber],
+        });
       } else {
         const analyticsEvent = parseEvent(value);
         env.DOWNLOAD_ANALYTICS.writeDataPoint({
