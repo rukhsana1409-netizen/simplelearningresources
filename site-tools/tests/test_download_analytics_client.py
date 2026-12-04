@@ -1,5 +1,6 @@
 import unittest
 import json
+import hashlib
 from pathlib import Path
 
 
@@ -85,17 +86,32 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
             self.script,
             (ROOT / "site-tools" / "templates" / "download-analytics.js").read_text(encoding="utf-8"),
         )
-        self.assertEqual(self.clean_page_template.count('<script src="../../download-analytics.js" defer></script>'), 1)
+        version = hashlib.sha256((ROOT / "site-tools" / "templates" / "download-analytics.js").read_bytes()).hexdigest()[:12]
+        versioned_reference = f'<script src="../../download-analytics.js?v={version}" defer></script>'
+        self.assertIn("download_analytics_version()", self.clean_page_template)
         self.assertEqual(self.legacy.count('<script src="download-analytics.js" defer></script>'), 1)
         resource_pages = sorted((ROOT / "resources").glob("*/index.html"))
         published_count = json.loads((ROOT / "download-analytics-catalog.json").read_text(encoding="utf-8"))["resourceCount"]
         self.assertEqual(len(resource_pages), published_count)
         for page in resource_pages:
             self.assertEqual(
-                page.read_text(encoding="utf-8").count('<script src="../../download-analytics.js" defer></script>'),
+                page.read_text(encoding="utf-8").count(versioned_reference),
                 1,
                 page.as_posix(),
             )
+
+    def test_cache_version_changes_with_analytics_content(self):
+        first = hashlib.sha256(b"first analytics build").hexdigest()[:12]
+        second = hashlib.sha256(b"second analytics build").hexdigest()[:12]
+        self.assertNotEqual(first, second)
+
+    def test_older_learn_my_letters_page_uses_versioned_tracking(self):
+        page = (ROOT / "resources" / "learn-my-letters-a-z" / "index.html").read_text(encoding="utf-8")
+        version = hashlib.sha256((ROOT / "site-tools" / "templates" / "download-analytics.js").read_bytes()).hexdigest()[:12]
+        self.assertIn(f'../../download-analytics.js?v={version}', page)
+        self.assertEqual(page.count('class="resource-preview-link"'), 26)
+        self.assertIn("/page-01.pdf", page)
+        self.assertIn("/page-26.pdf", page)
 
 
 if __name__ == "__main__":

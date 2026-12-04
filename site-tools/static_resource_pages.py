@@ -32,12 +32,18 @@ from resource_discoverability import (
 
 SHADOW_ROOT = REPOSITORY_ROOT / "tmp" / "resource-pages-shadow"
 TEMPLATE_ROOT = REPOSITORY_ROOT / "site-tools" / "templates"
+DOWNLOAD_ANALYTICS_TEMPLATE = TEMPLATE_ROOT / "download-analytics.js"
 GENERATOR_VERSION = 1
 RELATED_RESOURCE_LIMIT = 4
 CLOUDFLARE_BEACON_TAG = (
     '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
     'data-cf-beacon=\'{"token":"a6fe9e891acb4cffadbe27263f7ec4bd"}\'></script>'
 )
+
+
+def download_analytics_version(path: Path = DOWNLOAD_ANALYTICS_TEMPLATE) -> str:
+    """Return a stable cache key derived from the deployed analytics client."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 class StaticPageValidationError(ValueError):
@@ -399,7 +405,7 @@ def render_page(
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="../../resource-pages.css">
   <script src="../../resource-pages.js" defer></script>
-  <script src="../../download-analytics.js" defer></script>
+  <script src="../../download-analytics.js?v={download_analytics_version()}" defer></script>
 {review_script}  <script type="application/ld+json">{_json_script(structured)}</script>
 </head>
 <body class="{body_class}">
