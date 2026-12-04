@@ -43,7 +43,8 @@ CLOUDFLARE_BEACON_TAG = (
 
 def download_analytics_version(path: Path = DOWNLOAD_ANALYTICS_TEMPLATE) -> str:
     """Return a stable cache key derived from the deployed analytics client."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    canonical = path.read_text(encoding="utf-8").encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()[:12]
 
 
 class StaticPageValidationError(ValueError):

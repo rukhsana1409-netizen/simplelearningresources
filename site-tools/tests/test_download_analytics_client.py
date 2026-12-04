@@ -86,7 +86,7 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
             self.script,
             (ROOT / "site-tools" / "templates" / "download-analytics.js").read_text(encoding="utf-8"),
         )
-        version = hashlib.sha256((ROOT / "site-tools" / "templates" / "download-analytics.js").read_bytes()).hexdigest()[:12]
+        version = hashlib.sha256(self.script.encode("utf-8")).hexdigest()[:12]
         versioned_reference = f'<script src="../../download-analytics.js?v={version}" defer></script>'
         self.assertIn("download_analytics_version()", self.clean_page_template)
         self.assertEqual(self.legacy.count('<script src="download-analytics.js" defer></script>'), 1)
@@ -107,7 +107,7 @@ class DownloadAnalyticsClientTests(unittest.TestCase):
 
     def test_older_learn_my_letters_page_uses_versioned_tracking(self):
         page = (ROOT / "resources" / "learn-my-letters-a-z" / "index.html").read_text(encoding="utf-8")
-        version = hashlib.sha256((ROOT / "site-tools" / "templates" / "download-analytics.js").read_bytes()).hexdigest()[:12]
+        version = hashlib.sha256(self.script.encode("utf-8")).hexdigest()[:12]
         self.assertIn(f'../../download-analytics.js?v={version}', page)
         self.assertEqual(page.count('class="resource-preview-link"'), 26)
         self.assertIn("/page-01.pdf", page)
