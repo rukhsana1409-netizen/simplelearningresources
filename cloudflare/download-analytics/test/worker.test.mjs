@@ -177,7 +177,7 @@ test("health check does not write analytics", async () => {
   assert.deepEqual(writes, []);
 });
 
-test("popular worksheets rank intentional downloads while excluding supporting and ambiguous legacy page clicks", async () => {
+test("popular worksheets rank all dashboard activity while excluding unknown and controlled resources", async () => {
   let queryRequest;
   const catalog = {
     resources: {
@@ -202,7 +202,7 @@ test("popular worksheets rank intentional downloads while excluding supporting a
     ]};
   }};
   const result = await queryPopularWorksheetIds(analytics, new Date("2026-11-19T18:00:00Z"), catalog, 5);
-  assert.deepEqual(result.resourceIds, ["counting-objects-1-5", "letter-sounds-a-z"]);
+  assert.deepEqual(result.resourceIds, ["letter-sounds-a-z", "cvc-words-read-spell", "counting-objects-1-5"]);
   assert.equal(result.range, "30");
   assert.equal(result.timeZone, "America/Detroit");
   assert.match(queryRequest.query, /SUM\(_sample_interval\)/);
@@ -246,18 +246,31 @@ test("dashboard separates ambiguous legacy page clicks from intentional download
   });
 });
 
-test("popular worksheets excludes preview and print usage", async () => {
+test("popular worksheets matches the dashboard 30-day activity ranking and tie break", async () => {
   const catalog = {resources: {
-    previews: {title: "Preview Only", pages: ["Page 1"]},
-    downloads: {title: "Downloaded", pages: ["Page 1"]},
+    "wh-questions": {title: "Learning WH Questions", pages: ["Page 1"]},
+    "long-ago": {title: "Long Ago & Me", pages: ["Page 1"]},
+    "addition-subtraction-within-10": {title: "Addition & Subtraction Within 10", pages: ["Page 1"]},
+    "compose-shapes": {title: "Compose Shapes", pages: ["Page 1"]},
+    "look-think-answer": {title: "Look, Think & Answer", pages: ["Page 1"]},
+    "download-only": {title: "Download Only", pages: ["Page 1"]},
   }};
   const analytics = {query: async () => ({data: [
-    {index1: "previews", blob1: "preview-open", double1: 1, clicks: 500},
-    {index1: "previews", blob1: "print-intent", double1: 1, clicks: 100},
-    {index1: "downloads", blob1: "page-download", double1: 1, clicks: 1},
+    {index1: "wh-questions", blob1: "pack-download", double1: 0, clicks: 21},
+    {index1: "long-ago", blob1: "page", double1: 1, clicks: 17},
+    {index1: "addition-subtraction-within-10", blob1: "page-download", double1: 1, clicks: 13},
+    {index1: "compose-shapes", blob1: "preview-open", double1: 1, clicks: 13},
+    {index1: "look-think-answer", blob1: "print-intent", double1: 1, clicks: 13},
+    {index1: "download-only", blob1: "page-download", double1: 1, clicks: 12},
   ]})};
   const result = await queryPopularWorksheetIds(analytics, new Date("2026-12-04T12:00:00Z"), catalog, 5);
-  assert.deepEqual(result.resourceIds, ["downloads"]);
+  assert.deepEqual(result.resourceIds, [
+    "wh-questions",
+    "long-ago",
+    "addition-subtraction-within-10",
+    "compose-shapes",
+    "look-think-answer",
+  ]);
 });
 
 test("popular worksheets endpoint exposes only cached resource ids to the site origin", async () => {
@@ -286,7 +299,7 @@ test("popular worksheets endpoint exposes only cached resource ids to the site o
     const second = await worker.fetch(request(), env);
     assert.equal(second.status, 200);
     assert.equal(queries, 1);
-    assert.equal([...cachedResponses.keys()][0], "https://worker.example/popular-worksheets?metric=v2-downloads");
+    assert.equal([...cachedResponses.keys()][0], "https://worker.example/popular-worksheets?metric=v3-dashboard-activity");
   } finally {
     globalThis.caches = originalCaches;
   }

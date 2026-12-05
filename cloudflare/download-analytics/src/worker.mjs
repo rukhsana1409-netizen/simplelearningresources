@@ -2,7 +2,7 @@ const ALLOWED_ORIGIN = "https://simplelearningresources.com";
 const MAX_BODY_BYTES = 1024;
 const RESOURCE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const GAME_EVENT_TYPES = new Set(["view", "start", "complete"]);
-const POPULAR_WORKSHEET_METRIC_VERSION = "v2-downloads";
+const POPULAR_WORKSHEET_METRIC_VERSION = "v3-dashboard-activity";
 
 import {DEFAULT_CATALOG_METADATA_FALLBACK_URL, DEFAULT_CATALOG_METADATA_URL, loadCatalogMetadata, renderDashboard, queryDashboardData, queryPopularWorksheetIds} from "./dashboard.mjs";
 import {DEFAULT_GAME_METADATA_FALLBACK_URL, DEFAULT_GAME_METADATA_URL, gameDashboardHeaders, loadGameMetadata, queryGameDashboardData, renderGameDashboard} from "./game-dashboard.mjs";

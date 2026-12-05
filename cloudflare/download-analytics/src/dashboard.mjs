@@ -156,14 +156,13 @@ export const queryPopularWorksheetIds = async (
     .filter(resource => knownIds.has(resource.id))
     .map(resource => ({
       id: resource.id,
-      packClicks: resource.fullPackClicks,
-      worksheetClicks: resource.fullPackClicks + resource.individualPageClicks,
+      title: resource.title,
+      activityClicks: resource.activityClicks,
     }))
-    .filter(resource => resource.worksheetClicks > 0)
+    .filter(resource => resource.activityClicks > 0)
     .sort((left, right) => (
-      right.worksheetClicks - left.worksheetClicks
-      || right.packClicks - left.packClicks
-      || left.id.localeCompare(right.id)
+      right.activityClicks - left.activityClicks
+      || left.title.localeCompare(right.title)
     ));
   return {
     resourceIds: resources.slice(0, limit).map(resource => resource.id),

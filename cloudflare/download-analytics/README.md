@@ -2,7 +2,7 @@
 
 This Worker records aggregate clicks on intentional worksheet PDF download controls from Learning Made Simple pages in Cloudflare Workers Analytics Engine. It also records worksheet preview opens and clicks on the website's Print Worksheet controls as separate usage metrics. It stores only the resource id, event type, and page number. It does not read or store cookies, IP addresses, user agents, referrers, or visitor identifiers. Direct visits to CDN PDF URLs, bookmarks, and actions initiated inside a browser PDF viewer remain outside these metrics.
 
-New browser events use version 2 and the `pack-download`, `page-download`, and `supporting-download` event types. The Worker continues to read version 1 events. Historical version 1 `page` events are reported separately as ambiguous legacy PDF-link clicks because they may include preview opens. They are preserved but excluded from Popular Worksheets rankings.
+New browser events use version 2 and the `pack-download`, `page-download`, and `supporting-download` event types. The Worker continues to read version 1 events. Historical version 1 `page` events are reported separately as ambiguous legacy PDF-link clicks because they may include preview opens. They remain preserved. Popular Worksheets follows the private dashboard's Last 30 Days activity ranking, including every displayed activity type, with title-based tie-breaking.
 
 The configuration uses a `workers.dev` route and the `lms_download_clicks` Analytics Engine dataset. It does not enable Workers Paid or any paid Cloudflare service. Confirm that the Cloudflare account remains on the Workers Free plan before deployment.
 
@@ -19,7 +19,7 @@ npx wrangler login
 npx wrangler deploy --config cloudflare/download-analytics/wrangler.toml
 ```
 
-The approved download endpoint is `https://lms-download-analytics.rukhsana1409.workers.dev/download`. Anonymous worksheet usage events use `/worksheet-event`. Preview opens and Print Worksheet clicks never contribute to download totals or Popular Worksheets rankings. A Print Worksheet click records intent to open the PDF for printing, not completed printing. After deploying the Worker, verify `/health` before deploying the website.
+The approved download endpoint is `https://lms-download-analytics.rukhsana1409.workers.dev/download`. Anonymous worksheet usage events use `/worksheet-event`. Preview opens and Print Worksheet clicks remain separate from download totals, while the dashboard and Popular Worksheets activity ranking include them as distinct activity. A Print Worksheet click records intent to open the PDF for printing, not completed printing. After deploying the Worker, verify `/health` before deploying the website.
 
 After the initial approved deployment, `.github/workflows/deploy-download-analytics.yml` validates and deploys this Worker when its code or generated catalog metadata changes on `main`. Configure repository Actions secrets named `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The API token needs only the account permissions required to deploy this existing Worker and its Analytics Engine binding. A failed validation or deployment remains visible as a failed GitHub Actions run and does not silently update production.
 
