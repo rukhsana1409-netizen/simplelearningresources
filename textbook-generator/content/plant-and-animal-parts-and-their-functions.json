@@ -1,0 +1,13 @@
+{
+  "title": "Plant and Animal Parts and Their Functions",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "plant-and-animal-parts-and-their-functions.pdf",
+  "asset_output": {
+    "resource_id": "plant-and-animal-parts-and-their-functions",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions",
+    "preview_directory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions",
+    "preview_dpi": 300
+  }
+}

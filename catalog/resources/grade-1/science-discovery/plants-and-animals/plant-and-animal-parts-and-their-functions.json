@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "plant-and-animal-parts-and-their-functions",
+  "status": "published",
+  "routing": {"slug": "plant-and-animal-parts-and-their-functions", "aliases": []},
+  "publication": {"publishedAt": "2026-12-05", "updatedAt": "2026-12-05"},
+  "title": "Plant and Animal Parts and Their Functions",
+  "description": "A seven-page Grade 1 Science mini-textbook about external plant and animal parts, their functions, and how people learn from parts in nature.",
+  "learningFocus": [
+    "Identify external parts of plants and animals and describe the function of each part (1-LS1-1).",
+    "Explain how roots, stems, leaves, and flowers help plants survive and grow.",
+    "Explain how legs, wings, fins, beaks, and other animal parts help animals meet their needs.",
+    "Recognize that people can learn from plant and animal parts when solving problems."
+  ],
+  "adultGuidance": "Read one or two pages at a time and pause to name the parts in each picture. Ask what job each part does and how it helps the plant or animal. Invite your child to find another plant or animal part nearby and explain its function. Use the final page to review the main ideas together.",
+  "resourceType": "mini-textbook",
+  "relatedResources": [],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "plants-and-animals",
+    "skills": ["plant-and-animal-parts-book"]
+  },
+  "keywords": ["Grade 1 plant and animal parts", "plant parts and functions", "animal parts and functions", "external parts science", "1-LS1-1 mini textbook"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "What Are External Parts?"},
+    {"label": "How Plant Parts Help Plants Survive and Grow"},
+    {"label": "How Animal Parts Help Animals Meet Their Needs"},
+    {"label": "Parts in Real Life"},
+    {"label": "People Learn from Plant and Animal Parts"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Plant and Animal Parts Mini-Textbook | Grade 1 Science",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about plant and animal parts, their functions, and ideas inspired by nature."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/plant-and-animal-parts-and-their-functions.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 168, "withinTopic": 1},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=plant-and-animal-parts-and-their-functions",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
+    "backLabel": "Back to Plants & Animals"
+  }
+}

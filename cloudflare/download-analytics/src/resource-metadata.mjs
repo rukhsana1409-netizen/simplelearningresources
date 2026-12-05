@@ -2450,5 +2450,22 @@ export const RESOURCE_METADATA = Object.freeze({
       "Loud or Soft? High or Low?",
       "Show What You Know"
     ]
+  },
+  "plant-and-animal-parts-and-their-functions": {
+    "title": "Plant and Animal Parts and Their Functions",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "Cover",
+      "What Are External Parts?",
+      "How Plant Parts Help Plants Survive and Grow",
+      "How Animal Parts Help Animals Meet Their Needs",
+      "Parts in Real Life",
+      "People Learn from Plant and Animal Parts",
+      "Remember These Facts"
+    ]
   }
 });

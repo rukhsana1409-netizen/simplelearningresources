@@ -110,6 +110,39 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn("Sound and Vibrations", html)
         self.assertEqual(related_ids, ["sound-and-vibrations"])
 
+    def test_plant_and_animal_parts_textbook_is_cataloged_without_practice(self):
+        textbook = self.by_id["plant-and-animal-parts-and-their-functions"]
+        self.assertEqual(textbook["ordering"]["catalog"], 168)
+        self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(textbook["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(textbook["relatedResources"], [])
+        self.assertEqual(len(textbook["pages"]), 7)
+        self.assertNotIn("answerKeyPdf", textbook["assets"])
+
+        html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
+        self.assertIn("Science mini-textbook", html)
+        self.assertIn("Download Complete Book (PDF)", html)
+        self.assertIn('class="textbook-reader" data-textbook-reader', html)
+        self.assertEqual(html.count('class="textbook-reader-page"'), 7)
+        self.assertNotIn('class="page-download"', html)
+        self.assertNotIn("Open Practice Worksheets", html)
+        self.assertEqual(related_ids, [])
+
+    def test_plant_and_animal_parts_approved_assets_are_locked(self):
+        expected = {
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions.pdf": "816c8018f97dc51879cfe398ad50970b77913c0cab8b19587b4637cab58b07f3",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p1-cover.pdf": "6b65e1fd26cf6ca07e1bf5e97df76335f7fc08d4341ba126c79d71ad80a46ca1",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p2-what-are-external-parts.pdf": "00f4adabace1ba30b8de749ef8dd96f3a6ec9e2e84b28c1b9c74e3196d5beed2",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p3-how-plant-parts-help-plants-survive-and-grow.pdf": "8975bc73be4f280c79650fa725a9f3e893c2ccdec6417768a4fce52bee26d665",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p4-how-animal-parts-help-animals-meet-their-needs.pdf": "bc6e1a2a8119d53871d786b32d2f43afdfb9381d0e343d89b363d9dff53cf9a3",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p5-parts-in-real-life.pdf": "704aef8eb943be79a1f226114895281cb865ca04f938181b44a0149aa002b8c3",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p6-people-learn-from-plant-and-animal-parts.pdf": "873d78d504fec1531566f154c7d2175f2d59bbfd7610e6c8fc0385cdc44d061c",
+            "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-p7-remember-these-facts.pdf": "c08f96955e1bc64a5e2ebb7b5790537837255f1025824743da643bc0159e8230",
+        }
+        for relative_path, expected_hash in expected.items():
+            actual_hash = hashlib.sha256((ROOT / relative_path).read_bytes()).hexdigest()
+            self.assertEqual(actual_hash, expected_hash, relative_path)
+
     def test_corrected_light_and_materials_assets_are_locked(self):
         expected = {
             "worksheets/grade-1/science/light-and-materials-practice/light-and-materials-practice.pdf": "aa36f2a1225450cc31aae3776606b73e781899ec98b28a0fb5f78b49cfe4fcc0",
@@ -241,6 +274,14 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertNotIn("answer_key_pdf", sound)
         self.assertEqual(sound_practice["asset_output"]["expected_page_count"], 5)
         self.assertTrue(sound_practice["answer_key_pdf"].endswith("-parent-guide.pdf"))
+
+        plant_animal_parts = json.loads(
+            (ROOT / "textbook-generator/content/plant-and-animal-parts-and-their-functions.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(plant_animal_parts["asset_output"]["expected_page_count"], 7)
+        self.assertNotIn("answer_key_pdf", plant_animal_parts)
 
 
 if __name__ == "__main__":
