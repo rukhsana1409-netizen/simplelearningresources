@@ -10,7 +10,7 @@ const responseHeaders = object => {
   return headers;
 };
 
-const normalizeEtag = value => value.trim().replace(/^W\//i, "");
+const normalizeEtag = value => value.trim().replace(/^W\//i, "").replace(/^"|"$/g, "");
 
 export const etagMatches = (headerValue, objectEtag) => {
   if (!headerValue) return false;
@@ -62,7 +62,8 @@ export const handleRequest = async (request, env, ctx, cache) => {
   const hasRange = request.headers.has("Range");
   const cacheKey = new Request(`${new URL(request.url).origin}/${key}`);
   if (!hasRange) {
-    const cached = await cache.match(cacheKey);
+    const cacheLookup = new Request(cacheKey, {headers: request.headers});
+    const cached = await cache.match(cacheLookup);
     if (cached) return cached;
   }
 

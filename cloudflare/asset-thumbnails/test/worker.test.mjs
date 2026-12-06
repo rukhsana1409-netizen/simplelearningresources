@@ -12,7 +12,10 @@ const metadata = {
 const invoke = async (options = {}) => {
   const puts = [];
   const cache = {
-    match: async () => options.cached || null,
+    match: async key => {
+      if (options.onCacheMatch) options.onCacheMatch(key);
+      return options.cached || null;
+    },
     put: async (key, response) => puts.push({key, response}),
   };
   const calls = [];
@@ -50,6 +53,27 @@ test("answers matching conditional requests with 304 and no object body read", a
   assert.equal(response.headers.get("Cache-Control"), THUMBNAIL_CACHE_CONTROL);
   assert.deepEqual(calls.map(call => call[0]), ["head"]);
   assert.equal(puts.length, 0);
+});
+
+test("matches quoted request validators to raw R2 entity tags", async () => {
+  const originalEtag = metadata.httpEtag;
+  metadata.httpEtag = "preview-etag";
+  try {
+    const {response, calls} = await invoke({headers: {"If-None-Match": '"preview-etag"'}});
+    assert.equal(response.status, 304);
+    assert.deepEqual(calls.map(call => call[0]), ["head"]);
+  } finally {
+    metadata.httpEtag = originalEtag;
+  }
+});
+
+test("preserves conditional headers in cache lookups", async () => {
+  let lookup;
+  await invoke({
+    headers: {"If-None-Match": '"different-etag"'},
+    onCacheMatch: request => { lookup = request; },
+  });
+  assert.equal(lookup.headers.get("If-None-Match"), '"different-etag"');
 });
 
 test("preserves single-range thumbnail delivery", async () => {
