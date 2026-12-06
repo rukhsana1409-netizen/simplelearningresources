@@ -17,6 +17,7 @@ from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 import pymupdf
+from PIL import Image
 
 from bundle_assets import BundleAssetContract
 
@@ -90,6 +91,8 @@ def mime_type_for_path(path: Path) -> str:
         return "application/pdf"
     if suffix == ".png":
         return "image/png"
+    if suffix == ".webp":
+        return "image/webp"
     raise ValueError(f"Unsupported upload type: {path}")
 
 
@@ -160,6 +163,16 @@ def _page_assets(
                 contract.preview_path(page_number),
             )
         )
+        web_preview_path = contract.web_preview_path(page_number)
+        if web_preview_path is not None:
+            assets.append(
+                _upload_asset(
+                    repository_root,
+                    contract.resource_id,
+                    page_number,
+                    web_preview_path,
+                )
+            )
     return assets
 
 
@@ -274,8 +287,19 @@ def validate_assets(
                     f"Preview must be {expected_label}: {asset.local_path} is "
                     f"{preview.width}x{preview.height}"
                 )
+        elif asset.mime_type == "image/webp":
+            with Image.open(asset.local_path) as preview:
+                if preview.format != "WEBP" or preview.size != (612, 792):
+                    raise ValueError(
+                        f"Web preview must be 612x792 WebP: {asset.local_path} is "
+                        f"{preview.size} {preview.format}"
+                    )
         if asset.page_number is not None:
-            kind = "pdf" if asset.mime_type == "application/pdf" else "png"
+            kind = {
+                "application/pdf": "pdf",
+                "image/png": "png",
+                "image/webp": "webp",
+            }[asset.mime_type]
             page_numbers.setdefault((asset.resource_id, kind), []).append(asset.page_number)
     for (resource_id, kind), numbers in page_numbers.items():
         expected = list(range(1, max(numbers) + 1))

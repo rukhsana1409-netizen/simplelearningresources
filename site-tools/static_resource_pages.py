@@ -217,6 +217,16 @@ def render_page(
         label = page_label(resource, index)
         alt = default_preview_alt(resource, index)
         preview_url = _absolute_url(asset_origin, f"{resource['assets']['previewDirectory']}/page-{number:02d}.png")
+        web_preview = resource["assets"].get("webPreview")
+        web_preview_url = (
+            _absolute_url(asset_origin, f"{web_preview['directory']}/page-{number:02d}.webp")
+            if web_preview else None
+        )
+        picture_open = (
+            f'<picture><source type="image/webp" srcset="{escape(web_preview_url, quote=True)}">'
+            if web_preview_url else ""
+        )
+        picture_close = "</picture>" if web_preview_url else ""
         pdf_url = _absolute_url(asset_origin, f"{resource['assets']['pagePdfDirectory']}/page-{number:02d}.pdf")
         loading = "eager" if index == 0 else "lazy"
         if is_textbook:
@@ -229,7 +239,7 @@ def render_page(
         preview_cards.append(f"""        <article class="resource-page-preview">
         <h3>{escape(label)}</h3>
         <a class="resource-preview-link" href="{escape(pdf_url, quote=True)}" aria-label="Open {escape(label, quote=True)} PDF">
-          <img src="{escape(preview_url, quote=True)}" alt="{escape(alt, quote=True)}" width="{resource['assets']['preview']['width']}" height="{resource['assets']['preview']['height']}" loading="{loading}" decoding="async">
+          {picture_open}<img src="{escape(preview_url, quote=True)}" alt="{escape(alt, quote=True)}" width="{resource['assets']['preview']['width']}" height="{resource['assets']['preview']['height']}" loading="{loading}" decoding="async">{picture_close}
         </a>
         <div class="page-actions">
           <a class="page-download" href="{escape(pdf_url, quote=True)}?download=1" download>Download {escape(label)}</a>

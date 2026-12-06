@@ -33,7 +33,14 @@
     "bundlePdf": "worksheets/preschool/thinking/animals/animals.pdf",
     "pagePdfDirectory": "worksheets/preschool/thinking/animals/animals",
     "previewDirectory": "thumbnails/preschool/thinking/animals/animals",
-    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}
+    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"},
+    "webPreview": {
+      "directory": "thumbnails/preschool/thinking/animals/animals/web-v1",
+      "width": 612,
+      "height": 792,
+      "format": "webp",
+      "quality": 84
+    }
   },
   "seo": {
     "title": "Preschool Animal Activities | Learning Made Simple",

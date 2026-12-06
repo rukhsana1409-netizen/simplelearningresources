@@ -8,6 +8,7 @@
     "expected_page_count": 5,
     "page_pdf_directory": "worksheets/preschool/thinking/animals/animals",
     "preview_directory": "thumbnails/preschool/thinking/animals/animals",
+    "web_preview_directory": "thumbnails/preschool/thinking/animals/animals/web-v1",
     "preview_dpi": 144
   }
 }

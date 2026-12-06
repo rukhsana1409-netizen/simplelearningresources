@@ -79,6 +79,22 @@ class PublishingSafetyTests(unittest.TestCase):
             {asset.object_key for asset in assets},
         )
 
+    def test_animals_pilot_adds_only_five_webp_preview_objects(self):
+        config = GENERATOR_DIR / "content/animals.json"
+
+        assets = collect_resource_assets(REPOSITORY_ROOT, config)
+
+        self.assertEqual(len(assets), 16)
+        webp_assets = [asset for asset in assets if asset.mime_type == "image/webp"]
+        self.assertEqual(len(webp_assets), 5)
+        self.assertEqual(
+            {asset.object_key for asset in webp_assets},
+            {
+                f"thumbnails/preschool/thinking/animals/animals/web-v1/page-{page:02d}.webp"
+                for page in range(1, 6)
+            },
+        )
+
     def test_backfill_allowlist_contains_only_expected_page_assets(self):
         assets = collect_backfill_assets(REPOSITORY_ROOT)
 
@@ -92,6 +108,7 @@ class PublishingSafetyTests(unittest.TestCase):
     def test_mime_type_is_derived_strictly_from_supported_extensions(self):
         self.assertEqual(mime_type_for_path(Path("page-01.pdf")), "application/pdf")
         self.assertEqual(mime_type_for_path(Path("page-01.png")), "image/png")
+        self.assertEqual(mime_type_for_path(Path("page-01.webp")), "image/webp")
         with self.assertRaisesRegex(ValueError, "Unsupported upload type"):
             mime_type_for_path(Path("page-01.jpg"))
 

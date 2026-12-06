@@ -39,6 +39,7 @@ class BundleAssetContract:
     expected_page_count: int
     page_pdf_directory: Path
     preview_directory: Path
+    web_preview_directory: Path | None = None
     preview_dpi: int = DEFAULT_PREVIEW_DPI
 
     @classmethod
@@ -61,6 +62,10 @@ class BundleAssetContract:
             preview_directory=_validated_relative_directory(
                 values.get("preview_directory"), "preview_directory"
             ),
+            web_preview_directory=(
+                _validated_relative_directory(values.get("web_preview_directory"), "web_preview_directory")
+                if values.get("web_preview_directory") is not None else None
+            ),
             preview_dpi=preview_dpi,
         )
 
@@ -69,6 +74,11 @@ class BundleAssetContract:
 
     def preview_path(self, page_number: int) -> Path:
         return self.preview_directory / f"page-{page_number:02d}.png"
+
+    def web_preview_path(self, page_number: int) -> Path | None:
+        if self.web_preview_directory is None:
+            return None
+        return self.web_preview_directory / f"page-{page_number:02d}.webp"
 
 
 @dataclass(frozen=True)

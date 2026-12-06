@@ -498,11 +498,31 @@ def validate_catalog(
         if not isinstance(assets, dict):
             raise CatalogValidationError(f"{resource_id}: assets must be an object")
         required_asset_fields = {"bundlePdf", "pagePdfDirectory", "previewDirectory", "preview"}
-        if not required_asset_fields.issubset(assets) or set(assets) - required_asset_fields - {"answerKeyPdf"}:
+        optional_asset_fields = {"answerKeyPdf", "webPreview"}
+        if not required_asset_fields.issubset(assets) or set(assets) - required_asset_fields - optional_asset_fields:
             raise CatalogValidationError(f"{resource_id}: assets has unsupported or missing fields")
         bundle = _require_string(assets.get("bundlePdf"), "assets.bundlePdf", resource_id)
         if "answerKeyPdf" in assets:
             _require_string(assets["answerKeyPdf"], "assets.answerKeyPdf", resource_id)
+        if "webPreview" in assets:
+            web_preview = assets["webPreview"]
+            expected_fields = {"directory", "width", "height", "format", "quality"}
+            expected_directory_prefix = f"{assets.get('previewDirectory')}/web-v"
+            if (
+                not isinstance(web_preview, dict)
+                or set(web_preview) != expected_fields
+                or not isinstance(web_preview.get("directory"), str)
+                or not web_preview["directory"].startswith(expected_directory_prefix)
+                or not web_preview["directory"][len(expected_directory_prefix):].isdigit()
+                or web_preview.get("width") != 612
+                or web_preview.get("height") != 792
+                or web_preview.get("format") != "webp"
+                or web_preview.get("quality") != 84
+            ):
+                raise CatalogValidationError(
+                    f"{resource_id}: webPreview must use a versioned web-vN directory and "
+                    "the supported 612x792 WebP contract"
+                )
         page_directory = _require_string(
             assets.get("pagePdfDirectory"), "assets.pagePdfDirectory", resource_id
         )
