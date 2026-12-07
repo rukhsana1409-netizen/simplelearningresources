@@ -1,0 +1,14 @@
+{
+  "title": "Plant and Animal Parts and Their Functions Practice",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "plant-and-animal-parts-and-their-functions-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice/plant-and-animal-parts-and-their-functions-practice-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "plant-and-animal-parts-and-their-functions-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice/plant-and-animal-parts-and-their-functions-practice",
+    "preview_directory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions-practice",
+    "preview_dpi": 300
+  }
+}

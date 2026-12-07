@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "plant-and-animal-parts-and-their-functions-practice",
+  "status": "published",
+  "routing": {"slug": "plant-and-animal-parts-and-their-functions-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-07", "updatedAt": "2026-12-07"},
+  "title": "Plant and Animal Parts and Their Functions Practice",
+  "description": "Five Grade 1 Science worksheets for identifying plant and animal parts, explaining their functions, connecting nature to inventions, and designing a solution inspired by nature.",
+  "learningFocus": [
+    "Identify and sort external plant and animal parts.",
+    "Explain how roots, stems, leaves, flowers, legs, wings, fins, and beaks help living things.",
+    "Connect structures in nature with human-made solutions and complete a simple design challenge (1-LS1-1)."
+  ],
+  "adultGuidance": "Talk about plant and animal parts as you go through the day. Ask what each part does and how it helps. Look at a houseplant together and name its root, stem, leaves, and flower. Let your child try the two-leaves activity and the design challenge, and describe their idea in their own words.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["plant-and-animal-parts-and-their-functions"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "plants-and-animals",
+    "skills": ["plant-and-animal-parts-practice"]
+  },
+  "keywords": [
+    "Grade 1 plant and animal parts worksheets",
+    "plant parts and functions practice",
+    "animal parts and functions practice",
+    "nature inspired design worksheet",
+    "1-LS1-1 practice"
+  ],
+  "pages": [
+    {"label": "Plant Parts or Animal Parts?"},
+    {"label": "How Do Plant Parts Help?"},
+    {"label": "How Do Animal Parts Help?"},
+    {"label": "Inspired by Nature"},
+    {"label": "Design Like Nature!"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice/plant-and-animal-parts-and-their-functions-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice/plant-and-animal-parts-and-their-functions-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice/plant-and-animal-parts-and-their-functions-practice",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Plant and Animal Parts Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets about plant and animal parts, their functions, ideas inspired by nature, and a simple design challenge."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/plant-and-animal-parts-and-their-functions-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 169, "withinTopic": 2},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=plant-and-animal-parts-and-their-functions-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
+    "backLabel": "Back to Plants & Animals"
+  }
+}

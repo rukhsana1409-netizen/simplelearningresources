@@ -1,6 +1,6 @@
 {
-  "version": "3015bf65f7617015",
-  "resourceCount": 167,
+  "version": "751b676868fa5250",
+  "resourceCount": 168,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2468,6 +2468,21 @@
         "Parts in Real Life",
         "People Learn from Plant and Animal Parts",
         "Remember These Facts"
+      ]
+    },
+    "plant-and-animal-parts-and-their-functions-practice": {
+      "title": "Plant and Animal Parts and Their Functions Practice",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "science-discovery",
+        "topic": "plants-and-animals"
+      },
+      "pages": [
+        "Plant Parts or Animal Parts?",
+        "How Do Plant Parts Help?",
+        "How Do Animal Parts Help?",
+        "Inspired by Nature",
+        "Design Like Nature!"
       ]
     }
   }

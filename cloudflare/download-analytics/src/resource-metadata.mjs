@@ -2467,5 +2467,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "People Learn from Plant and Animal Parts",
       "Remember These Facts"
     ]
+  },
+  "plant-and-animal-parts-and-their-functions-practice": {
+    "title": "Plant and Animal Parts and Their Functions Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "Plant Parts or Animal Parts?",
+      "How Do Plant Parts Help?",
+      "How Do Animal Parts Help?",
+      "Inspired by Nature",
+      "Design Like Nature!"
+    ]
   }
 });

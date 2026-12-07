@@ -110,12 +110,15 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn("Sound and Vibrations", html)
         self.assertEqual(related_ids, ["sound-and-vibrations"])
 
-    def test_plant_and_animal_parts_textbook_is_cataloged_without_practice(self):
+    def test_plant_and_animal_parts_textbook_links_to_practice(self):
         textbook = self.by_id["plant-and-animal-parts-and-their-functions"]
         self.assertEqual(textbook["ordering"]["catalog"], 168)
         self.assertEqual(textbook["resourceType"], "mini-textbook")
         self.assertEqual(textbook["taxonomy"]["topic"], "plants-and-animals")
-        self.assertEqual(textbook["relatedResources"], [])
+        self.assertEqual(
+            textbook["relatedResources"],
+            ["plant-and-animal-parts-and-their-functions-practice"],
+        )
         self.assertEqual(len(textbook["pages"]), 7)
         self.assertNotIn("answerKeyPdf", textbook["assets"])
 
@@ -125,8 +128,47 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn('class="textbook-reader" data-textbook-reader', html)
         self.assertEqual(html.count('class="textbook-reader-page"'), 7)
         self.assertNotIn('class="page-download"', html)
-        self.assertNotIn("Open Practice Worksheets", html)
-        self.assertEqual(related_ids, [])
+        self.assertIn("Open Practice Worksheets", html)
+        self.assertEqual(
+            related_ids,
+            ["plant-and-animal-parts-and-their-functions-practice"],
+        )
+
+    def test_plant_and_animal_parts_practice_is_cataloged_and_links_to_book(self):
+        practice = self.by_id["plant-and-animal-parts-and-their-functions-practice"]
+        self.assertEqual(practice["ordering"]["catalog"], 169)
+        self.assertEqual(practice["resourceType"], "worksheet-pack")
+        self.assertEqual(practice["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(
+            practice["relatedResources"],
+            ["plant-and-animal-parts-and-their-functions"],
+        )
+        self.assertEqual(len(practice["pages"]), 5)
+        self.assertTrue(practice["assets"]["answerKeyPdf"].endswith("-parent-guide.pdf"))
+
+        html, related_ids = render_page(practice, self.resources, self.site, self.taxonomy)
+        self.assertIn("Download Complete Pack", html)
+        self.assertIn("Download Parent Guide", html)
+        self.assertIn("Plant and Animal Parts and Their Functions", html)
+        self.assertEqual(related_ids, ["plant-and-animal-parts-and-their-functions"])
+
+    def test_plant_and_animal_parts_practice_approved_assets_are_locked(self):
+        expected = {
+            "plant-and-animal-parts-and-their-functions-practice.pdf": "389ee8fd52570ff8dad08412f02badeb44e55cd235a17b87ff489738ec83b03b",
+            "plant-and-animal-parts-and-their-functions-practice-p1-plant-parts-or-animal-parts.pdf": "a99b28714b0fdd258d2ed0c7cc1757a263bd29f7ded41ab2dfe8739fa066ef77",
+            "plant-and-animal-parts-and-their-functions-practice-p2-how-do-plant-parts-help.pdf": "8097e0efd46b5ec5ee51c455539093bffbc7728fbb56fe2c93a6f36f6abb1cc4",
+            "plant-and-animal-parts-and-their-functions-practice-p3-how-do-animal-parts-help.pdf": "640568356200febb1623aa208821d242c663359dc9dcce5f2ab9f2c81ad00b7a",
+            "plant-and-animal-parts-and-their-functions-practice-p4-inspired-by-nature.pdf": "9adecca6036e0afb177af4c0358057e30ac15a268cc1365b99190b17df09e784",
+            "plant-and-animal-parts-and-their-functions-practice-p5-design-like-nature.pdf": "5e3eccd7e2141a76d0d3f56a44879ab9766be91b3faa5518fc0a8cbada4936a0",
+            "plant-and-animal-parts-and-their-functions-practice-parent-guide.pdf": "26cea2274a0eb67f43cd1de8bf888ace8fd0a4b8d28126b2607f81e0eafed3c6",
+        }
+        root = ROOT / "worksheets/grade-1/science/plant-and-animal-parts-and-their-functions-practice"
+        for filename, expected_hash in expected.items():
+            self.assertEqual(
+                hashlib.sha256((root / filename).read_bytes()).hexdigest(),
+                expected_hash,
+                filename,
+            )
 
     def test_plant_and_animal_parts_approved_assets_are_locked(self):
         expected = {
@@ -282,6 +324,16 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         )
         self.assertEqual(plant_animal_parts["asset_output"]["expected_page_count"], 7)
         self.assertNotIn("answer_key_pdf", plant_animal_parts)
+
+        plant_animal_parts_practice = json.loads(
+            (ROOT / "worksheet-generator/content/plant-and-animal-parts-and-their-functions-practice.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(plant_animal_parts_practice["asset_output"]["expected_page_count"], 5)
+        self.assertTrue(
+            plant_animal_parts_practice["answer_key_pdf"].endswith("-parent-guide.pdf")
+        )
 
 
 if __name__ == "__main__":
