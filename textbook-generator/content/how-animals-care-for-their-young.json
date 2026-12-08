@@ -1,0 +1,13 @@
+{
+  "title": "How Animals Care for Their Young",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "how-animals-care-for-their-young.pdf",
+  "asset_output": {
+    "resource_id": "how-animals-care-for-their-young",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young",
+    "preview_directory": "thumbnails/grade-1/science/plants-and-animals/how-animals-care-for-their-young",
+    "preview_dpi": 300
+  }
+}

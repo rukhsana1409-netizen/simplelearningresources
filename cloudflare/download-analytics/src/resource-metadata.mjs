@@ -2482,5 +2482,22 @@ export const RESOURCE_METADATA = Object.freeze({
       "Inspired by Nature",
       "Design Like Nature!"
     ]
+  },
+  "how-animals-care-for-their-young": {
+    "title": "How Animals Care for Their Young",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "Cover",
+      "What Are Parents and Offspring?",
+      "How Do Young Animals Communicate Their Needs?",
+      "How Do Parent Animals Respond?",
+      "Feeding and Protecting Young Animals",
+      "Patterns That Help Offspring Survive",
+      "Remember These Facts"
+    ]
   }
 });

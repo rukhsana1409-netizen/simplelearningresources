@@ -283,6 +283,59 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertIn("Light and Its Sources", html)
         self.assertEqual(related_ids, ["light-and-its-sources"])
 
+    def test_how_animals_care_for_their_young_uses_shared_textbook_reader(self):
+        textbook = self.by_id["how-animals-care-for-their-young"]
+        self.assertEqual(textbook["ordering"]["catalog"], 170)
+        self.assertEqual(textbook["resourceType"], "mini-textbook")
+        self.assertEqual(textbook["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(len(textbook["pages"]), 7)
+        self.assertNotIn("answerKeyPdf", textbook["assets"])
+
+        html, related_ids = render_page(textbook, self.resources, self.site, self.taxonomy)
+        self.assertIn("Science mini-textbook", html)
+        self.assertIn("Download Complete Book (PDF)", html)
+        self.assertIn('class="textbook-reader" data-textbook-reader', html)
+        self.assertEqual(html.count('class="textbook-reader-page"'), 7)
+        self.assertNotIn('class="page-download"', html)
+        self.assertIn("Plant and Animal Parts and Their Functions", html)
+        self.assertEqual(
+            related_ids,
+            ["plant-and-animal-parts-and-their-functions"],
+        )
+
+    def test_how_animals_care_for_their_young_approved_assets_are_locked(self):
+        expected = {
+            "how-animals-care-for-their-young.pdf": "2a82607872c09225282f5ec2a363f98793e3475d943920373f94f329743d99f0",
+            "how-animals-care-for-their-young-p1-cover.pdf": "8b3a5cd11df56c23b26715977770ef1ef3a36bf5fa3f2df734356661ffc32006",
+            "how-animals-care-for-their-young-p2-what-are-parents-and-offspring.pdf": "aa353b494e1e0f9523481efbda533667b43c900e48fce2cc409902a145cec3b6",
+            "how-animals-care-for-their-young-p3-how-do-young-animals-communicate-their-needs.pdf": "7f77ec42dec4cd1981cad50644b905bd0c4b8abbd8798c8f22d018bedf93a2e6",
+            "how-animals-care-for-their-young-p4-how-do-parent-animals-respond.pdf": "2174589fae4f3a823e9917cb44f80cf62410bfecc3a8ec06b8b7a23f85a1a336",
+            "how-animals-care-for-their-young-p5-feeding-and-protecting-young-animals.pdf": "89eb90af53c2616acb204966a851d5ab8612b35c50581951fac71abd68fa7982",
+            "how-animals-care-for-their-young-p6-patterns-that-help-offspring-survive.pdf": "9506bfbe9ca302ea9024ab2fea25a1bf0c6f1e80413aec8cc90de8a5b851a352",
+            "how-animals-care-for-their-young-p7-remember-these-facts.pdf": "2123a1dc8465bff03d9b7d42a94344f0f37493d84079c09cfb43cd2ccd71d9ac",
+            "preview-1.png": "4a93ae8c3f700e640966b7e5ad7983d50628fcc178b5ec46fdc577be18503b42",
+            "preview-2.png": "76c0da9e75641e31a823f47815818d89e2181fc664dd9cd3ba139d6c87b41e15",
+            "preview-3.png": "45c9a21d1a5bf79c9f79ef0be7f1c22c57900237dce508b26842dd19ce1e33ed",
+            "preview-4.png": "2e8f074329b068409a16f134c7a7bb96963b35b9039b04d89d4c5a0653df7bc9",
+            "preview-5.png": "e228ada9b98f842f5ade8ce5febcf0c35740baca12b5cb6717235f0c547a3e8f",
+            "preview-6.png": "e2c32ace6999aa36a164160d8fb48ec1dfe58f076353c3b18381952219356409",
+            "preview-7.png": "b8f30e2f1ba9db389167d81c4b6d3d85ff00bd2a057c61b0e6d5ab20b494e54b",
+        }
+        root = ROOT / "textbooks/grade-1/science/how-animals-care-for-their-young"
+        for filename, expected_hash in expected.items():
+            self.assertEqual(
+                hashlib.sha256((root / filename).read_bytes()).hexdigest(),
+                expected_hash,
+                filename,
+            )
+        builder_bytes = (
+            ROOT / "textbook-generator/build_how_animals_care_for_their_young.py"
+        ).read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(
+            hashlib.sha256(builder_bytes).hexdigest(),
+            "46b27cc82a5028e6ba9610049acfe2f716700cfc838d5054e2057af2840eaa04",
+        )
+
     def test_publisher_contracts_cover_15_and_12_objects(self):
         textbook = json.loads(
             (ROOT / "textbook-generator/content/light-and-its-sources.json").read_text(encoding="utf-8")
@@ -334,6 +387,14 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         self.assertTrue(
             plant_animal_parts_practice["answer_key_pdf"].endswith("-parent-guide.pdf")
         )
+
+        animal_care = json.loads(
+            (ROOT / "textbook-generator/content/how-animals-care-for-their-young.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(animal_care["asset_output"]["expected_page_count"], 7)
+        self.assertNotIn("answer_key_pdf", animal_care)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "id": "how-animals-care-for-their-young",
+  "status": "published",
+  "routing": {"slug": "how-animals-care-for-their-young", "aliases": []},
+  "publication": {"publishedAt": "2026-12-07", "updatedAt": "2026-12-07"},
+  "title": "How Animals Care for Their Young",
+  "description": "A seven-page Grade 1 Science mini-textbook about how young animals communicate their needs and how parents respond with food, warmth, and protection.",
+  "learningFocus": [
+    "Explain that young animals communicate their needs and parent animals respond in ways that help their offspring (1-LS1-2).",
+    "Identify patterns of feeding, warming, and protecting young animals.",
+    "Describe how food, warmth, and protection help young animals survive and grow."
+  ],
+  "adultGuidance": "Read one or two pages at a time and pause to notice what each young animal does and how the parent responds. Ask what need the sound or behavior communicates and how food, warmth, or protection helps. Invite your child to retell one parent-and-offspring pattern using first and then.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["plant-and-animal-parts-and-their-functions"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "plants-and-animals",
+    "skills": ["how-animals-care-young-book"]
+  },
+  "keywords": ["Grade 1 animal parents", "how animals care for young", "parents and offspring", "animal behavior patterns", "1-LS1-2 mini textbook"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "What Are Parents and Offspring?"},
+    {"label": "How Do Young Animals Communicate Their Needs?"},
+    {"label": "How Do Parent Animals Respond?"},
+    {"label": "Feeding and Protecting Young Animals"},
+    {"label": "Patterns That Help Offspring Survive"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/how-animals-care-for-their-young",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "How Animals Care for Their Young | Grade 1 Science",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about how animal parents respond to their young with food, warmth, and protection."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/how-animals-care-for-their-young.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 170, "withinTopic": 3},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=how-animals-care-for-their-young",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
+    "backLabel": "Back to Plants & Animals"
+  }
+}
