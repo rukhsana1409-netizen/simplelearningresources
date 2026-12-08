@@ -2071,7 +2071,9 @@ export const RESOURCE_METADATA = Object.freeze({
       "Pick Your How-To",
       "Order the Steps",
       "Write the Steps",
-      "Close It and Check It"
+      "Close It and Check It",
+      "All About a Topic",
+      "Draw It and Check It"
     ]
   },
   "describe-and-show-it": {
@@ -2139,11 +2141,16 @@ export const RESOURCE_METADATA = Object.freeze({
       "topic": "high-frequency-words"
     },
     "pages": [
-      "Meet the Words",
-      "Meet More Words",
-      "Spell the Words",
-      "Use the Words in Sentences",
-      "Read and Write on Your Own"
+      "Meet the Words: Set 1",
+      "Meet More Words: Set 2",
+      "Spell the Words: Set 1",
+      "Use the Words in Sentences: Set 2",
+      "Read and Write on Your Own: Sets 1 and 2",
+      "Meet More Words: Set 3",
+      "Meet More Words: Set 4",
+      "Spell the Words: Set 3",
+      "Use the Words in Sentences: Set 4",
+      "Read and Write on Your Own: Sets 3 and 4"
     ]
   },
   "coins-and-money": {
@@ -2513,6 +2520,23 @@ export const RESOURCE_METADATA = Object.freeze({
       "Build the Contraction",
       "Use Contractions in Sentences",
       "Read and Write on Your Own"
+    ]
+  },
+  "patterns-in-the-sky": {
+    "title": "Patterns in the Sky",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "earth-and-space"
+    },
+    "pages": [
+      "Cover",
+      "The Sun Appears to Move Across the Sky",
+      "Day and Night",
+      "The Moon Looks Like It Changes Shape",
+      "Stars in the Night Sky",
+      "Days Are Longer in Summer",
+      "Remember These Facts"
     ]
   }
 });

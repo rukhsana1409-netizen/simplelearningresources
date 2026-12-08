@@ -1,15 +1,15 @@
 {
   "adultGuidance": "Let your child pick one real small moment, a walk, a snack, a game, a visit. Read the story together, help them add one detail, and celebrate the writing. If your child cannot think of a moment, offer two of your own small moments and let them choose one.",
   "assets": {
-    "bundlePdf": "worksheets/grade-1/reading/small-moments/small-moments.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/reading/small-moments/small-moments",
+    "bundlePdf": "worksheets/grade-1/reading/small-moments/small-moments-v2.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/reading/small-moments/small-moments-v2",
     "preview": {
-      "dpi": 144,
+      "dpi": 300,
       "format": "png",
-      "height": 1584,
-      "width": 1224
+      "height": 3300,
+      "width": 2550
     },
-    "previewDirectory": "thumbnails/grade-1/reading/writing/small-moments"
+    "previewDirectory": "thumbnails/grade-1/reading/writing/small-moments-v2"
   },
   "description": "Plan a small moment, tell it in order, add details, write the story, and revise it.",
   "id": "small-moments",
@@ -25,7 +25,7 @@
     "Tell the moment in order using First, Next, and Last.",
     "Add details about who was there, where it happened, and how it felt.",
     "Write the story independently on open lines, with a picture to match.",
-    "Revise the story by adding one more detail."
+    "Revise the story by adding one more detail and check one word for a familiar spelling pattern."
   ],
   "legacy": {
     "backHref": "topic.html?grade=Grade%201&subject=Reading%20%26%20Language&topic=Writing",
@@ -55,7 +55,7 @@
   ],
   "publication": {
     "publishedAt": "2026-11-11",
-    "updatedAt": "2026-11-11"
+    "updatedAt": "2026-12-08"
   },
   "routing": {
     "aliases": [],

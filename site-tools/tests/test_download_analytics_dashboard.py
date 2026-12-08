@@ -78,11 +78,16 @@ class DownloadAnalyticsDashboardTests(unittest.TestCase):
             "title": "High-Frequency Words: Read, Spell & Use",
             "taxonomy": {"grade": "grade-1", "subject": "reading-language", "topic": "high-frequency-words"},
             "pages": [
-                "Meet the Words",
-                "Meet More Words",
-                "Spell the Words",
-                "Use the Words in Sentences",
-                "Read and Write on Your Own",
+                "Meet the Words: Set 1",
+                "Meet More Words: Set 2",
+                "Spell the Words: Set 1",
+                "Use the Words in Sentences: Set 2",
+                "Read and Write on Your Own: Sets 1 and 2",
+                "Meet More Words: Set 3",
+                "Meet More Words: Set 4",
+                "Spell the Words: Set 3",
+                "Use the Words in Sentences: Set 4",
+                "Read and Write on Your Own: Sets 3 and 4",
             ],
         })
         self.assertEqual(metadata["coins-and-money"], {

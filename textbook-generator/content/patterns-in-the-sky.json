@@ -1,0 +1,13 @@
+{
+  "title": "Patterns in the Sky",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "patterns-in-the-sky.pdf",
+  "asset_output": {
+    "resource_id": "patterns-in-the-sky",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/patterns-in-the-sky/patterns-in-the-sky",
+    "preview_directory": "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky",
+    "preview_dpi": 300
+  }
+}

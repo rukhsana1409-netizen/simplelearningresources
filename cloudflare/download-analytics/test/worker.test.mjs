@@ -661,11 +661,16 @@ test("prepositions resolves from complete generated catalog metadata", () => {
 test("high-frequency words resolves after moving to its dedicated catalog category", () => {
   assert.equal(RESOURCE_METADATA["high-frequency-words"].title, "High-Frequency Words: Read, Spell & Use");
   assert.deepEqual(RESOURCE_METADATA["high-frequency-words"].pages, [
-    "Meet the Words",
-    "Meet More Words",
-    "Spell the Words",
-    "Use the Words in Sentences",
-    "Read and Write on Your Own",
+    "Meet the Words: Set 1",
+    "Meet More Words: Set 2",
+    "Spell the Words: Set 1",
+    "Use the Words in Sentences: Set 2",
+    "Read and Write on Your Own: Sets 1 and 2",
+    "Meet More Words: Set 3",
+    "Meet More Words: Set 4",
+    "Spell the Words: Set 3",
+    "Use the Words in Sentences: Set 4",
+    "Read and Write on Your Own: Sets 3 and 4",
   ]);
   const data = buildDashboardData([
     {index1: "high-frequency-words", blob1: "supporting", double1: 0, clicks: 1},

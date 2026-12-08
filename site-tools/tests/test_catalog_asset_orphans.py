@@ -22,6 +22,48 @@ LEGACY_ASSET_ALLOWLIST = {
     },
 }
 
+# Locked v1 assets retained as rebuild/audit sources after approved v2 releases.
+SUPERSEDED_ASSET_ALLOWLIST = {
+    "worksheets/grade-1/reading/how-to-books/how-to-books.pdf",
+    "worksheets/grade-1/reading/small-moments/small-moments.pdf",
+    "worksheets/grade-1/reading/high-frequency-words/high-frequency-words.pdf",
+    "worksheets/grade-1/reading/high-frequency-words/high-frequency-words-parent-guide.pdf",
+    "worksheets/grade-1/reading/sentences-that-work/sentences-that-work.pdf",
+    "worksheets/grade-1/reading/sentences-that-work/sentences-that-work-parent-guide.pdf",
+    *{
+        f"worksheets/grade-1/reading/how-to-books/how-to-books/page-{number:02}.pdf"
+        for number in range(1, 5)
+    },
+    *{
+        f"thumbnails/grade-1/reading/writing/how-to-books/page-{number:02}.png"
+        for number in range(1, 5)
+    },
+    *{
+        f"worksheets/grade-1/reading/small-moments/small-moments/page-{number:02}.pdf"
+        for number in range(1, 6)
+    },
+    *{
+        f"thumbnails/grade-1/reading/writing/small-moments/page-{number:02}.png"
+        for number in range(1, 6)
+    },
+    *{
+        f"worksheets/grade-1/reading/high-frequency-words/high-frequency-words/page-{number:02}.pdf"
+        for number in range(1, 6)
+    },
+    *{
+        f"thumbnails/grade-1/reading/phonics-and-word-reading/high-frequency-words/page-{number:02}.png"
+        for number in range(1, 6)
+    },
+    *{
+        f"worksheets/grade-1/reading/sentences-that-work/sentences-that-work/page-{number:02}.pdf"
+        for number in range(1, 6)
+    },
+    *{
+        f"thumbnails/grade-1/reading/grammar-and-sentences/sentences-that-work/page-{number:02}.png"
+        for number in range(1, 6)
+    },
+}
+
 
 def tracked_worksheet_assets() -> set[str]:
     tracked = subprocess.run(
@@ -57,7 +99,10 @@ def catalog_assets() -> set[str]:
 class CatalogAssetOrphanTests(unittest.TestCase):
     def test_tracked_worksheet_assets_are_cataloged_or_explicitly_legacy(self):
         orphaned = sorted(
-            tracked_worksheet_assets() - catalog_assets() - LEGACY_ASSET_ALLOWLIST
+            tracked_worksheet_assets()
+            - catalog_assets()
+            - LEGACY_ASSET_ALLOWLIST
+            - SUPERSEDED_ASSET_ALLOWLIST
         )
         self.assertEqual(orphaned, [])
 

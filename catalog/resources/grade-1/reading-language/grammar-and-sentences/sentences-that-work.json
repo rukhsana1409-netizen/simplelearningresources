@@ -3,7 +3,7 @@
   "id": "sentences-that-work",
   "status": "published",
   "routing": {"slug": "sentences-that-work", "aliases": []},
-  "publication": {"publishedAt": "2026-11-19", "updatedAt": "2026-11-19"},
+  "publication": {"publishedAt": "2026-11-19", "updatedAt": "2026-12-08"},
   "title": "Sentences That Work: Capitals and End Marks",
   "description": "Identify complete sentences, correct capitals and end marks, build clear sentences from word cards, and write independently from a picture.",
   "learningFocus": [
@@ -34,11 +34,11 @@
     {"label": "Write Your Own Sentences"}
   ],
   "assets": {
-    "bundlePdf": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work",
-    "previewDirectory": "thumbnails/grade-1/reading/grammar-and-sentences/sentences-that-work",
-    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"},
-    "answerKeyPdf": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work-parent-guide.pdf"
+    "bundlePdf": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work-v2.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work-v2",
+    "previewDirectory": "thumbnails/grade-1/reading/grammar-and-sentences/sentences-that-work-v2",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"},
+    "answerKeyPdf": "worksheets/grade-1/reading/sentences-that-work/sentences-that-work-v2-parent-guide.pdf"
   },
   "seo": {
     "title": "Capital Letters and End Marks Worksheets | Grade 1",

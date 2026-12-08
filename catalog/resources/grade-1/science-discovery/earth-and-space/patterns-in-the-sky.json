@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "patterns-in-the-sky",
+  "status": "published",
+  "routing": {"slug": "patterns-in-the-sky", "aliases": []},
+  "publication": {"publishedAt": "2026-12-08", "updatedAt": "2026-12-08"},
+  "title": "Patterns in the Sky",
+  "description": "A seven-page Grade 1 Science mini-textbook about predictable patterns of the Sun, Moon, stars, day and night, and seasonal daylight.",
+  "learningFocus": [
+    "Use observations of the Sun, Moon, and stars to describe patterns that can be predicted (1-ESS1-1).",
+    "Describe how the amount of daylight changes with the seasons (1-ESS1-2).",
+    "Explain recurring patterns of day and night and changes in how the Moon looks."
+  ],
+  "adultGuidance": "Read one or two pages at a time and pause to notice what happens again and again. Ask your child what they observe about the Sun, Moon, stars, day and night, and seasonal daylight. Invite them to use the pictures and words to tell one sky pattern they could look for tomorrow or during another season.",
+  "resourceType": "mini-textbook",
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "earth-and-space",
+    "skills": ["patterns-in-the-sky-book"]
+  },
+  "keywords": ["Grade 1 patterns in the sky", "Sun Moon stars patterns", "day and night science", "seasonal daylight", "1-ESS1-1 mini textbook", "1-ESS1-2 mini textbook"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "The Sun Appears to Move Across the Sky"},
+    {"label": "Day and Night"},
+    {"label": "The Moon Looks Like It Changes Shape"},
+    {"label": "Stars in the Night Sky"},
+    {"label": "Days Are Longer in Summer"},
+    {"label": "Remember These Facts"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/science/patterns-in-the-sky/patterns-in-the-sky.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/patterns-in-the-sky/patterns-in-the-sky",
+    "previewDirectory": "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Patterns in the Sky | Grade 1 Science Mini-Textbook",
+    "description": "Read a free seven-page Grade 1 Science mini-textbook about patterns of the Sun, Moon, stars, day and night, and seasonal daylight."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "textbook-generator/content/patterns-in-the-sky.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 172, "withinTopic": 1},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=patterns-in-the-sky",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Earth%20%26%20Space",
+    "backLabel": "Back to Earth & Space"
+  }
+}
