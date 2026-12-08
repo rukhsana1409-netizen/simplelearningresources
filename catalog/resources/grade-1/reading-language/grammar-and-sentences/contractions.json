@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "id": "contractions",
+  "status": "published",
+  "routing": {"slug": "contractions", "aliases": []},
+  "publication": {"publishedAt": "2026-12-08", "updatedAt": "2026-12-08"},
+  "title": "Contractions: Read, Match & Write",
+  "description": "Read, build, match, and write common contractions while noticing how an apostrophe replaces missing letters.",
+  "learningFocus": [
+    "Recognize and read common contractions as supporting Grade 1 word-reading practice (RF.1.3(g)).",
+    "Use familiar spelling patterns when reading and writing contractions (L.1.2(d)).",
+    "Explore how an apostrophe forms contractions as an introduced Grade 2 skill (L.2.2(c))."
+  ],
+  "adultGuidance": "Contractions join two words into one short word. Say the two words, then the short word, and point to the apostrophe. Let your child build the short word on Page 3, pick the word that fits on Page 4, and read the picnic story on Page 5. Then help them write two sentences of their own, each with a contraction.",
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "reading-language",
+    "topic": "grammar-and-sentences",
+    "skills": ["contractions"]
+  },
+  "keywords": [
+    "contractions worksheets",
+    "Grade 1 contractions worksheets",
+    "apostrophe contractions practice",
+    "read and write contractions",
+    "common contractions for children"
+  ],
+  "pages": [
+    {"label": "Meet the Contractions"},
+    {"label": "Meet More Contractions"},
+    {"label": "Build the Contraction"},
+    {"label": "Use Contractions in Sentences"},
+    {"label": "Read and Write on Your Own"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/reading/contractions/contractions.pdf",
+    "answerKeyPdf": "worksheets/grade-1/reading/contractions/contractions-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/reading/contractions/contractions",
+    "previewDirectory": "thumbnails/grade-1/reading/grammar-and-sentences/contractions",
+    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}
+  },
+  "seo": {
+    "title": "Contractions Worksheets | Grade 1",
+    "description": "Five free Grade 1 worksheets for reading, building, matching, and writing common contractions with apostrophes."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/contractions.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 171, "withinTopic": 6},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=contractions",
+    "backHref": "topic.html?grade=Grade%201&subject=Reading%20%26%20Language&topic=Grammar%20%26%20Sentences",
+    "backLabel": "Back to Grammar & Sentences"
+  }
+}

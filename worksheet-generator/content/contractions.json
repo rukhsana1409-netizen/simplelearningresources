@@ -1,0 +1,14 @@
+{
+  "title": "Contractions: Read, Match & Write",
+  "grade": "Grade 1",
+  "subject": "Reading & Language",
+  "filename": "contractions.pdf",
+  "answer_key_pdf": "worksheets/grade-1/reading/contractions/contractions-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "contractions",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/reading/contractions/contractions",
+    "preview_directory": "thumbnails/grade-1/reading/grammar-and-sentences/contractions",
+    "preview_dpi": 144
+  }
+}

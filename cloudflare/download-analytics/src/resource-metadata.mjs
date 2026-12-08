@@ -2499,5 +2499,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Patterns That Help Offspring Survive",
       "Remember These Facts"
     ]
+  },
+  "contractions": {
+    "title": "Contractions: Read, Match & Write",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "reading-language",
+      "topic": "grammar-and-sentences"
+    },
+    "pages": [
+      "Meet the Contractions",
+      "Meet More Contractions",
+      "Build the Contraction",
+      "Use Contractions in Sentences",
+      "Read and Write on Your Own"
+    ]
   }
 });

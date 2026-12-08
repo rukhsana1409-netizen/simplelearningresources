@@ -1,6 +1,6 @@
 {
-  "version": "58928b37d5976416",
-  "resourceCount": 169,
+  "version": "232cec4bae5671ab",
+  "resourceCount": 170,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2500,6 +2500,21 @@
         "Feeding and Protecting Young Animals",
         "Patterns That Help Offspring Survive",
         "Remember These Facts"
+      ]
+    },
+    "contractions": {
+      "title": "Contractions: Read, Match & Write",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "reading-language",
+        "topic": "grammar-and-sentences"
+      },
+      "pages": [
+        "Meet the Contractions",
+        "Meet More Contractions",
+        "Build the Contraction",
+        "Use Contractions in Sentences",
+        "Read and Write on Your Own"
       ]
     }
   }

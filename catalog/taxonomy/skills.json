@@ -1185,6 +1185,14 @@
   },
   {
     "grade": "grade-1",
+    "id": "contractions",
+    "label": "Contractions",
+    "order": 6,
+    "subject": "reading-language",
+    "topic": "grammar-and-sentences"
+  },
+  {
+    "grade": "grade-1",
     "id": "comparing-characters",
     "label": "Comparing Characters",
     "order": 1,
