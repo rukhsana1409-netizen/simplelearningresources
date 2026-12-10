@@ -107,6 +107,45 @@
 .editorial-post li { margin-bottom:.8em; }
 .editorial-try { padding:10px 22px 8px; margin:25px 0; border-radius:16px; background:var(--primary-light); }
 .editorial-back { display:inline-flex; align-items:center; min-height:44px; font-weight:700; margin-bottom:10px; }
+.article-share { margin:12px 0 20px; }
+.article-share-bottom { margin:28px 0 0; padding-top:20px; border-top:1px solid var(--border); }
+.article-share-toggle,
+.article-share-panel button,
+.article-share-panel a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:9px 14px;
+    border:1px solid var(--primary-dark);
+    border-radius:10px;
+    background:#fff;
+    color:var(--primary-dark);
+    font:inherit;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.2;
+    text-decoration:none;
+    cursor:pointer;
+}
+.article-share-toggle { background:var(--primary-dark); color:#fff; }
+.article-share-toggle:hover { background:#174e47; }
+.article-share-panel button:hover,
+.article-share-panel a:hover { background:var(--primary-light); }
+.article-share-panel {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:#f9fbfa;
+}
+.article-share-panel[hidden] { display:none; }
+.article-share-panel [hidden] { display:none; }
+.article-share-status { min-width:100%; min-height:1.3em; color:#287168; font-size:14px; font-weight:700; }
 @media (max-width:680px) {
     .editorial-main { padding:22px 16px 42px; }
     .editorial-main h1,.editorial-post h1 { font-size:28px; }
@@ -115,4 +154,8 @@
     .editorial-grid,.editorial-feature { grid-template-columns:1fr; }
     .editorial-feature { background:#fff; }
     .editorial-card > img { max-height:320px; }
+    .article-share { margin-top:10px; }
+    .article-share-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .article-share-panel button,.article-share-panel a { width:100%; }
+    .article-share-status { grid-column:1 / -1; }
 }
