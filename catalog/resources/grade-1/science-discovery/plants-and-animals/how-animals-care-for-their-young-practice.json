@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "how-animals-care-for-their-young-practice",
+  "status": "published",
+  "routing": {"slug": "how-animals-care-for-their-young-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-08", "updatedAt": "2026-12-08"},
+  "title": "How Animals Care for Their Young Practice",
+  "description": "Five Grade 1 Science worksheets about how young animals communicate their needs and how parent animals respond with food, warmth, and protection.",
+  "learningFocus": [
+    "Identify sounds and behaviors young animals use to communicate their needs.",
+    "Match signals from young animals with helpful responses from parent animals.",
+    "Recognize patterns of feeding, warming, and protecting that help offspring survive (1-LS1-2)."
+  ],
+  "adultGuidance": "Talk about how young animals tell their parents what they need. Listen for sounds together, a bird chirping or a dog whining, and ask what the animal might need. When you read the pages, ask your child what the parent will do next and why. Let your child explain the pattern in their own words.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["how-animals-care-for-their-young"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "plants-and-animals",
+    "skills": ["how-animals-care-young-practice"]
+  },
+  "keywords": [
+    "Grade 1 animal parents worksheets",
+    "how animals care for their young practice",
+    "parent and offspring behavior worksheets",
+    "animal communication worksheets",
+    "1-LS1-2 practice"
+  ],
+  "pages": [
+    {"label": "How Do Young Animals Communicate?"},
+    {"label": "Match the Signal to the Response"},
+    {"label": "Feeding or Protecting?"},
+    {"label": "What Happens Next?"},
+    {"label": "Show What You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/how-animals-care-for-their-young-practice/how-animals-care-for-their-young-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/how-animals-care-for-their-young-practice/how-animals-care-for-their-young-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/how-animals-care-for-their-young-practice/how-animals-care-for-their-young-practice",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/how-animals-care-for-their-young-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "How Animals Care for Their Young Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets about signals from young animals and parent behaviors that provide food, warmth, and protection."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/how-animals-care-for-their-young-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 173, "withinTopic": 4},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=how-animals-care-for-their-young-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
+    "backLabel": "Back to Plants & Animals"
+  }
+}

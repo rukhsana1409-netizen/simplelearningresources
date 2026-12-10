@@ -2538,5 +2538,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Days Are Longer in Summer",
       "Remember These Facts"
     ]
+  },
+  "how-animals-care-for-their-young-practice": {
+    "title": "How Animals Care for Their Young Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "How Do Young Animals Communicate?",
+      "Match the Signal to the Response",
+      "Feeding or Protecting?",
+      "What Happens Next?",
+      "Show What You Know"
+    ]
   }
 });

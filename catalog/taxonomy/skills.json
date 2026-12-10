@@ -1289,6 +1289,14 @@
   },
   {
     "grade": "grade-1",
+    "id": "how-animals-care-young-practice",
+    "label": "How Animals Care for Their Young: Practice",
+    "order": 4,
+    "subject": "science-discovery",
+    "topic": "plants-and-animals"
+  },
+  {
+    "grade": "grade-1",
     "id": "patterns-in-the-sky-book",
     "label": "Patterns in the Sky: Learn",
     "order": 1,
