@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site-tools"))
 
-from generate_games_directory import build_analytics_payload, render_home_cards  # noqa: E402
+from generate_games_directory import build_analytics_payload, game_directory_paths, load_catalog, render_home_cards  # noqa: E402
 
 
 GAME_ID = "big-or-small"
@@ -42,7 +42,9 @@ class LearningGamesTests(unittest.TestCase):
 
     def test_catalog_drives_the_games_directory(self):
         catalog = json.loads((ROOT / "catalog/games.json").read_text(encoding="utf-8"))
-        self.assertEqual(catalog["schemaVersion"], 2)
+        self.assertEqual(catalog["schemaVersion"], 3)
+        self.assertEqual([grade["id"] for grade in catalog["taxonomy"]["grades"]], ["preschool", "kindergarten", "grade-1", "grade-2"])
+        self.assertEqual([subject["id"] for subject in catalog["taxonomy"]["subjects"]], ["math-games", "word-play", "brain-boosters", "explore-discover", "talk-learn"])
         self.assertEqual([game["id"] for game in catalog["games"]], [GAME_ID, "number-chomp", "shape-safari", "rocket-rescue", "math-bubble-pop", "word-builder"])
         game = catalog["games"][0]
         self.assertEqual(game["ageRange"], "Preschool and Kindergarten")
@@ -51,21 +53,9 @@ class LearningGamesTests(unittest.TestCase):
         self.assertEqual(set(game["analytics"]["categories"]), {"bigger", "smaller"})
         directory = (ROOT / "games.html").read_text(encoding="utf-8")
         self.assertIn("<h1>Learning Games</h1>", directory)
-        self.assertIn("Big or Small?", directory)
-        self.assertIn('href="/games/big-or-small/"', directory)
-        self.assertIn("Preschool and Kindergarten", directory)
-        self.assertIn("Number Chomp!", directory)
-        self.assertIn('href="/games/number-chomp/"', directory)
-        self.assertIn("Shape Safari!", directory)
-        self.assertIn('href="/games/shape-safari/"', directory)
-        self.assertIn("Rocket Rescue!", directory)
-        self.assertIn('href="/games/rocket-rescue/"', directory)
-        self.assertIn("Math Bubble Pop", directory)
-        self.assertIn('href="/games/math-bubble-pop/"', directory)
-        self.assertIn("Grade 1", directory)
-        self.assertIn("Word Builder: Phonics Adventure", directory)
-        self.assertIn('href="/games/word-builder/"', directory)
-        self.assertIn("Kindergarten to Grade 2", directory)
+        for grade_id, label in (("preschool","Preschool"),("kindergarten","Kindergarten"),("grade-1","Grade 1"),("grade-2","Grade 2")):
+            self.assertIn(f'href="/games/{grade_id}/"', directory)
+            self.assertIn(f"<h2>{label}</h2>", directory)
 
     def test_homepage_features_the_game_once(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -96,6 +86,7 @@ class LearningGamesTests(unittest.TestCase):
                 "ageRange": "Kindergarten",
                 "skills": "Practice",
                 "playHref": f"/games/game-{number}/",
+                "previewHref": f"/games/game-{number}/game-{number}-preview.png",
             }
             for number in range(1, 6)
         ]
@@ -155,7 +146,7 @@ class LearningGamesTests(unittest.TestCase):
         shell_dirs = {
             path.name
             for path in (ROOT / "games").iterdir()
-            if path.is_dir() and (path / "index.html").is_file()
+            if path.is_dir() and (path / "index.html").is_file() and "data-game-id=" in (path / "index.html").read_text(encoding="utf-8")
         }
         self.assertEqual(shell_dirs, set(game_ids), "game shell pages must match the catalog game ids exactly")
         for game in catalog["games"]:
@@ -173,6 +164,9 @@ class LearningGamesTests(unittest.TestCase):
                 source,
                 f"shell for {game_id} must point at its own game URL",
             )
+            self.assertIn('<nav class="game-back-nav game-shell-nav" aria-label="Game navigation">', source)
+            self.assertIn('<a class="game-back-link" href="/games.html">&larr; Back to Games</a>', source)
+            self.assertNotIn("game-shell-breadcrumbs", source)
 
     def test_navigation_and_sitemap_include_games(self):
         nav_source = (ROOT / "nav.js").read_text(encoding="utf-8")
@@ -199,6 +193,46 @@ class LearningGamesTests(unittest.TestCase):
         self.assertEqual(locations.count("https://simplelearningresources.com/games/rocket-rescue/"), 1)
         self.assertEqual(locations.count("https://simplelearningresources.com/games/math-bubble-pop/"), 1)
         self.assertEqual(locations.count("https://simplelearningresources.com/games/word-builder/"), 1)
+        for path in game_directory_paths():
+            self.assertEqual(locations.count(f"https://simplelearningresources.com/{path}"), 1)
+
+    def test_grade_subject_navigation_is_catalog_driven_and_hides_empty_categories(self):
+        grades, subjects, games = load_catalog()
+        self.assertEqual(len(grades), 4)
+        assignments = {game["id"]: {(p["gradeId"], p["subjectId"]) for p in game["placements"]} for game in games}
+        self.assertEqual(assignments["big-or-small"], {("preschool", "math-games"), ("kindergarten", "math-games")})
+        self.assertEqual(assignments["word-builder"], {("kindergarten", "word-play"), ("grade-1", "word-play"), ("grade-2", "word-play")})
+        kindergarten = (ROOT / "games/kindergarten/index.html").read_text(encoding="utf-8")
+        self.assertIn("Math Games", kindergarten)
+        self.assertIn("Word Play", kindergarten)
+        for empty in ("Brain Boosters", "Explore &amp; Discover", "Talk &amp; Learn"):
+            self.assertNotIn(empty, kindergarten)
+        subject_page = (ROOT / "games/kindergarten/math-games/index.html").read_text(encoding="utf-8")
+        self.assertIn('<nav class="game-back-nav" aria-label="Game navigation">', subject_page)
+        self.assertIn('<a class="game-back-link" href="/games/kindergarten/">&larr; Back to Kindergarten</a>', subject_page)
+        self.assertIn('href="/games/number-chomp/"', subject_page)
+        self.assertIn('src="/games/number-chomp/number-chomp-preview.png"', subject_page)
+        self.assertNotIn('href="/games/word-builder/"', subject_page)
+
+    def test_directory_layout_is_responsive_and_accessible(self):
+        css = (ROOT / "style.css").read_text(encoding="utf-8")
+        self.assertIn(".game-grade-grid { display:grid; grid-template-columns:repeat(4,1fr)", css)
+        self.assertIn(".game-grade-grid,.game-subject-grid,.game-catalog-grid { grid-template-columns:1fr", css)
+        for path in (ROOT / "games/preschool/index.html", ROOT / "games/grade-2/word-play/index.html"):
+            source = path.read_text(encoding="utf-8")
+            self.assertIn('<meta name="viewport"', source)
+            self.assertIn('<nav class="game-back-nav" aria-label="Game navigation">', source)
+
+    def test_grade_cards_hide_counts_and_pages_use_compact_back_navigation(self):
+        directory = (ROOT / "games.html").read_text(encoding="utf-8")
+        self.assertNotIn("game-grade-count", directory)
+        self.assertNotIn("game-breadcrumbs", directory)
+        for grade_id in ("preschool", "kindergarten", "grade-1", "grade-2"):
+            grade_page = (ROOT / "games" / grade_id / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<a class="game-back-link" href="/games.html">&larr; Back to Games</a>', grade_page)
+            self.assertNotIn("game-breadcrumbs", grade_page)
+            self.assertNotIn("game-subject-count", grade_page)
+            self.assertNotRegex(grade_page, r">\d+ games?<")
 
     def test_game_analytics_collects_only_aggregate_game_events(self):
         source = (ROOT / "game-analytics.js").read_text(encoding="utf-8")

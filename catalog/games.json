@@ -1,5 +1,20 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "taxonomy": {
+    "grades": [
+      {"id": "preschool", "label": "Preschool", "description": "Playful early-learning games for curious young learners."},
+      {"id": "kindergarten", "label": "Kindergarten", "description": "Build foundational math, reading, and thinking skills through play."},
+      {"id": "grade-1", "label": "Grade 1", "description": "Practice first-grade skills with focused, child-friendly games."},
+      {"id": "grade-2", "label": "Grade 2", "description": "Strengthen growing skills with engaging second-grade practice."}
+    ],
+    "subjects": [
+      {"id": "math-games", "label": "Math Games", "description": "Practice numbers, operations, shapes, and math thinking."},
+      {"id": "word-play", "label": "Word Play", "description": "Build reading, phonics, spelling, and vocabulary skills."},
+      {"id": "brain-boosters", "label": "Brain Boosters", "description": "Try thinking games, puzzles, and logic challenges."},
+      {"id": "explore-discover", "label": "Explore & Discover", "description": "Explore science and the world through interactive play."},
+      {"id": "talk-learn", "label": "Talk & Learn", "description": "Practice communication and everyday life skills."}
+    ]
+  },
   "games": [
     {
       "id": "big-or-small",
@@ -8,6 +23,11 @@
       "ageRange": "Preschool and Kindergarten",
       "skills": "Visual comparison and size vocabulary",
       "playHref": "/games/big-or-small/",
+      "previewHref": "/games/big-or-small/big-or-small-preview.png",
+      "placements": [
+        {"gradeId": "preschool", "subjectId": "math-games"},
+        {"gradeId": "kindergarten", "subjectId": "math-games"}
+      ],
       "analytics": {
         "difficulties": {"default": "Standard"},
         "categories": {
@@ -23,6 +43,11 @@
       "ageRange": "Kindergarten and Grade 1",
       "skills": "Number comparison and greater than, less than, and equal to",
       "playHref": "/games/number-chomp/",
+      "previewHref": "/games/number-chomp/number-chomp-preview.png",
+      "placements": [
+        {"gradeId": "kindergarten", "subjectId": "math-games"},
+        {"gradeId": "grade-1", "subjectId": "math-games"}
+      ],
       "analytics": {
         "difficulties": {
           "easy": "Easy 1–10",
@@ -45,6 +70,10 @@
       "ageRange": "Kindergarten",
       "skills": "Shape identification, orientation, attributes, and counting",
       "playHref": "/games/shape-safari/",
+      "previewHref": "/games/shape-safari/shape-safari-preview.png",
+      "placements": [
+        {"gradeId": "kindergarten", "subjectId": "math-games"}
+      ],
       "analytics": {
         "difficulties": {
           "easy": "Easy: Basic shapes",
@@ -67,6 +96,11 @@
       "ageRange": "Kindergarten and Grade 1",
       "skills": "Counting and addition within 10",
       "playHref": "/games/rocket-rescue/",
+      "previewHref": "/games/rocket-rescue/rocket-rescue-preview.png",
+      "placements": [
+        {"gradeId": "kindergarten", "subjectId": "math-games"},
+        {"gradeId": "grade-1", "subjectId": "math-games"}
+      ],
       "analytics": {
         "difficulties": {"default": "Standard"},
         "categories": {
@@ -83,6 +117,10 @@
       "ageRange": "Grade 1",
       "skills": "Addition and subtraction within 20",
       "playHref": "/games/math-bubble-pop/",
+      "previewHref": "/games/math-bubble-pop/math-bubble-pop-preview.png",
+      "placements": [
+        {"gradeId": "grade-1", "subjectId": "math-games"}
+      ],
       "analytics": {
         "difficulties": {"default": "Standard"},
         "categories": {
@@ -98,6 +136,12 @@
       "ageRange": "Kindergarten to Grade 2",
       "skills": "Phonics: CVC words, beginning blends, and long vowels",
       "playHref": "/games/word-builder/",
+      "previewHref": "/games/word-builder/word-builder-preview.png",
+      "placements": [
+        {"gradeId": "kindergarten", "subjectId": "word-play"},
+        {"gradeId": "grade-1", "subjectId": "word-play"},
+        {"gradeId": "grade-2", "subjectId": "word-play"}
+      ],
       "analytics": {
         "difficulties": {"default": "Standard"},
         "categories": {

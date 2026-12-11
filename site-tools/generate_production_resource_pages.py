@@ -11,6 +11,7 @@ from catalog_lib import REPOSITORY_ROOT, load_resources, load_site, load_taxonom
 from shadow_catalog import absolute_url, published_resources, sitemap_paths, topic_records
 from resource_discoverability import resource_page_href
 from static_resource_pages import SHADOW_ROOT, generate as generate_shadow_pages
+from generate_games_directory import game_directory_paths
 
 
 PRODUCTION_RESOURCE_ROOT = REPOSITORY_ROOT / "resources"
@@ -58,7 +59,9 @@ def _sitemap_paths() -> list[str]:
     published = published_resources(resources)
     indexes = taxonomy_indexes(taxonomy)
     topics = topic_records(published, taxonomy, indexes, site)
-    return sitemap_paths(published, topics, taxonomy, site)
+    paths = sitemap_paths(published, topics, taxonomy, site)
+    game_paths = game_directory_paths()
+    return paths + [path for path in game_paths if path not in paths]
 
 
 def _write_sitemap(paths: list[str]) -> int:
