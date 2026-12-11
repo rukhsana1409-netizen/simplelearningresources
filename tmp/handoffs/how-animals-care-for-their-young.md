@@ -5,7 +5,7 @@
 - Slug: `how-animals-care-for-their-young`
 - Placement: Grade 1 Science, Plants & Animals topic
 - Series: Book 5 in the Grade 1 Science Mini-Textbook Series
-- Standard: RCS Grade 1 Science, Structure, Function, and Information Processing; 1-LS1-2 (behavior patterns of parents and offspring). Physical similarities between parents and offspring (1-LS1-3) are a separate future book and are NOT in this book.
+- Standard: RCS Grade 1 Science, Structure, Function, and Information Processing; 1-LS1-2 (behavior patterns of parents and offspring). Physical similarities between parents and offspring (1-LS3-1) are a separate future book and are NOT in this book.
 - Path: `textbooks/grade-1/science/how-animals-care-for-their-young/`
 - Codex assigns the catalog number. Codex integrates separately.
 - NOT integrated, uploaded, or published. The user's local R2 upload is still needed before any merge to main. Do NOT merge this branch to main. Do NOT deploy the website.

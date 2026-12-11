@@ -2553,5 +2553,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "What Happens Next?",
       "Show What You Know"
     ]
+  },
+  "patterns-in-the-sky-practice": {
+    "title": "Patterns in the Sky Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "earth-and-space"
+    },
+    "pages": [
+      "Where Is the Sun?",
+      "The Moon Looks Different",
+      "Day or Night?",
+      "More Daylight or Less Daylight?",
+      "Show What You Know"
+    ]
   }
 });

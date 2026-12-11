@@ -197,6 +197,24 @@ The Kindergarten literacy roadmap follows the broad RCS-aligned progression from
 - [ ] Halves and Fourths — partition into equal shares and name halves, fourths, and quarters
 - [ ] Equal Shares and Size — understand that more equal shares make smaller shares
 
+## Grade 1 Science & Discovery
+
+The current collection provides focused learn-and-practice pairs, but it does not yet cover every Grade 1 science expectation.
+
+### Published Coverage
+
+- [x] Light Sources and Seeing - identify light sources and explain that light is needed to see (1-PS4-2)
+- [x] Light and Materials - compare transparent, translucent, and opaque materials and how they affect light (1-PS4-3)
+- [x] Sound and Vibrations - connect vibrating materials with sound and compare sound properties (1-PS4-1)
+- [x] Plant and Animal Parts - describe how external parts help plants and animals survive and grow (1-LS1-1)
+- [x] How Animals Care for Their Young - identify parent and offspring behavior patterns that support survival (1-LS1-2)
+- [x] Patterns in the Sky - describe predictable sky patterns and seasonal changes in daylight (1-ESS1-1, 1-ESS1-2)
+
+### Remaining Gaps
+
+- [ ] Communicating with Light or Sound - design or explain a device that communicates over a distance (1-PS4-4)
+- [ ] Parents and Offspring - compare young plants and animals with their parents, including similarities and differences (1-LS3-1)
+
 ## Grade 2 Math
 
 ### Operations & Algebraic Thinking

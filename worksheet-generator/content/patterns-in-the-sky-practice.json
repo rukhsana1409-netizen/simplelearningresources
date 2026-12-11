@@ -1,0 +1,14 @@
+{
+  "title": "Patterns in the Sky Practice",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "patterns-in-the-sky-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "patterns-in-the-sky-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice",
+    "preview_directory": "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice",
+    "preview_dpi": 300
+  }
+}

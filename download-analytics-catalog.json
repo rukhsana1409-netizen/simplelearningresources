@@ -1,6 +1,6 @@
 {
-  "version": "1f1ed385c46ad858",
-  "resourceCount": 172,
+  "version": "e6801d45be31f8f8",
+  "resourceCount": 173,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2553,6 +2553,21 @@
         "Match the Signal to the Response",
         "Feeding or Protecting?",
         "What Happens Next?",
+        "Show What You Know"
+      ]
+    },
+    "patterns-in-the-sky-practice": {
+      "title": "Patterns in the Sky Practice",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "science-discovery",
+        "topic": "earth-and-space"
+      },
+      "pages": [
+        "Where Is the Sun?",
+        "The Moon Looks Different",
+        "Day or Night?",
+        "More Daylight or Less Daylight?",
         "Show What You Know"
       ]
     }
