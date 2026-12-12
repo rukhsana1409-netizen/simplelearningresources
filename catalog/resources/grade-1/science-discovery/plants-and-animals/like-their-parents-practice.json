@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "like-their-parents-practice",
+  "status": "published",
+  "routing": {"slug": "like-their-parents-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-11", "updatedAt": "2026-12-11"},
+  "title": "Like Their Parents, But Not Exactly Practice",
+  "description": "Five Grade 1 Science worksheets for comparing young plants and animals with their parents and describing visible similarities and differences.",
+  "learningFocus": [
+    "Match young animals and plants with their parents using visible traits.",
+    "Identify and describe ways young plants and animals are the same as and different from their parents.",
+    "Use picture evidence to practice the Grade 1 inheritance pattern in 1-LS3-1."
+  ],
+  "adultGuidance": "Look at animals and plants together and talk about what you see. Ask your child what is the same and what is different, and ask how they can tell. Let them point to the picture to show you. Praise careful looking. A short talk about one pair is enough.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["like-their-parents"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "plants-and-animals",
+    "skills": ["like-their-parents-practice"]
+  },
+  "keywords": ["Grade 1 inherited traits worksheets", "young animals and parents worksheets", "young plants and parents practice", "same and different traits", "1-LS3-1 worksheets"],
+  "pages": [
+    {"label": "Match the Young Animal to Its Parent"},
+    {"label": "What Is the Same? What Is Different?"},
+    {"label": "Match the Young Plant to Its Parent Plant"},
+    {"label": "Tell What You See"},
+    {"label": "Show What You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/like-their-parents-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Like Their Parents Practice Worksheets | Grade 1 Science",
+    "description": "Five free Grade 1 Science worksheets for comparing young plants and animals with their parents using visible traits."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/like-their-parents-practice.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 176, "withinTopic": 6},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=like-their-parents-practice",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
+    "backLabel": "Back to Plants & Animals"
+  }
+}

@@ -2568,5 +2568,37 @@ export const RESOURCE_METADATA = Object.freeze({
       "More Daylight or Less Daylight?",
       "Show What You Know"
     ]
+  },
+  "like-their-parents": {
+    "title": "Like Their Parents, But Not Exactly",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "Cover",
+      "Young Animals Look Like Their Parents",
+      "Young Plants Look Like Their Parents",
+      "Alike in Some Ways",
+      "Different in Other Ways",
+      "Look Carefully",
+      "Remember These Facts"
+    ]
+  },
+  "like-their-parents-practice": {
+    "title": "Like Their Parents, But Not Exactly Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "plants-and-animals"
+    },
+    "pages": [
+      "Match the Young Animal to Its Parent",
+      "What Is the Same? What Is Different?",
+      "Match the Young Plant to Its Parent Plant",
+      "Tell What You See",
+      "Show What You Know"
+    ]
   }
 });

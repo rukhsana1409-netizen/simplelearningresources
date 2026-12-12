@@ -1,0 +1,14 @@
+{
+  "title": "Like Their Parents, But Not Exactly Practice",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "like-their-parents-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "like-their-parents-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice",
+    "preview_directory": "thumbnails/grade-1/science/plants-and-animals/like-their-parents-practice",
+    "preview_dpi": 300
+  }
+}

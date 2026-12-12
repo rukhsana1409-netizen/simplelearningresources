@@ -1297,6 +1297,22 @@
   },
   {
     "grade": "grade-1",
+    "id": "like-their-parents-book",
+    "label": "Like Their Parents, But Not Exactly: Learn",
+    "order": 5,
+    "subject": "science-discovery",
+    "topic": "plants-and-animals"
+  },
+  {
+    "grade": "grade-1",
+    "id": "like-their-parents-practice",
+    "label": "Like Their Parents, But Not Exactly: Practice",
+    "order": 6,
+    "subject": "science-discovery",
+    "topic": "plants-and-animals"
+  },
+  {
+    "grade": "grade-1",
     "id": "patterns-in-the-sky-book",
     "label": "Patterns in the Sky: Learn",
     "order": 1,

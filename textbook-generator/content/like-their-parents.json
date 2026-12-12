@@ -1,0 +1,13 @@
+{
+  "title": "Like Their Parents, But Not Exactly",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "like-their-parents.pdf",
+  "asset_output": {
+    "resource_id": "like-their-parents",
+    "expected_page_count": 7,
+    "page_pdf_directory": "textbooks/grade-1/science/like-their-parents/like-their-parents",
+    "preview_directory": "thumbnails/grade-1/science/plants-and-animals/like-their-parents",
+    "preview_dpi": 300
+  }
+}
