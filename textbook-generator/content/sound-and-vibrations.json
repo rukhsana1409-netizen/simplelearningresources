@@ -2,12 +2,12 @@
   "title": "Sound and Vibrations",
   "grade": "Grade 1",
   "subject": "Science",
-  "filename": "sound-and-vibrations.pdf",
+  "filename": "sound-and-vibrations-refresh-v3.pdf",
   "asset_output": {
     "resource_id": "sound-and-vibrations",
     "expected_page_count": 7,
-    "page_pdf_directory": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations",
-    "preview_directory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations",
+    "page_pdf_directory": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations-refresh-v3",
+    "preview_directory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations-refresh-v3",
     "preview_dpi": 300
   }
 }

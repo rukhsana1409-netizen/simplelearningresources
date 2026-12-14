@@ -3,7 +3,7 @@
   "id": "light-and-its-sources",
   "status": "published",
   "routing": {"slug": "light-and-its-sources", "aliases": []},
-  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-02"},
+  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-12"},
   "title": "Light and Its Sources",
   "description": "A seven-page Grade 1 Science mini-textbook about light, natural and human-made light sources, reflection, and how light helps us see.",
   "learningFocus": [
@@ -32,9 +32,9 @@
     {"label": "Remember These Facts"}
   ],
   "assets": {
-    "bundlePdf": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources.pdf",
-    "pagePdfDirectory": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources",
-    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources",
+    "bundlePdf": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources-refresh-v2.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/light-and-its-sources/light-and-its-sources-refresh-v2",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources-refresh-v2",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

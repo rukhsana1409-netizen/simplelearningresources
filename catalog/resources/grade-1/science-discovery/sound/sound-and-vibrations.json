@@ -3,7 +3,7 @@
   "id": "sound-and-vibrations",
   "status": "published",
   "routing": {"slug": "sound-and-vibrations", "aliases": []},
-  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-12"},
   "title": "Sound and Vibrations",
   "description": "A seven-page Grade 1 Science mini-textbook about how vibrations make sound, how sound travels, and how sounds can be loud, soft, high, or low.",
   "learningFocus": [
@@ -32,9 +32,9 @@
     {"label": "Remember These Facts"}
   ],
   "assets": {
-    "bundlePdf": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations.pdf",
-    "pagePdfDirectory": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations",
-    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations",
+    "bundlePdf": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations-refresh-v3.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/sound-and-vibrations/sound-and-vibrations-refresh-v3",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/sound-and-vibrations-refresh-v3",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

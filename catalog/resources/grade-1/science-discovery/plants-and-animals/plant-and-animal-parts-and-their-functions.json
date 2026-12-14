@@ -3,7 +3,7 @@
   "id": "plant-and-animal-parts-and-their-functions",
   "status": "published",
   "routing": {"slug": "plant-and-animal-parts-and-their-functions", "aliases": []},
-  "publication": {"publishedAt": "2026-12-05", "updatedAt": "2026-12-05"},
+  "publication": {"publishedAt": "2026-12-05", "updatedAt": "2026-12-12"},
   "title": "Plant and Animal Parts and Their Functions",
   "description": "A seven-page Grade 1 Science mini-textbook about external plant and animal parts, their functions, and how people learn from parts in nature.",
   "learningFocus": [
@@ -32,9 +32,9 @@
     {"label": "Remember These Facts"}
   ],
   "assets": {
-    "bundlePdf": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions.pdf",
-    "pagePdfDirectory": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions",
-    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions",
+    "bundlePdf": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-refresh-v3.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/plant-and-animal-parts-and-their-functions/plant-and-animal-parts-and-their-functions-refresh-v3",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/plant-and-animal-parts-and-their-functions-refresh-v3",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

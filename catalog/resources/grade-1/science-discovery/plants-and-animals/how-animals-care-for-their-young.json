@@ -3,7 +3,7 @@
   "id": "how-animals-care-for-their-young",
   "status": "published",
   "routing": {"slug": "how-animals-care-for-their-young", "aliases": []},
-  "publication": {"publishedAt": "2026-12-07", "updatedAt": "2026-12-07"},
+  "publication": {"publishedAt": "2026-12-07", "updatedAt": "2026-12-12"},
   "title": "How Animals Care for Their Young",
   "description": "A seven-page Grade 1 Science mini-textbook about how young animals communicate their needs and how parents respond with food, warmth, and protection.",
   "learningFocus": [
@@ -31,9 +31,9 @@
     {"label": "Remember These Facts"}
   ],
   "assets": {
-    "bundlePdf": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young.pdf",
-    "pagePdfDirectory": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young",
-    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/how-animals-care-for-their-young",
+    "bundlePdf": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young-refresh-v2.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/how-animals-care-for-their-young/how-animals-care-for-their-young-refresh-v2",
+    "previewDirectory": "thumbnails/grade-1/science/plants-and-animals/how-animals-care-for-their-young-refresh-v2",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

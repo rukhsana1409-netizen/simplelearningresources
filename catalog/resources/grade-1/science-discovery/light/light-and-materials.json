@@ -3,7 +3,7 @@
   "id": "light-and-materials",
   "status": "published",
   "routing": {"slug": "light-and-materials", "aliases": []},
-  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-03"},
+  "publication": {"publishedAt": "2026-12-03", "updatedAt": "2026-12-12"},
   "title": "Light and Materials",
   "description": "A seven-page Grade 1 Science mini-textbook about transparent, translucent, and opaque materials and how shadows form.",
   "learningFocus": [
@@ -31,9 +31,9 @@
     {"label": "Remember These Facts"}
   ],
   "assets": {
-    "bundlePdf": "textbooks/grade-1/science/light-and-materials/light-and-materials.pdf",
-    "pagePdfDirectory": "textbooks/grade-1/science/light-and-materials/light-and-materials",
-    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials",
+    "bundlePdf": "textbooks/grade-1/science/light-and-materials/light-and-materials-refresh-v2.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/science/light-and-materials/light-and-materials-refresh-v2",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-materials-refresh-v2",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {

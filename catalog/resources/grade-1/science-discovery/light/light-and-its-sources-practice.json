@@ -3,7 +3,7 @@
   "id": "light-and-its-sources-practice",
   "status": "published",
   "routing": {"slug": "light-and-its-sources-practice", "aliases": []},
-  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-02"},
+  "publication": {"publishedAt": "2026-12-02", "updatedAt": "2026-12-12"},
   "title": "Light and Its Sources Practice",
   "description": "Practice identifying natural and human-made light sources, deciding when light makes seeing possible, and following reflected light.",
   "learningFocus": [
@@ -31,10 +31,10 @@
     {"label": "Show What You Know"}
   ],
   "assets": {
-    "bundlePdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice.pdf",
-    "answerKeyPdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice-parent-guide.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice",
-    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources-practice",
+    "bundlePdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice-refresh-v2.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice-parent-guide-refresh-v2.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/light-and-its-sources-practice/light-and-its-sources-practice-refresh-v2",
+    "previewDirectory": "thumbnails/grade-1/science/light-and-sound/light-and-its-sources-practice-refresh-v2",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {
