@@ -2,8 +2,14 @@
   "schemaVersion": 2,
   "id": "like-their-parents",
   "status": "published",
-  "routing": {"slug": "like-their-parents", "aliases": []},
-  "publication": {"publishedAt": "2026-12-11", "updatedAt": "2026-12-11"},
+  "routing": {
+    "slug": "like-their-parents",
+    "aliases": []
+  },
+  "publication": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
   "title": "Like Their Parents, But Not Exactly",
   "description": "A seven-page Grade 1 Science mini-textbook about how young plants and animals are like their parents in some ways and different in other ways.",
   "learningFocus": [
@@ -17,7 +23,8 @@
   "taxonomy": {
     "grade": "grade-1",
     "subject": "science-discovery",
-    "topic": "plants-and-animals",
+    "topic": "animals-grade-1",
+    "additionalTopics": ["plants-grade-1"],
     "skills": ["like-their-parents-book"]
   },
   "keywords": ["Grade 1 inherited traits", "young animals and parents", "young plants and parents", "same and different traits", "1-LS3-1 mini textbook"],
@@ -48,7 +55,7 @@
   "ordering": {"catalog": 175, "withinTopic": 5},
   "legacy": {
     "previewHref": "resource-preview.html?resource=like-their-parents",
-    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
-    "backLabel": "Back to Plants & Animals"
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Animals",
+    "backLabel": "Back to Animals"
   }
 }

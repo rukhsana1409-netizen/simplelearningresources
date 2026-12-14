@@ -943,5 +943,19 @@
     "grade": "grade-1",
     "subject": "science-discovery",
     "order": 8
+  },
+  {
+    "id": "plants-grade-1",
+    "label": "Plants",
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "order": 9
+  },
+  {
+    "id": "animals-grade-1",
+    "label": "Animals",
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "order": 10
   }
 ]

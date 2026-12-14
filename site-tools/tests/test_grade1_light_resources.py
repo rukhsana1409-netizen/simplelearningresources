@@ -114,7 +114,8 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         textbook = self.by_id["plant-and-animal-parts-and-their-functions"]
         self.assertEqual(textbook["ordering"]["catalog"], 168)
         self.assertEqual(textbook["resourceType"], "mini-textbook")
-        self.assertEqual(textbook["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(textbook["taxonomy"]["topic"], "plants-grade-1")
+        self.assertEqual(textbook["taxonomy"]["additionalTopics"], ["animals-grade-1"])
         self.assertEqual(
             textbook["relatedResources"],
             ["plant-and-animal-parts-and-their-functions-practice"],
@@ -138,7 +139,8 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         practice = self.by_id["plant-and-animal-parts-and-their-functions-practice"]
         self.assertEqual(practice["ordering"]["catalog"], 169)
         self.assertEqual(practice["resourceType"], "worksheet-pack")
-        self.assertEqual(practice["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(practice["taxonomy"]["topic"], "plants-grade-1")
+        self.assertEqual(practice["taxonomy"]["additionalTopics"], ["animals-grade-1"])
         self.assertEqual(
             practice["relatedResources"],
             ["plant-and-animal-parts-and-their-functions"],
@@ -287,7 +289,7 @@ class GradeOneLightResourcesTests(unittest.TestCase):
         textbook = self.by_id["how-animals-care-for-their-young"]
         self.assertEqual(textbook["ordering"]["catalog"], 170)
         self.assertEqual(textbook["resourceType"], "mini-textbook")
-        self.assertEqual(textbook["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(textbook["taxonomy"]["topic"], "animals-grade-1")
         self.assertEqual(len(textbook["pages"]), 7)
         self.assertNotIn("answerKeyPdf", textbook["assets"])
 

@@ -33,6 +33,13 @@ def resource_line(resource: dict, indexes: dict) -> str:
     grade = indexes["grades"][classification["grade"]]["label"]
     subject = indexes["subjects"][classification["subject"]]["label"]
     topic = indexes["topics"][(classification["grade"], classification["subject"], classification["topic"])]["label"]
+    topics = [
+        topic,
+        *[
+            indexes["topics"][(classification["grade"], classification["subject"], topic_id)]["label"]
+            for topic_id in classification.get("additionalTopics", [])
+        ],
+    ]
     skill = indexes["skills"][(classification["grade"], classification["subject"], classification["topic"], classification["skills"][0])]["label"]
     values = [
         ("id", resource["id"]), ("slug", resource["routing"]["slug"]),
@@ -41,6 +48,7 @@ def resource_line(resource: dict, indexes: dict) -> str:
         ("subject", subject), ("topic", topic), ("skill", skill),
     ]
     fields = [f"{key}:{js_string(value)}" for key, value in values]
+    fields.append(f"topics:{json.dumps(topics, ensure_ascii=False, separators=(',', ':'))}")
     fields.append(f"keywords:{json.dumps(resource['keywords'], ensure_ascii=False, separators=(',', ':'))}")
     fields.extend((
         f"resourceType:{js_string(resource.get('resourceType', 'worksheet'))}",

@@ -2,8 +2,14 @@
   "schemaVersion": 2,
   "id": "how-animals-care-for-their-young-practice",
   "status": "published",
-  "routing": {"slug": "how-animals-care-for-their-young-practice", "aliases": []},
-  "publication": {"publishedAt": "2026-12-08", "updatedAt": "2026-12-08"},
+  "routing": {
+    "slug": "how-animals-care-for-their-young-practice",
+    "aliases": []
+  },
+  "publication": {
+    "publishedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
+  },
   "title": "How Animals Care for Their Young Practice",
   "description": "Five Grade 1 Science worksheets about how young animals communicate their needs and how parent animals respond with food, warmth, and protection.",
   "learningFocus": [
@@ -17,7 +23,7 @@
   "taxonomy": {
     "grade": "grade-1",
     "subject": "science-discovery",
-    "topic": "plants-and-animals",
+    "topic": "animals-grade-1",
     "skills": ["how-animals-care-young-practice"]
   },
   "keywords": [
@@ -53,7 +59,7 @@
   "ordering": {"catalog": 173, "withinTopic": 4},
   "legacy": {
     "previewHref": "resource-preview.html?resource=how-animals-care-for-their-young-practice",
-    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Plants%20%26%20Animals",
-    "backLabel": "Back to Plants & Animals"
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Animals",
+    "backLabel": "Back to Animals"
   }
 }

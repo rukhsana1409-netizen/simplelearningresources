@@ -1,5 +1,5 @@
 {
-  "version": "2a5e3e89c6d3109a",
+  "version": "79b70a8f259fbd96",
   "resourceCount": 175,
   "resources": {
     "follow-directions": {
@@ -2465,7 +2465,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "plants-grade-1"
       },
       "pages": [
         "Cover",
@@ -2482,7 +2482,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "plants-grade-1"
       },
       "pages": [
         "Plant Parts or Animal Parts?",
@@ -2497,7 +2497,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "animals-grade-1"
       },
       "pages": [
         "Cover",
@@ -2546,7 +2546,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "animals-grade-1"
       },
       "pages": [
         "How Do Young Animals Communicate?",
@@ -2576,7 +2576,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "animals-grade-1"
       },
       "pages": [
         "Cover",
@@ -2593,7 +2593,7 @@
       "taxonomy": {
         "grade": "grade-1",
         "subject": "science-discovery",
-        "topic": "plants-and-animals"
+        "topic": "animals-grade-1"
       },
       "pages": [
         "Match the Young Animal to Its Parent",

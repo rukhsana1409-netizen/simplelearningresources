@@ -77,14 +77,14 @@ class HowAnimalsCareYoungPracticeTests(unittest.TestCase):
         catalog = json.loads(
             (
                 ROOT
-                / "catalog/resources/grade-1/science-discovery/plants-and-animals"
+                / "catalog/resources/grade-1/science-discovery/animals-grade-1"
                 / f"{RESOURCE_ID}.json"
             ).read_text(encoding="utf-8")
         )
         textbook = json.loads(
             (
                 ROOT
-                / "catalog/resources/grade-1/science-discovery/plants-and-animals"
+                / "catalog/resources/grade-1/science-discovery/animals-grade-1"
                 / "how-animals-care-for-their-young.json"
             ).read_text(encoding="utf-8")
         )

@@ -69,7 +69,7 @@ class LikeTheirParentsBook7Tests(unittest.TestCase):
                 self.assertEqual(image.size, (2550, 3300))
 
     def test_catalog_contract_and_reciprocal_links(self):
-        root = ROOT / "catalog/resources/grade-1/science-discovery/plants-and-animals"
+        root = ROOT / "catalog/resources/grade-1/science-discovery/animals-grade-1"
         book = json.loads((root / "like-their-parents.json").read_text(encoding="utf-8"))
         practice = json.loads((root / "like-their-parents-practice.json").read_text(encoding="utf-8"))
         self.assertEqual((book["ordering"]["catalog"], practice["ordering"]["catalog"]), (175, 176))
@@ -77,7 +77,8 @@ class LikeTheirParentsBook7Tests(unittest.TestCase):
         self.assertEqual(practice["resourceType"], "worksheet-pack")
         self.assertEqual(book["relatedResources"], ["like-their-parents-practice"])
         self.assertEqual(practice["relatedResources"], ["like-their-parents"])
-        self.assertEqual(book["taxonomy"]["topic"], "plants-and-animals")
+        self.assertEqual(book["taxonomy"]["topic"], "animals-grade-1")
+        self.assertEqual(book["taxonomy"]["additionalTopics"], ["plants-grade-1"])
         self.assertEqual(practice["assets"]["answerKeyPdf"], "worksheets/grade-1/science/like-their-parents-practice/like-their-parents-practice-parent-guide.pdf")
 
     def test_generated_pages_are_ready(self):

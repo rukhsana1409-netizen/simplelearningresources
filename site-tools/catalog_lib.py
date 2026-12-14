@@ -449,7 +449,11 @@ def validate_catalog(
         classification = resource.get("taxonomy")
         if not isinstance(classification, dict):
             raise CatalogValidationError(f"{resource_id}: taxonomy must be an object")
-        if set(classification) != {"grade", "subject", "topic", "skills"}:
+        required_classification_fields = {"grade", "subject", "topic", "skills"}
+        if not required_classification_fields.issubset(classification) or set(classification) - {
+            *required_classification_fields,
+            "additionalTopics",
+        }:
             raise CatalogValidationError(f"{resource_id}: taxonomy has unsupported or missing fields")
         grade = classification.get("grade")
         subject = classification.get("subject")
@@ -463,6 +467,21 @@ def validate_catalog(
             raise CatalogValidationError(
                 f"{resource_id}: topic {topic!r} is not mapped to {grade}/{subject}"
             )
+        additional_topics = classification.get("additionalTopics", [])
+        if (
+            not isinstance(additional_topics, list)
+            or any(not isinstance(item, str) for item in additional_topics)
+            or len(additional_topics) != len(set(additional_topics))
+            or topic in additional_topics
+        ):
+            raise CatalogValidationError(
+                f"{resource_id}: taxonomy.additionalTopics must contain unique secondary topics"
+            )
+        for additional_topic in additional_topics:
+            if (grade, subject, additional_topic) not in indexes["topics"]:
+                raise CatalogValidationError(
+                    f"{resource_id}: additional topic {additional_topic!r} is not mapped to {grade}/{subject}"
+                )
         if not isinstance(skills, list) or not skills:
             raise CatalogValidationError(f"{resource_id}: taxonomy.skills must be nonempty")
         for skill in skills:

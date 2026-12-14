@@ -2463,7 +2463,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "plants-grade-1"
     },
     "pages": [
       "Cover",
@@ -2480,7 +2480,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "plants-grade-1"
     },
     "pages": [
       "Plant Parts or Animal Parts?",
@@ -2495,7 +2495,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "animals-grade-1"
     },
     "pages": [
       "Cover",
@@ -2544,7 +2544,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "animals-grade-1"
     },
     "pages": [
       "How Do Young Animals Communicate?",
@@ -2574,7 +2574,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "animals-grade-1"
     },
     "pages": [
       "Cover",
@@ -2591,7 +2591,7 @@ export const RESOURCE_METADATA = Object.freeze({
     "taxonomy": {
       "grade": "grade-1",
       "subject": "science-discovery",
-      "topic": "plants-and-animals"
+      "topic": "animals-grade-1"
     },
     "pages": [
       "Match the Young Animal to Its Parent",

@@ -1269,7 +1269,7 @@
     "label": "Plant and Animal Parts: Learn",
     "order": 1,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "plants-grade-1"
   },
   {
     "grade": "grade-1",
@@ -1277,7 +1277,7 @@
     "label": "Plant and Animal Parts: Practice",
     "order": 2,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "plants-grade-1"
   },
   {
     "grade": "grade-1",
@@ -1285,7 +1285,7 @@
     "label": "How Animals Care for Their Young: Learn",
     "order": 3,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "animals-grade-1"
   },
   {
     "grade": "grade-1",
@@ -1293,7 +1293,7 @@
     "label": "How Animals Care for Their Young: Practice",
     "order": 4,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "animals-grade-1"
   },
   {
     "grade": "grade-1",
@@ -1301,7 +1301,7 @@
     "label": "Like Their Parents, But Not Exactly: Learn",
     "order": 5,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "animals-grade-1"
   },
   {
     "grade": "grade-1",
@@ -1309,7 +1309,7 @@
     "label": "Like Their Parents, But Not Exactly: Practice",
     "order": 6,
     "subject": "science-discovery",
-    "topic": "plants-and-animals"
+    "topic": "animals-grade-1"
   },
   {
     "grade": "grade-1",
