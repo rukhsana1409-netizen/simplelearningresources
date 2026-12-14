@@ -261,6 +261,10 @@ class GradeOneLightResourcesTests(unittest.TestCase):
             css,
             r"(?s)@media \(max-width:520px\).*?\.textbook-reader-controls \{.*?grid-template-columns:1fr 1fr",
         )
+        self.assertRegex(
+            css,
+            r"\.textbook-reader-controls button \{\s*width:100%;",
+        )
         self.assertIn(".static-resource-page--textbook .resource-page-main", css)
         self.assertIn("width:calc(100% - 16px)", css)
         self.assertIn(".resource-preview-section--textbook", css)
