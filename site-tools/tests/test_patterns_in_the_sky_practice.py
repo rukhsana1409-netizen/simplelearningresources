@@ -13,8 +13,8 @@ from PIL import Image
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ROOT = REPOSITORY_ROOT / "worksheets/grade-1/science/patterns-in-the-sky-practice"
-PAGE_ROOT = SOURCE_ROOT / "patterns-in-the-sky-practice"
-PREVIEW_ROOT = REPOSITORY_ROOT / "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice"
+PAGE_ROOT = SOURCE_ROOT / "patterns-in-the-sky-practice-update-20261215"
+PREVIEW_ROOT = REPOSITORY_ROOT / "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice-update-20261215"
 CATALOG_PATH = REPOSITORY_ROOT / "catalog/resources/grade-1/science-discovery/earth-and-space/patterns-in-the-sky-practice.json"
 BOOK_CATALOG_PATH = REPOSITORY_ROOT / "catalog/resources/grade-1/science-discovery/earth-and-space/patterns-in-the-sky.json"
 
@@ -31,6 +31,9 @@ APPROVED_HASHES = {
     "preview-3-v1.png": "211c5d91ed59056eeb3ef6e6de42aa4335e9fc4a7977f99d4335732dab0428c2",
     "preview-4-v1.png": "4d4c4235c626e198f8e0e0950a7ceda8e23fd0223016e8a5a465e181c42ea8d6",
     "preview-5-v2.png": "5ab92e7996f824c6bd6e66b45e475c97399506dfb9ef7e50435fa83b277b2d59",
+    "patterns-in-the-sky-practice-update-20261215.pdf": "77873eb06da779e74a44cf8bbc5d7424837b67a4808c8e48fe5d121d94f93aaa",
+    "patterns-in-the-sky-practice-p2-update-20261215.pdf": "fd87ee6c236d3bd855665ba69ab5a11cc4beef9a4858f4ced382f05d11885853",
+    "patterns-in-the-sky-practice-parent-guide-update-20261215-v3.pdf": "9f144a4f03f1bbd578bc2be46a261d61a0e892a63547d643734dc047d01eaea1",
 }
 
 
@@ -44,18 +47,15 @@ class PatternsInTheSkyPracticeTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 self.assertEqual(sha256(SOURCE_ROOT / filename), expected_hash)
 
-        self.assertEqual((SOURCE_ROOT / "patterns-in-the-sky-practice.pdf").read_bytes(), (SOURCE_ROOT / "patterns-in-the-sky-practice-v2.pdf").read_bytes())
-        self.assertEqual((SOURCE_ROOT / "patterns-in-the-sky-practice-parent-guide.pdf").read_bytes(), (SOURCE_ROOT / "patterns-in-the-sky-practice-parent-guide-v1.pdf").read_bytes())
-
         source_pages = [
             "patterns-in-the-sky-practice-p1-where-is-the-sun-v1.pdf",
-            "patterns-in-the-sky-practice-p2-the-moon-looks-different-v1.pdf",
+            "patterns-in-the-sky-practice-p2-update-20261215.pdf",
             "patterns-in-the-sky-practice-p3-day-or-night-v1.pdf",
             "patterns-in-the-sky-practice-p4-more-daylight-or-less-daylight-v1.pdf",
             "patterns-in-the-sky-practice-p5-show-what-you-know-v2.pdf",
         ]
-        source_previews = ["preview-1-v1.png", "preview-2-v1.png", "preview-3-v1.png", "preview-4-v1.png", "preview-5-v2.png"]
-        bundle = pymupdf.open(SOURCE_ROOT / "patterns-in-the-sky-practice.pdf")
+        source_previews = ["preview-1-v1.png", "preview-2-update-20261215.png", "preview-3-v1.png", "preview-4-v1.png", "preview-5-v2.png"]
+        bundle = pymupdf.open(SOURCE_ROOT / "patterns-in-the-sky-practice-update-20261215.pdf")
         self.assertEqual(len(bundle), 5)
         for index, (page_name, preview_name) in enumerate(zip(source_pages, source_previews), start=1):
             canonical_page = PAGE_ROOT / f"page-{index:02}.pdf"
@@ -76,7 +76,10 @@ class PatternsInTheSkyPracticeTests(unittest.TestCase):
         self.assertEqual(resource["ordering"]["catalog"], 174)
         self.assertEqual(resource["taxonomy"]["topic"], "earth-and-space")
         self.assertEqual(resource["relatedResources"], ["patterns-in-the-sky"])
-        self.assertEqual(resource["assets"]["answerKeyPdf"], "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-parent-guide.pdf")
+        self.assertEqual(resource["assets"]["bundlePdf"], "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-update-20261215.pdf")
+        self.assertEqual(resource["assets"]["answerKeyPdf"], "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-parent-guide-update-20261215-v3.pdf")
+        self.assertEqual(resource["assets"]["pagePdfDirectory"], "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-update-20261215")
+        self.assertEqual(resource["assets"]["previewDirectory"], "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice-update-20261215")
         self.assertEqual(len(resource["pages"]), 5)
         self.assertEqual(book["relatedResources"], ["patterns-in-the-sky-practice"])
 

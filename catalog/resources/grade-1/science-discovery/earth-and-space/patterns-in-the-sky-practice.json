@@ -3,7 +3,7 @@
   "id": "patterns-in-the-sky-practice",
   "status": "published",
   "routing": {"slug": "patterns-in-the-sky-practice", "aliases": []},
-  "publication": {"publishedAt": "2026-12-10", "updatedAt": "2026-12-10"},
+  "publication": {"publishedAt": "2026-12-10", "updatedAt": "2026-12-15"},
   "title": "Patterns in the Sky Practice",
   "description": "Five Grade 1 Science worksheets about patterns of the Sun, Moon, day and night, and seasonal daylight.",
   "learningFocus": [
@@ -35,10 +35,10 @@
     {"label": "Show What You Know"}
   ],
   "assets": {
-    "bundlePdf": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice.pdf",
-    "answerKeyPdf": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-parent-guide.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice",
-    "previewDirectory": "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice",
+    "bundlePdf": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-update-20261215.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-parent-guide-update-20261215-v3.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/patterns-in-the-sky-practice/patterns-in-the-sky-practice-update-20261215",
+    "previewDirectory": "thumbnails/grade-1/science/earth-and-space-science/patterns-in-the-sky-practice-update-20261215",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {
