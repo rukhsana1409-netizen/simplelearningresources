@@ -1265,6 +1265,14 @@
   },
   {
     "grade": "grade-1",
+    "id": "send-a-message-engineering-design",
+    "label": "Send a Message: Build, Test & Improve",
+    "order": 7,
+    "subject": "science-discovery",
+    "topic": "sound"
+  },
+  {
+    "grade": "grade-1",
     "id": "plant-and-animal-parts-book",
     "label": "Plant and Animal Parts: Learn",
     "order": 1,

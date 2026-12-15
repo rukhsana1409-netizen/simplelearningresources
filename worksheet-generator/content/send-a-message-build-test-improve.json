@@ -1,0 +1,14 @@
+{
+  "title": "Send a Message! Build, Test, Improve",
+  "grade": "Grade 1",
+  "subject": "Science",
+  "filename": "send-a-message-build-test-improve.pdf",
+  "answer_key_pdf": "worksheets/grade-1/science/send-a-message-build-test-improve/send-a-message-build-test-improve-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "send-a-message-build-test-improve",
+    "expected_page_count": 2,
+    "page_pdf_directory": "worksheets/grade-1/science/send-a-message-build-test-improve/send-a-message-build-test-improve",
+    "preview_directory": "thumbnails/grade-1/science/sound/send-a-message-build-test-improve",
+    "preview_dpi": 300
+  }
+}

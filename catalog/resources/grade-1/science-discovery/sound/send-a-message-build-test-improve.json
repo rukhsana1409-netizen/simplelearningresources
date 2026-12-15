@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "id": "send-a-message-build-test-improve",
+  "status": "published",
+  "routing": {"slug": "send-a-message-build-test-improve", "aliases": []},
+  "publication": {"publishedAt": "2026-12-14", "updatedAt": "2026-12-14"},
+  "title": "Send a Message! Build, Test, Improve",
+  "description": "A two-page Grade 1 Science mini-pack for planning, building, testing, comparing, and improving a device that sends a message using sound.",
+  "learningFocus": [
+    "Describe a problem with communicating a quiet message over a distance.",
+    "Plan and build a simple cup phone with adult help.",
+    "Test two designs fairly and record whether each message was heard clearly.",
+    "Compare test results and choose a design using evidence."
+  ],
+  "adultGuidance": "Let your child lead. Ask what they notice, then wait. Keep messages short and voices quiet, and praise careful testing, not just success. If a design does not work, that is useful science too. Change one thing, test again, and let your child decide which design to use.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["sound-and-vibrations", "sound-and-vibrations-practice"],
+  "taxonomy": {
+    "grade": "grade-1",
+    "subject": "science-discovery",
+    "topic": "sound",
+    "skills": ["send-a-message-engineering-design"]
+  },
+  "keywords": ["Grade 1 sound engineering activity", "cup phone experiment", "build test improve worksheet", "communication device science", "sound design challenge"],
+  "pages": [
+    {"label": "Plan and Build"},
+    {"label": "Test, Compare and Improve"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/science/send-a-message-build-test-improve/send-a-message-build-test-improve.pdf",
+    "answerKeyPdf": "worksheets/grade-1/science/send-a-message-build-test-improve/send-a-message-build-test-improve-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/science/send-a-message-build-test-improve/send-a-message-build-test-improve",
+    "previewDirectory": "thumbnails/grade-1/science/sound/send-a-message-build-test-improve",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Send a Message Engineering Activity | Grade 1 Science",
+    "description": "A free two-page Grade 1 Science activity for building, testing, comparing, and improving a sound communication device."
+  },
+  "source": {
+    "type": "approved-bundle",
+    "publisherContract": "worksheet-generator/content/send-a-message-build-test-improve.json",
+    "generatorConfig": null
+  },
+  "ordering": {"catalog": 177, "withinTopic": 7},
+  "legacy": {
+    "previewHref": "resource-preview.html?resource=send-a-message-build-test-improve",
+    "backHref": "topic.html?grade=Grade%201&subject=Science%20%26%20Discovery&topic=Sound",
+    "backLabel": "Back to Sound"
+  }
+}

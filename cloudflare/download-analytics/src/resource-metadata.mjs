@@ -2600,5 +2600,17 @@ export const RESOURCE_METADATA = Object.freeze({
       "Tell What You See",
       "Show What You Know"
     ]
+  },
+  "send-a-message-build-test-improve": {
+    "title": "Send a Message! Build, Test, Improve",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "science-discovery",
+      "topic": "sound"
+    },
+    "pages": [
+      "Plan and Build",
+      "Test, Compare and Improve"
+    ]
   }
 });
