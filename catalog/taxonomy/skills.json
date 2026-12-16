@@ -1334,5 +1334,13 @@
     "order": 2,
     "subject": "science-discovery",
     "topic": "earth-and-space"
+  },
+  {
+    "grade": "grade-1",
+    "id": "how-we-get-what-we-need-or-want-grade-1",
+    "label": "How We Get What We Need or Want",
+    "order": 1,
+    "subject": "social-studies",
+    "topic": "economics-grade-1"
   }
 ]

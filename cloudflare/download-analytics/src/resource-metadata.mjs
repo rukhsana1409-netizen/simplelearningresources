@@ -2612,5 +2612,20 @@ export const RESOURCE_METADATA = Object.freeze({
       "Plan and Build",
       "Test, Compare and Improve"
     ]
+  },
+  "how-we-get-what-we-need-or-want": {
+    "title": "How Do We Get What We Need or Want?",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "economics-grade-1"
+    },
+    "pages": [
+      "Who Makes It? Who Uses It?",
+      "What Does This Family Use?",
+      "I Cannot Have Both",
+      "Let's Trade",
+      "Jobs Help Us All"
+    ]
   }
 });

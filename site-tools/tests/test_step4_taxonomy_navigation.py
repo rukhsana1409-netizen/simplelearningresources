@@ -61,7 +61,7 @@ class Step4TaxonomyNavigationTests(unittest.TestCase):
                 value = self.generated["topics"][keys[subject["id"]]].get(grade["id"], "")
                 actual = value.split("|") if value else []
                 self.assertEqual(actual, expected)
-        self.assertEqual(len(self.taxonomy["topics"]), 137)
+        self.assertEqual(len(self.taxonomy["topics"]), 138)
 
     def test_kindergarten_taxonomy_contains_only_populated_topics(self):
         resource_topics = {
@@ -216,7 +216,10 @@ class Step4TaxonomyNavigationTests(unittest.TestCase):
         self.assertEqual(len(self.generated["subjectNames"]), 6)
         self.assertEqual(
             self.generated["topics"]["socialStudies"],
-            {"kindergarten": "Economics|Civics & Community|Maps & Places|History"},
+            {
+                "kindergarten": "Economics|Civics & Community|Maps & Places|History",
+                "grade-1": "Economics",
+            },
         )
         visibility = self.navigation["subjectVisibility"]
         self.assertIn("thinking", visibility["preschool"])
@@ -274,7 +277,7 @@ class Step4TaxonomyNavigationTests(unittest.TestCase):
         multi = [record for record in records if record["resourceCount"] >= 2]
         self.assertTrue(populated)
         self.assertTrue(empty)
-        self.assertEqual(len(singletons), 43)
+        self.assertEqual(len(singletons), 44)
         grade_one_money = next(
             record for record in records
             if record["grade"] == "Grade 1"

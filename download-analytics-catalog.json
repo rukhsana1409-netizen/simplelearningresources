@@ -1,6 +1,6 @@
 {
-  "version": "e7305adacfdf7f21",
-  "resourceCount": 176,
+  "version": "a2245a6e3f29730a",
+  "resourceCount": 177,
   "resources": {
     "follow-directions": {
       "title": "Follow the Directions",
@@ -2613,6 +2613,21 @@
       "pages": [
         "Plan and Build",
         "Test, Compare and Improve"
+      ]
+    },
+    "how-we-get-what-we-need-or-want": {
+      "title": "How Do We Get What We Need or Want?",
+      "taxonomy": {
+        "grade": "grade-1",
+        "subject": "social-studies",
+        "topic": "economics-grade-1"
+      },
+      "pages": [
+        "Who Makes It? Who Uses It?",
+        "What Does This Family Use?",
+        "I Cannot Have Both",
+        "Let's Trade",
+        "Jobs Help Us All"
       ]
     }
   }

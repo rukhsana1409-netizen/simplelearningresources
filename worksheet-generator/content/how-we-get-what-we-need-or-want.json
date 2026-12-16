@@ -1,0 +1,14 @@
+{
+  "title": "How Do We Get What We Need or Want?",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "how-we-get-what-we-need-or-want.pdf",
+  "answer_key_pdf": "worksheets/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "how-we-get-what-we-need-or-want",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want",
+    "preview_directory": "thumbnails/grade-1/social-studies/economics/how-we-get-what-we-need-or-want",
+    "preview_dpi": 300
+  }
+}

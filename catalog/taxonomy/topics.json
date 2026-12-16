@@ -957,5 +957,12 @@
     "grade": "grade-1",
     "subject": "science-discovery",
     "order": 10
+  },
+  {
+    "id": "economics-grade-1",
+    "label": "Economics",
+    "grade": "grade-1",
+    "subject": "social-studies",
+    "order": 1
   }
 ]
