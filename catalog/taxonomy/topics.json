@@ -963,6 +963,13 @@
     "label": "Economics",
     "grade": "grade-1",
     "subject": "social-studies",
+    "order": 2
+  },
+  {
+    "id": "geography-grade-1",
+    "label": "Geography",
+    "grade": "grade-1",
+    "subject": "social-studies",
     "order": 1
   }
 ]

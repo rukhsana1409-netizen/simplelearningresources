@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "id": "maps-around-our-town",
+  "status": "published",
+  "routing": {"slug": "maps-around-our-town", "aliases": []},
+  "publication": {"publishedAt": "2026-12-17", "updatedAt": "2026-12-17"},
+  "title": "Maps Around Our Town",
+  "description": "A 12-page Grade 1 social studies mini-textbook in which Nina helps Theo use a town map, map key, landmarks, routes, and direction words.",
+  "learningFocus": [
+    "Use a map key to identify familiar places and landmarks.",
+    "Follow simple routes and direction words on a town map.",
+    "Explain how maps help people find places in a community."
+  ],
+  "adultGuidance": "Read the story together and pause to find the library, park, cafe, and school on the map. Ask your child to point to each symbol in the key and trace Nina and Theo's routes with a finger. Use words such as turn, corner, across, and next to while talking about familiar places near home.",
+  "resourceType": "mini-textbook",
+  "relatedResources": [],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["maps-around-our-town-book"]},
+  "keywords": ["Grade 1 map book", "town map for kids", "map key and landmarks", "community geography mini-textbook"],
+  "pages": [
+    {"label": "Cover"}, {"label": "Theo Comes to Visit"}, {"label": "The Town from Above"},
+    {"label": "Reading the Key"}, {"label": "Finding the Four Places"}, {"label": "Planning the First Walk"},
+    {"label": "Walking to the Library"}, {"label": "Turning at the Corner"}, {"label": "In the Park"},
+    {"label": "The Last Walk, to the Cafe"}, {"label": "Snack at the Cafe"}, {"label": "Now Theo Knows the Way"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/social-studies/maps-around-our-town/maps-around-our-town.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/social-studies/maps-around-our-town/maps-around-our-town",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/maps-around-our-town",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Maps Around Our Town Mini-Textbook | Learning Made Simple",
+    "description": "Read a free 12-page Grade 1 social studies mini-textbook about town maps, map keys, landmarks, and routes."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "textbook-generator/content/maps-around-our-town.json", "generatorConfig": null},
+  "ordering": {"catalog": 179, "withinTopic": 1},
+  "legacy": {"previewHref": "resource-preview.html?resource=maps-around-our-town", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
+}

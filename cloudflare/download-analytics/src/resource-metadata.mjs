@@ -2627,5 +2627,27 @@ export const RESOURCE_METADATA = Object.freeze({
       "Let's Trade",
       "Jobs Help Us All"
     ]
+  },
+  "maps-around-our-town": {
+    "title": "Maps Around Our Town",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "Theo Comes to Visit",
+      "The Town from Above",
+      "Reading the Key",
+      "Finding the Four Places",
+      "Planning the First Walk",
+      "Walking to the Library",
+      "Turning at the Corner",
+      "In the Park",
+      "The Last Walk, to the Cafe",
+      "Snack at the Cafe",
+      "Now Theo Knows the Way"
+    ]
   }
 });

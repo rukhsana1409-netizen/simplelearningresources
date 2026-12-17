@@ -174,16 +174,20 @@ def render_page(
     page_count = len(resource["pages"])
     resource_type = effective_resource_type(resource)
     is_textbook = resource_type == "mini-textbook"
+    companion_textbook = resource.get("textbook")
+    has_companion_textbook = companion_textbook is not None
     resource_type_label = (
-        "Science mini-textbook"
+        "Science mini-textbook" if resource["taxonomy"]["subject"] == "science-discovery" else f"{labels['subject']} mini-textbook"
         if is_textbook
+        else "Textbook and worksheet pack"
+        if has_companion_textbook
         else "Worksheet"
         if resource_type == "worksheet"
         else "Worksheet pack"
     )
     resource_type_detail = (
         f'\n            <dt>Type</dt><dd>{escape(resource_type_label)}</dd>'
-        if is_textbook
+        if is_textbook or has_companion_textbook
         else ""
     )
     context_topic_tags = (
@@ -246,6 +250,24 @@ def render_page(
           <a class="page-print" href="{escape(pdf_url, quote=True)}" target="_blank" rel="noopener">Print Worksheet</a>
         </div>
       </article>""")
+
+    companion_textbook_pages = []
+    if companion_textbook:
+        companion_assets = companion_textbook["assets"]
+        for index, page in enumerate(companion_textbook["pages"]):
+            number = index + 1
+            label = page.get("label", f"Page {number}")
+            alt = page.get("previewAlt", f"{resource['title']} textbook page {number}: {label}")
+            preview_url = _absolute_url(
+                asset_origin,
+                f"{companion_assets['previewDirectory']}/page-{number:02d}.png",
+            )
+            hidden = "" if index == 0 else " hidden"
+            loading = "eager" if index == 0 else "lazy"
+            companion_textbook_pages.append(f"""          <figure class="textbook-reader-page" data-textbook-reader-page data-page-number="{number}"{hidden}>
+            <img src="{escape(preview_url, quote=True)}" alt="{escape(alt, quote=True)}" width="{companion_assets['preview']['width']}" height="{companion_assets['preview']['height']}" loading="{loading}" decoding="async">
+            <figcaption>{escape(label)}</figcaption>
+          </figure>""")
 
     learning_items = "\n".join(f"          <li>{escape(item)}</li>" for item in resource["learningFocus"])
     guidance = ""
@@ -325,6 +347,33 @@ def render_page(
       </section>"""
         hero_class = "resource-page-hero resource-page-hero--textbook"
     else:
+        companion_action = ""
+        companion_preview = ""
+        if companion_textbook:
+            companion_assets = companion_textbook["assets"]
+            companion_count = len(companion_textbook["pages"])
+            companion_bundle_url = _absolute_url(asset_origin, companion_assets["bundlePdf"])
+            companion_action = f"""
+        <div class="textbook-hero-actions">
+          <a class="resource-primary-action" href="{escape(companion_bundle_url, quote=True)}?download=1" download>Download Complete Book (PDF)</a>
+          <a class="textbook-practice-action" href="#worksheet-pages">Go to Practice Worksheets</a>
+        </div>"""
+            companion_preview = f"""      <section class="resource-preview-section resource-preview-section--textbook" aria-labelledby="textbook-pages-heading">
+        <div class="resource-section-heading">
+          <h2 id="textbook-pages-heading">Read the textbook</h2>
+          <p>Use Previous and Next, the arrow keys, or swipe to read each page.</p>
+        </div>
+        <div class="textbook-reader" data-textbook-reader tabindex="0" aria-label="Interactive book reader">
+          <div class="textbook-reader-stage">
+{chr(10).join(companion_textbook_pages)}
+          </div>
+          <div class="textbook-reader-controls">
+            <button type="button" data-textbook-reader-previous disabled aria-label="Previous book page">&#8592; Previous</button>
+            <p data-textbook-reader-counter aria-live="polite">Page 1 of {companion_count}</p>
+            <button type="button" data-textbook-reader-next aria-label="Next book page">Next &#8594;</button>
+          </div>
+        </div>
+      </section>"""
         hero_markup = f"""        <p class="eyebrow">{escape(labels['grade'])} &bull; {escape(labels['subject'])}</p>
         <h1>{escape(resource['title'])}</h1>__REVIEW_TITLE__
         <p class="resource-page-summary">{escape(resource['description'])}</p>
@@ -333,13 +382,21 @@ def render_page(
           <li>{escape(', '.join(labels['skills']))}</li>
           <li>{page_count} {"page" if page_count == 1 else "pages"}</li>
         </ul>
-        <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{answer_key_action}"""
-        preview_markup = f"""      <section class="resource-preview-section" aria-labelledby="pages-heading">
+{companion_action if companion_textbook else f'        <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{answer_key_action}'}"""
+        practice_actions = ""
+        worksheet_section_id = ""
+        if companion_textbook:
+            worksheet_section_id = ' id="worksheet-pages"'
+            practice_actions = f"""        <div class="textbook-hero-actions">
+          <a class="resource-primary-action" href="{escape(bundle_url, quote=True)}?download=1" download>{complete_download_label}</a>{answer_key_action}
+        </div>
+"""
+        preview_markup = f"""{companion_preview}      <section class="resource-preview-section"{worksheet_section_id} aria-labelledby="pages-heading">
         <div class="resource-section-heading">
           <h2 id="pages-heading">{pages_heading}</h2>
           <p>{preview_intro}</p>
         </div>
-        <div class="{page_gallery_class}" aria-label="{page_gallery_label}">
+{practice_actions}        <div class="{page_gallery_class}" aria-label="{page_gallery_label}">
 {chr(10).join(preview_cards)}
         </div>
       </section>"""
@@ -367,7 +424,7 @@ def render_page(
         <div class="review-approved-summary" data-review-summary hidden></div>
         <div class="review-list" data-review-list hidden></div>
         <form class="review-form" data-review-form novalidate>
-          <h3>Rate this {"mini-textbook" if is_textbook else "worksheet pack"}</h3>
+          <h3>Rate this {"mini-textbook" if is_textbook else "resource" if has_companion_textbook else "worksheet pack"}</h3>
           <p class="review-form-intro">Your rating will be reviewed before it appears publicly.</p>
           <fieldset class="review-stars">
             <legend>Your rating <span aria-hidden="true">*</span></legend>
@@ -388,7 +445,11 @@ def render_page(
 
     hero_markup = hero_markup.replace("__REVIEW_TITLE__", review_title_markup)
     structured = structured_data(resource, site, labels, indexes)
-    body_class = "static-resource-page static-resource-page--textbook" if is_textbook else "static-resource-page"
+    body_class = (
+        "static-resource-page static-resource-page--textbook"
+        if is_textbook or has_companion_textbook
+        else "static-resource-page"
+    )
     html = f"""<!doctype html>
 <html lang="{escape(effective_language(resource), quote=True)}">
 <head>
@@ -666,6 +727,30 @@ def validate_output(output_root: Path = SHADOW_ROOT) -> dict[str, int]:
                 resource["id"],
                 "answer key download",
             )
+        companion_textbook = resource.get("textbook")
+        if companion_textbook:
+            companion_assets = companion_textbook["assets"]
+            if source.count('data-textbook-reader-page data-page-number=') != len(companion_textbook["pages"]):
+                raise StaticPageValidationError(
+                    f"{resource['id']}: generated textbook reader count does not match catalog"
+                )
+            _require(
+                source,
+                _absolute_url(site["assetOrigin"], companion_assets["bundlePdf"]),
+                resource["id"],
+                "companion textbook bundle",
+            )
+            for index in range(len(companion_textbook["pages"])):
+                number = index + 1
+                _require(
+                    source,
+                    _absolute_url(
+                        site["assetOrigin"],
+                        f"{companion_assets['previewDirectory']}/page-{number:02d}.png",
+                    ),
+                    resource["id"],
+                    f"companion textbook page {number} preview",
+                )
         structured = structured_data(resource, site, labels, indexes)
         _require(source, _json_script(structured), resource["id"], "structured data")
         expected_related = related_resource_ids(resource, resources, RELATED_RESOURCE_LIMIT)

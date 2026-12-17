@@ -1,0 +1,13 @@
+{
+  "title": "Maps Around Our Town",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "maps-around-our-town.pdf",
+  "asset_output": {
+    "resource_id": "maps-around-our-town",
+    "expected_page_count": 12,
+    "page_pdf_directory": "textbooks/grade-1/social-studies/maps-around-our-town/maps-around-our-town",
+    "preview_directory": "thumbnails/grade-1/social-studies/geography/maps-around-our-town",
+    "preview_dpi": 300
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "How Do We Get What We Need or Want? Textbook",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "how-we-get-what-we-need-or-want-textbook.pdf",
+  "asset_output": {
+    "resource_id": "how-we-get-what-we-need-or-want-textbook",
+    "expected_page_count": 12,
+    "page_pdf_directory": "textbooks/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-textbook",
+    "preview_directory": "thumbnails/grade-1/social-studies/economics/how-we-get-what-we-need-or-want-textbook",
+    "preview_dpi": 300
+  }
+}

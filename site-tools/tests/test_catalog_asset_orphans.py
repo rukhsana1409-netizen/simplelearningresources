@@ -93,6 +93,13 @@ def catalog_assets() -> set[str]:
         for page_number in range(1, len(resource["pages"]) + 1):
             declared.add(f"{assets['pagePdfDirectory']}/page-{page_number:02}.pdf")
             declared.add(f"{assets['previewDirectory']}/page-{page_number:02}.png")
+        textbook = resource.get("textbook")
+        if textbook:
+            textbook_assets = textbook["assets"]
+            declared.add(textbook_assets["bundlePdf"])
+            for page_number in range(1, len(textbook["pages"]) + 1):
+                declared.add(f"{textbook_assets['pagePdfDirectory']}/page-{page_number:02}.pdf")
+                declared.add(f"{textbook_assets['previewDirectory']}/page-{page_number:02}.png")
     return declared
 
 

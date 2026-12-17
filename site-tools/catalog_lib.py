@@ -326,7 +326,7 @@ def validate_catalog(
         allowed_fields = {
             "schemaVersion", "id", "status", "routing", "publication", "title",
             "description", "learningFocus", "adultGuidance", "language", "resourceType",
-            "relatedResources", "collections", "taxonomy", "keywords", "pages", "assets", "seo",
+            "relatedResources", "collections", "taxonomy", "keywords", "pages", "assets", "textbook", "seo",
             "source", "ordering", "legacy", "_path",
         }
         if resource.get("status") == "retired":
@@ -556,6 +556,79 @@ def validate_catalog(
         if preview not in valid_preview_contracts:
             raise CatalogValidationError(
                 f"{resource_id}: preview contract must be a supported US Letter PNG"
+            )
+
+        companion_textbook = resource.get("textbook")
+        if companion_textbook is not None:
+            if resource.get("resourceType") not in {"worksheet", "worksheet-pack"}:
+                raise CatalogValidationError(
+                    f"{resource_id}: textbook companion requires a worksheet resource"
+                )
+            if not isinstance(companion_textbook, dict) or set(companion_textbook) != {
+                "subtitle", "publisherContract", "pages", "assets"
+            }:
+                raise CatalogValidationError(
+                    f"{resource_id}: textbook has unsupported or missing fields"
+                )
+            _require_string(companion_textbook.get("subtitle"), "textbook.subtitle", resource_id)
+            textbook_contract = _require_string(
+                companion_textbook.get("publisherContract"), "textbook.publisherContract", resource_id
+            )
+            if not (repository_root / textbook_contract).is_file():
+                raise CatalogValidationError(
+                    f"{resource_id}: textbook publisher contract is missing: {textbook_contract}"
+                )
+            textbook_pages = companion_textbook.get("pages")
+            if not isinstance(textbook_pages, list) or not textbook_pages:
+                raise CatalogValidationError(f"{resource_id}: textbook.pages must be nonempty")
+            for page_number, page in enumerate(textbook_pages, start=1):
+                if not isinstance(page, dict) or set(page) - {"label", "previewAlt"}:
+                    raise CatalogValidationError(
+                        f"{resource_id}: textbook page {page_number} is invalid"
+                    )
+                _require_string(page.get("label"), f"textbook.pages[{page_number}].label", resource_id)
+            textbook_assets = companion_textbook.get("assets")
+            if not isinstance(textbook_assets, dict) or set(textbook_assets) != required_asset_fields:
+                raise CatalogValidationError(
+                    f"{resource_id}: textbook.assets has unsupported or missing fields"
+                )
+            textbook_bundle = _require_string(
+                textbook_assets.get("bundlePdf"), "textbook.assets.bundlePdf", resource_id
+            )
+            textbook_page_directory = _require_string(
+                textbook_assets.get("pagePdfDirectory"),
+                "textbook.assets.pagePdfDirectory",
+                resource_id,
+            )
+            textbook_preview_directory = _require_string(
+                textbook_assets.get("previewDirectory"),
+                "textbook.assets.previewDirectory",
+                resource_id,
+            )
+            if textbook_assets.get("preview") not in valid_preview_contracts:
+                raise CatalogValidationError(
+                    f"{resource_id}: textbook preview contract must be a supported US Letter PNG"
+                )
+            textbook_paths = [textbook_bundle]
+            for page_number in range(1, len(textbook_pages) + 1):
+                textbook_paths.extend([
+                    f"{textbook_page_directory}/page-{page_number:02d}.pdf",
+                    f"{textbook_preview_directory}/page-{page_number:02d}.png",
+                ])
+            for relative_path in textbook_paths:
+                path = repository_root / relative_path
+                if not path.is_file() or path.stat().st_size == 0:
+                    raise CatalogValidationError(
+                        f"{resource_id}: textbook asset is missing or empty: {relative_path}"
+                    )
+            bundle_paths.append(textbook_bundle)
+            page_pdf_paths.extend(
+                f"{textbook_page_directory}/page-{page_number:02d}.pdf"
+                for page_number in range(1, len(textbook_pages) + 1)
+            )
+            preview_paths.extend(
+                f"{textbook_preview_directory}/page-{page_number:02d}.png"
+                for page_number in range(1, len(textbook_pages) + 1)
             )
 
         seo = resource.get("seo")
