@@ -97,6 +97,7 @@
     padding-top:6px;
     gap:8px;
 }
+.editorial-card-bottom > .editorial-button { margin-inline-start:auto; }
 .editorial-price { font-size:20px; font-weight:700; }
 .editorial-main .editorial-note { margin-top:13px; font-size:14px; }
 .editorial-post { max-width:760px; margin:0 auto; }

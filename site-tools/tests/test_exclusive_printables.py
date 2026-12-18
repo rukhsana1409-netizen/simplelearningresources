@@ -9,6 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "exclusive-printables" / "index.html"
 COVER = ROOT / "images" / "editorial" / "trace-alphabet-product-image-v2.webp"
+STYLES = ROOT / "editorial.css"
 
 
 class ExclusivePrintablesTests(unittest.TestCase):
@@ -29,7 +30,14 @@ class ExclusivePrintablesTests(unittest.TestCase):
         self.assertIn('/images/editorial/trace-alphabet-product-image-v2.webp', self.first_card)
         self.assertIn('href="https://payhip.com/b/NCfxX"', self.first_card)
         self.assertIn('aria-label="View Trace the Alphabet on Payhip"', self.first_card)
-        self.assertNotIn('class="editorial-price"', self.first_card)
+        self.assertIn('<span class="editorial-price">$6.99</span>', self.first_card)
+
+    def test_product_buttons_align_to_the_right(self):
+        styles = STYLES.read_text(encoding="utf-8")
+        self.assertIn(
+            ".editorial-card-bottom > .editorial-button { margin-inline-start:auto; }",
+            styles,
+        )
 
     def test_trace_alphabet_cover_is_a_square_webp(self):
         self.assertTrue(COVER.is_file())
