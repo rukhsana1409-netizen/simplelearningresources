@@ -147,13 +147,15 @@ def test_textbook_assets_are_us_letter_and_previews_are_approved():
                     assert preview.size == (2550, 3300)
 
 
-def test_catalog_preserves_economics_identity_and_adds_maps_textbook():
+def test_catalog_preserves_economics_and_maps_identities():
     maps = load_catalog("catalog/resources/grade-1/social-studies/geography-grade-1/maps-around-our-town.json")
     economics = load_catalog("catalog/resources/grade-1/social-studies/economics-grade-1/how-we-get-what-we-need-or-want.json")
     assert maps["ordering"]["catalog"] == 179
-    assert maps["resourceType"] == "mini-textbook"
+    assert maps["resourceType"] == "worksheet-pack"
     assert maps["routing"]["slug"] == "maps-around-our-town"
-    assert len(maps["pages"]) == 12
+    assert len(maps["pages"]) == 5
+    assert len(maps["textbook"]["pages"]) == 12
+    assert maps["assets"]["answerKeyPdf"].endswith("parent-guide.pdf")
     assert economics["ordering"]["catalog"] == 178
     assert economics["routing"]["slug"] == "how-we-get-what-we-need-or-want"
     assert economics["resourceType"] == "worksheet-pack"
@@ -166,7 +168,10 @@ def test_generated_pages_use_textbook_reader_without_losing_practice():
     maps = (ROOT / "resources/maps-around-our-town/index.html").read_text(encoding="utf-8")
     economics = (ROOT / "resources/how-we-get-what-we-need-or-want/index.html").read_text(encoding="utf-8")
     assert maps.count('data-textbook-reader-page data-page-number=') == 12
+    assert maps.count('class="resource-page-preview"') == 5
     assert "Download Complete Book (PDF)" in maps
+    assert "Download Complete Pack" in maps
+    assert "Download Parent Guide" in maps
     assert economics.count('data-textbook-reader-page data-page-number=') == 12
     assert economics.count('class="resource-page-preview"') == 5
     assert economics.index("Read the textbook") < economics.index("Worksheet pages")

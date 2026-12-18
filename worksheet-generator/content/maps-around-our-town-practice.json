@@ -1,0 +1,14 @@
+{
+  "title": "Maps Around Our Town Practice",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "maps-around-our-town-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/social-studies/maps-around-our-town/maps-around-our-town-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "maps-around-our-town",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/social-studies/maps-around-our-town/maps-around-our-town-practice",
+    "preview_directory": "thumbnails/grade-1/social-studies/geography/maps-around-our-town-practice",
+    "preview_dpi": 300
+  }
+}
