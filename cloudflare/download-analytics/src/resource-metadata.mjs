@@ -2614,7 +2614,7 @@ export const RESOURCE_METADATA = Object.freeze({
     ]
   },
   "how-we-get-what-we-need-or-want": {
-    "title": "How Do We Get What We Need or Want?",
+    "title": "How Do We Get What We Need or Want? Practice",
     "taxonomy": {
       "grade": "grade-1",
       "subject": "social-studies",
@@ -2636,6 +2636,50 @@ export const RESOURCE_METADATA = Object.freeze({
       "topic": "geography-grade-1"
     },
     "pages": [
+      "Cover",
+      "Theo Comes to Visit",
+      "The Town from Above",
+      "Reading the Key",
+      "Finding the Four Places",
+      "Planning the First Walk",
+      "Walking to the Library",
+      "Turning at the Corner",
+      "In the Park",
+      "The Last Walk, to the Cafe",
+      "Snack at the Cafe",
+      "Now Theo Knows the Way"
+    ]
+  },
+  "maps-and-our-school": {
+    "title": "Maps and Our School",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "What Is a Map?",
+      "Looking from Above",
+      "Symbols and a Key",
+      "Places Where We Learn and Eat",
+      "Places Where We Play and Get Help",
+      "Where Is It?",
+      "Natural or Made by People?",
+      "Reading Our School Map",
+      "Follow the Route",
+      "Tell the Way",
+      "Now You Know"
+    ]
+  },
+  "maps-around-our-town-practice": {
+    "title": "Maps Around Our Town Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
       "Read the Key",
       "Near, Next To, and Across From",
       "Trace the Route",
@@ -2643,8 +2687,8 @@ export const RESOURCE_METADATA = Object.freeze({
       "Add a Place"
     ]
   },
-  "maps-and-our-school": {
-    "title": "Maps and Our School",
+  "maps-and-our-school-practice": {
+    "title": "Maps and Our School Practice",
     "taxonomy": {
       "grade": "grade-1",
       "subject": "social-studies",
@@ -2656,6 +2700,28 @@ export const RESOURCE_METADATA = Object.freeze({
       "Between, Next To, and Behind",
       "Natural or Made by People",
       "Show the Way"
+    ]
+  },
+  "how-we-get-what-we-need-or-want-textbook": {
+    "title": "How Do We Get What We Need or Want?",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "economics-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "Things We Need, Things We Want",
+      "Makers and Helpers",
+      "People Who Use Things",
+      "This Family Uses Goods",
+      "This Family Uses Services",
+      "Not Enough for Everything",
+      "We Make a Choice",
+      "Let's Trade!",
+      "Money Helps Us Trade",
+      "Work Helps Us Earn",
+      "Now You Know"
     ]
   }
 });

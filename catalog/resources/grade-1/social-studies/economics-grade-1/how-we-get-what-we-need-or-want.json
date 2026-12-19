@@ -8,9 +8,9 @@
   },
   "publication": {
     "publishedAt": "2026-12-16",
-    "updatedAt": "2026-12-17"
+    "updatedAt": "2026-12-18"
   },
-  "title": "How Do We Get What We Need or Want?",
+  "title": "How Do We Get What We Need or Want? Practice",
   "description": "Five Grade 1 social studies worksheets about producers and consumers, goods and services, choices, trade, jobs, and earning money.",
   "learningFocus": [
     "Identify producers and consumers of familiar goods and services.",
@@ -19,31 +19,8 @@
   ],
   "adultGuidance": "Talk through each page together and let your child answer by saying, pointing, or drawing. Ask who makes things, who uses them, and what a family needs and wants. Try a small play money trade at home, and praise thoughtful choices and reasons, not one right answer.",
   "resourceType": "worksheet-pack",
-  "textbook": {
-    "subtitle": "Makers, Helpers, Choices, and Trade",
-    "publisherContract": "textbook-generator/content/how-we-get-what-we-need-or-want-textbook.json",
-    "pages": [
-      {"label": "Cover"},
-      {"label": "Things We Need, Things We Want"},
-      {"label": "Makers and Helpers"},
-      {"label": "People Who Use Things"},
-      {"label": "This Family Uses Goods"},
-      {"label": "This Family Uses Services"},
-      {"label": "Not Enough for Everything"},
-      {"label": "We Make a Choice"},
-      {"label": "Let's Trade!"},
-      {"label": "Money Helps Us Trade"},
-      {"label": "Work Helps Us Earn"},
-      {"label": "Now You Know"}
-    ],
-    "assets": {
-      "bundlePdf": "textbooks/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-textbook.pdf",
-      "pagePdfDirectory": "textbooks/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-textbook",
-      "previewDirectory": "thumbnails/grade-1/social-studies/economics/how-we-get-what-we-need-or-want-textbook",
-      "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
-    }
-  },
   "relatedResources": [
+    "how-we-get-what-we-need-or-want-textbook",
     "coins-and-money"
   ],
   "taxonomy": {
@@ -81,8 +58,8 @@
     }
   },
   "seo": {
-    "title": "How Do We Get What We Need or Want? Worksheets | Learning Made Simple",
-    "description": "Read a Grade 1 economics mini-textbook, then practice producers, consumers, goods, services, choices, trade, jobs, and money."
+    "title": "How Do We Get What We Need or Want? Practice | Learning Made Simple",
+    "description": "Practice Grade 1 economics ideas about producers, consumers, goods, services, choices, trade, jobs, and money."
   },
   "source": {
     "type": "approved-bundle",
@@ -91,7 +68,7 @@
   },
   "ordering": {
     "catalog": 178,
-    "withinTopic": 1
+    "withinTopic": 2
   },
   "legacy": {
     "previewHref": "resource-preview.html?resource=how-we-get-what-we-need-or-want",

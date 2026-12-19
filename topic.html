@@ -13,7 +13,7 @@
     <meta name="robots" content="noindex,follow">
     <link rel="stylesheet" href="style.css">
     <script src="nav.js" defer></script>
-    <script src="directory.js?v=84" defer></script>
+    <script src="directory.js?v=85" defer></script>
     <title>Preschool Learning Topic | Learning Made Simple</title>
 </head>
 <body>
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("meta").textContent = `${grade} • ${subject}`;
     document.getElementById("topic").textContent = topic;
     document.getElementById("grade-link").href = grade === "Preschool" ? "preschool.html" : grade === "Kindergarten" ? "kindergarten.html" : grade === "Grade 1" ? "grade-1.html" : "grade-2.html";
-    document.getElementById("subject-link").href = subject === "Math" ? "math.html" : subject === "Reading & Language" ? "reading.html" : subject === "Communication & Life Skills" ? "communication.html" : subject === "Science & Discovery" ? "science.html" : "thinking-world.html";
+    document.getElementById("subject-link").href = subject === "Math" ? "math.html" : subject === "Reading & Language" ? "reading.html" : subject === "Communication & Life Skills" ? "communication.html" : subject === "Science & Discovery" ? "science.html" : subject === "Social Studies" ? "social-studies.html" : "thinking-world.html";
     const requestedTopics = grade === "Grade 1" && subject === "Science & Discovery" && topic === "Plants & Animals"
         ? ["Plants", "Animals"]
         : [topic];
@@ -65,9 +65,12 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector('meta[name="robots"]').content = "noindex,follow";
         return;
     }
-    const mixedScienceResources = subject === "Science & Discovery" && resources.some((resource) => resource.resourceType === "mini-textbook");
-    document.getElementById("topic-description").textContent = mixedScienceResources
-        ? "Explore science mini-textbooks and printable practice worksheets."
+    resources.sort((left, right) => left.topicOrder - right.topicOrder);
+    const mixedLearningResources = resources.some((resource) => resource.resourceType === "mini-textbook");
+    document.getElementById("topic-description").textContent = mixedLearningResources
+        ? subject === "Science & Discovery"
+            ? "Explore science mini-textbooks and printable practice worksheets."
+            : "Explore social studies mini-textbooks and printable practice worksheets."
         : "Choose a printable worksheet pack.";
     document.getElementById("topic-list").innerHTML = resources.map((resource) => {
         const isTextbook = resource.resourceType === "mini-textbook";

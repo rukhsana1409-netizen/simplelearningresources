@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "maps-around-our-town-practice",
+  "status": "published",
+  "routing": {"slug": "maps-around-our-town-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-18", "updatedAt": "2026-12-18"},
+  "title": "Maps Around Our Town Practice",
+  "description": "Five Grade 1 social studies worksheets for practicing town map keys, relative locations, routes, turns, and adding a place to a map.",
+  "learningFocus": [
+    "Use a map key to identify familiar town places and landmarks.",
+    "Describe locations with words such as near, next to, and across from.",
+    "Trace and describe routes using direction and turn words."
+  ],
+  "adultGuidance": "Read each map key together before beginning. Ask your child to point to the starting place, trace each route with a finger, and say the direction or turn aloud. Accept pointing and spoken answers before writing, and connect the maps to familiar places in your own community.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["maps-around-our-town"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["maps-around-our-town-practice"]},
+  "keywords": ["Grade 1 town map worksheets", "map key practice", "location words worksheet", "routes and turns map practice"],
+  "pages": [
+    {"label": "Read the Key"},
+    {"label": "Near, Next To, and Across From"},
+    {"label": "Trace the Route"},
+    {"label": "Tell the Turns"},
+    {"label": "Add a Place"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/social-studies/maps-around-our-town/maps-around-our-town-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/social-studies/maps-around-our-town/maps-around-our-town-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/social-studies/maps-around-our-town/maps-around-our-town-practice",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/maps-around-our-town-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Maps Around Our Town Practice Worksheets | Learning Made Simple",
+    "description": "Five free Grade 1 social studies worksheets about town map keys, locations, routes, turns, and landmarks."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "worksheet-generator/content/maps-around-our-town-practice.json", "generatorConfig": null},
+  "ordering": {"catalog": 181, "withinTopic": 2},
+  "legacy": {"previewHref": "resource-preview.html?resource=maps-around-our-town-practice", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
+}

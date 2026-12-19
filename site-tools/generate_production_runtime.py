@@ -55,6 +55,7 @@ def resource_line(resource: dict, indexes: dict) -> str:
         f"pdfPath:{js_string(assets['bundlePdf'])}",
         f"thumbnailPath:{js_string(assets['previewDirectory'] + '/page-01.png')}",
         f"pageCount:{len(resource['pages'])}",
+        f"topicOrder:{resource['ordering']['withinTopic']}",
     ))
     labels = [page.get("label") for page in resource["pages"]]
     if any(labels):

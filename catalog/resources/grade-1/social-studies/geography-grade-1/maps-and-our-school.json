@@ -5,60 +5,42 @@
   "routing": {"slug": "maps-and-our-school", "aliases": []},
   "publication": {"publishedAt": "2026-12-18", "updatedAt": "2026-12-18"},
   "title": "Maps and Our School",
-  "description": "Read a 12-page Grade 1 social studies mini-textbook, then practice looking from above, using map keys, describing locations, and following routes at school.",
+  "description": "A 12-page Grade 1 social studies mini-textbook about looking from above, map symbols and keys, school regions, location words, and routes.",
   "learningFocus": [
     "Explain that a map shows a place from above and uses symbols and a key.",
     "Use location words to describe where places and objects are.",
     "Follow and describe a simple route through a familiar school setting."
   ],
   "adultGuidance": "Read the book together, pausing to compare each real place with its map. Ask your child to point to symbols in the key and use words such as next to, between, behind, and near. On the practice pages, encourage pointing and talking before writing, then trace each route with a finger.",
-  "resourceType": "worksheet-pack",
-  "textbook": {
-    "subtitle": "Looking from Above, Finding Our Way",
-    "publisherContract": "textbook-generator/content/maps-and-our-school-textbook.json",
-    "pages": [
-      {"label": "Cover"},
-      {"label": "What Is a Map?"},
-      {"label": "Looking from Above"},
-      {"label": "Symbols and a Key"},
-      {"label": "Places Where We Learn and Eat"},
-      {"label": "Places Where We Play and Get Help"},
-      {"label": "Where Is It?"},
-      {"label": "Natural or Made by People?"},
-      {"label": "Reading Our School Map"},
-      {"label": "Follow the Route"},
-      {"label": "Tell the Way"},
-      {"label": "Now You Know"}
-    ],
-    "assets": {
-      "bundlePdf": "textbooks/grade-1/social-studies/maps-and-our-school/maps-and-our-school-textbook.pdf",
-      "pagePdfDirectory": "textbooks/grade-1/social-studies/maps-and-our-school/maps-and-our-school-textbook",
-      "previewDirectory": "thumbnails/grade-1/social-studies/geography/maps-and-our-school-textbook",
-      "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
-    }
-  },
-  "relatedResources": ["maps-around-our-town"],
+  "resourceType": "mini-textbook",
+  "relatedResources": ["maps-and-our-school-practice"],
   "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["maps-and-our-school"]},
   "keywords": ["Grade 1 school maps", "looking from above worksheet", "map symbols and key", "school route directions"],
   "pages": [
-    {"label": "Our Classroom from Above"},
-    {"label": "Places in Our School"},
-    {"label": "Between, Next To, and Behind"},
-    {"label": "Natural or Made by People"},
-    {"label": "Show the Way"}
+    {"label": "Cover"},
+    {"label": "What Is a Map?"},
+    {"label": "Looking from Above"},
+    {"label": "Symbols and a Key"},
+    {"label": "Places Where We Learn and Eat"},
+    {"label": "Places Where We Play and Get Help"},
+    {"label": "Where Is It?"},
+    {"label": "Natural or Made by People?"},
+    {"label": "Reading Our School Map"},
+    {"label": "Follow the Route"},
+    {"label": "Tell the Way"},
+    {"label": "Now You Know"}
   ],
   "assets": {
-    "bundlePdf": "worksheets/grade-1/social-studies/maps-and-our-school/maps-and-our-school.pdf",
-    "answerKeyPdf": "worksheets/grade-1/social-studies/maps-and-our-school/maps-and-our-school-parent-guide.pdf",
-    "pagePdfDirectory": "worksheets/grade-1/social-studies/maps-and-our-school/maps-and-our-school",
-    "previewDirectory": "thumbnails/grade-1/social-studies/geography/maps-and-our-school",
+    "bundlePdf": "textbooks/grade-1/social-studies/maps-and-our-school/maps-and-our-school-textbook.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/social-studies/maps-and-our-school/maps-and-our-school-textbook",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/maps-and-our-school-textbook",
     "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
   },
   "seo": {
-    "title": "Maps and Our School Book and Worksheets | Learning Made Simple",
-    "description": "Read a Grade 1 school maps mini-textbook and practice looking from above, map keys, location words, and routes."
+    "title": "Maps and Our School Mini-Textbook | Learning Made Simple",
+    "description": "Read a free 12-page Grade 1 social studies mini-textbook about school maps, symbols, keys, locations, and routes."
   },
-  "source": {"type": "approved-bundle", "publisherContract": "worksheet-generator/content/maps-and-our-school.json", "generatorConfig": null},
-  "ordering": {"catalog": 180, "withinTopic": 1},
+  "source": {"type": "approved-bundle", "publisherContract": "textbook-generator/content/maps-and-our-school-textbook.json", "generatorConfig": null},
+  "ordering": {"catalog": 180, "withinTopic": 3},
   "legacy": {"previewHref": "resource-preview.html?resource=maps-and-our-school", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
 }

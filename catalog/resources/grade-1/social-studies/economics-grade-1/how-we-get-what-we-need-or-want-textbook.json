@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "id": "how-we-get-what-we-need-or-want-textbook",
+  "status": "published",
+  "routing": {"slug": "how-we-get-what-we-need-or-want-textbook", "aliases": []},
+  "publication": {"publishedAt": "2026-12-18", "updatedAt": "2026-12-18"},
+  "title": "How Do We Get What We Need or Want?",
+  "description": "A 12-page Grade 1 social studies mini-textbook about needs and wants, producers and consumers, goods and services, choices, trade, money, and work.",
+  "learningFocus": [
+    "Identify producers and consumers of familiar goods and services.",
+    "Explain how limited resources lead people to make choices about needs and wants.",
+    "Explore voluntary trade, money, jobs, and earning income through age-appropriate examples."
+  ],
+  "adultGuidance": "Read one or two pages at a time and connect each idea to familiar family and community examples. Ask who makes a good, who provides a service, and why people sometimes must choose. Use the final pages to talk about trade, money, work, and earning in simple, everyday language.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["how-we-get-what-we-need-or-want"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "economics-grade-1", "skills": ["how-we-get-what-we-need-or-want-book"]},
+  "keywords": ["Grade 1 economics book", "needs and wants for kids", "producers and consumers", "goods services trade and money"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "Things We Need, Things We Want"},
+    {"label": "Makers and Helpers"},
+    {"label": "People Who Use Things"},
+    {"label": "This Family Uses Goods"},
+    {"label": "This Family Uses Services"},
+    {"label": "Not Enough for Everything"},
+    {"label": "We Make a Choice"},
+    {"label": "Let's Trade!"},
+    {"label": "Money Helps Us Trade"},
+    {"label": "Work Helps Us Earn"},
+    {"label": "Now You Know"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-textbook.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/social-studies/how-we-get-what-we-need-or-want/how-we-get-what-we-need-or-want-textbook",
+    "previewDirectory": "thumbnails/grade-1/social-studies/economics/how-we-get-what-we-need-or-want-textbook",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "How Do We Get What We Need or Want? Mini-Textbook",
+    "description": "Read a free 12-page Grade 1 economics mini-textbook about needs, wants, producers, consumers, trade, money, and work."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "textbook-generator/content/how-we-get-what-we-need-or-want-textbook.json", "generatorConfig": null},
+  "ordering": {"catalog": 183, "withinTopic": 1},
+  "legacy": {"previewHref": "resource-preview.html?resource=how-we-get-what-we-need-or-want-textbook", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Economics", "backLabel": "Back to Economics"}
+}
