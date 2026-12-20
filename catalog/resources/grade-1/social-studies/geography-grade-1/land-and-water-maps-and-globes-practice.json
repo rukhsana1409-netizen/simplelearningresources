@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "land-and-water-maps-and-globes-practice",
+  "status": "published",
+  "routing": {"slug": "land-and-water-maps-and-globes-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-19", "updatedAt": "2026-12-19"},
+  "title": "Land and Water on Maps and Globes Practice",
+  "description": "Five Grade 1 social studies worksheets for identifying land and water on maps and globes and practicing islands, lakes, rivers, oceans, and continents.",
+  "learningFocus": [
+    "Identify land and water on maps and globes.",
+    "Recognize islands, lakes, rivers, oceans, and continents.",
+    "Use map and globe clues to compare the same land and water features."
+  ],
+  "adultGuidance": "Read the mini-textbook together before the practice pages. Ask your child to point to land, water, shorelines, islands, rivers, lakes, and oceans on each map or globe. Accept pointing and spoken answers before writing, and compare the same place on the round globe and flat map.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["land-and-water-maps-and-globes"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["land-and-water-maps-and-globes-practice"]},
+  "keywords": ["Grade 1 land and water worksheets", "maps and globes practice", "islands lakes rivers oceans worksheet", "geography practice pack"],
+  "pages": [
+    {"label": "Land or Water?"},
+    {"label": "Land and Water on a Map"},
+    {"label": "Land and Water on a Globe"},
+    {"label": "Match the Words"},
+    {"label": "A New Map and Globe"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/social-studies/land-and-water-maps-and-globes-practice/land-and-water-maps-and-globes-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/social-studies/land-and-water-maps-and-globes-practice/land-and-water-maps-and-globes-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/social-studies/land-and-water-maps-and-globes-practice/land-and-water-maps-and-globes-practice",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/land-and-water-maps-and-globes-practice",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Land and Water on Maps and Globes Practice Worksheets | Learning Made Simple",
+    "description": "Five free Grade 1 social studies worksheets about land, water, maps, globes, islands, lakes, rivers, oceans, and continents."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "worksheet-generator/content/land-and-water-maps-and-globes-practice.json", "generatorConfig": null},
+  "ordering": {"catalog": 185, "withinTopic": 6},
+  "legacy": {"previewHref": "resource-preview.html?resource=land-and-water-maps-and-globes-practice", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
+}

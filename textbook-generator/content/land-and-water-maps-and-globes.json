@@ -1,0 +1,13 @@
+{
+  "title": "Land and Water on Maps and Globes",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "land-and-water-maps-and-globes.pdf",
+  "asset_output": {
+    "resource_id": "land-and-water-maps-and-globes",
+    "expected_page_count": 8,
+    "page_pdf_directory": "textbooks/grade-1/social-studies/land-and-water-maps-and-globes/land-and-water-maps-and-globes",
+    "preview_directory": "thumbnails/grade-1/social-studies/geography/land-and-water-maps-and-globes",
+    "preview_dpi": 300
+  }
+}

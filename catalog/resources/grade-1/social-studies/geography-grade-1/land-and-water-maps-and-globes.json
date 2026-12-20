@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "land-and-water-maps-and-globes",
+  "status": "published",
+  "routing": {"slug": "land-and-water-maps-and-globes", "aliases": []},
+  "publication": {"publishedAt": "2026-12-19", "updatedAt": "2026-12-19"},
+  "title": "Land and Water on Maps and Globes",
+  "description": "An eight-page Grade 1 social studies mini-textbook about land, water, shorelines, globes, flat maps, islands, continents, rivers, lakes, and oceans.",
+  "learningFocus": [
+    "Distinguish land from water and identify a shoreline.",
+    "Compare how the same places appear on a round globe and a flat map.",
+    "Identify islands, continents, rivers, lakes, and oceans using map clues."
+  ],
+  "adultGuidance": "Read the mini-textbook together and pause to point to land, water, and shorelines. Compare the same place on the round globe and flat map. Ask your child to explain how an island, lake, river, ocean, and continent are different, and welcome pointing or spoken answers.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["land-and-water-maps-and-globes-practice"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["land-and-water-maps-and-globes-book"]},
+  "keywords": ["Grade 1 land and water book", "maps and globes for kids", "islands lakes rivers oceans", "geography mini-textbook"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "Where Land Meets Water"},
+    {"label": "Looking at a Globe"},
+    {"label": "Reading a Flat Map"},
+    {"label": "Island and Continent"},
+    {"label": "River, Lake, and Ocean"},
+    {"label": "The Same Place, Two Ways"},
+    {"label": "Use Your Map Clues"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/social-studies/land-and-water-maps-and-globes/land-and-water-maps-and-globes.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/social-studies/land-and-water-maps-and-globes/land-and-water-maps-and-globes",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/land-and-water-maps-and-globes",
+    "preview": {"width": 2550, "height": 3300, "dpi": 300, "format": "png"}
+  },
+  "seo": {
+    "title": "Land and Water on Maps and Globes Mini-Textbook | Learning Made Simple",
+    "description": "Read a free eight-page Grade 1 social studies mini-textbook about land, water, maps, globes, islands, lakes, rivers, and oceans."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "textbook-generator/content/land-and-water-maps-and-globes.json", "generatorConfig": null},
+  "ordering": {"catalog": 184, "withinTopic": 5},
+  "legacy": {"previewHref": "resource-preview.html?resource=land-and-water-maps-and-globes", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
+}

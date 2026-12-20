@@ -1,0 +1,14 @@
+{
+  "title": "Land and Water on Maps and Globes Practice",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "land-and-water-maps-and-globes-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/social-studies/land-and-water-maps-and-globes-practice/land-and-water-maps-and-globes-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "land-and-water-maps-and-globes-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/social-studies/land-and-water-maps-and-globes-practice/land-and-water-maps-and-globes-practice",
+    "preview_directory": "thumbnails/grade-1/social-studies/geography/land-and-water-maps-and-globes-practice",
+    "preview_dpi": 300
+  }
+}

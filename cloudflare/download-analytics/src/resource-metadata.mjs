@@ -2723,5 +2723,38 @@ export const RESOURCE_METADATA = Object.freeze({
       "Work Helps Us Earn",
       "Now You Know"
     ]
+  },
+  "land-and-water-maps-and-globes": {
+    "title": "Land and Water on Maps and Globes",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "Where Land Meets Water",
+      "Looking at a Globe",
+      "Reading a Flat Map",
+      "Island and Continent",
+      "River, Lake, and Ocean",
+      "The Same Place, Two Ways",
+      "Use Your Map Clues"
+    ]
+  },
+  "land-and-water-maps-and-globes-practice": {
+    "title": "Land and Water on Maps and Globes Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "Land or Water?",
+      "Land and Water on a Map",
+      "Land and Water on a Globe",
+      "Match the Words",
+      "A New Map and Globe"
+    ]
   }
 });
