@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "weather-and-seasons-change-our-day-practice",
+  "status": "published",
+  "routing": {"slug": "weather-and-seasons-change-our-day-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-22", "updatedAt": "2026-12-22"},
+  "title": "Weather and Seasons Change Our Day Practice",
+  "description": "Five Grade 1 social studies worksheets about choosing clothing and plans for weather, matching seasonal activities, and explaining how people respond to change.",
+  "learningFocus": [
+    "Choose helpful clothing and items for different weather conditions.",
+    "Match activities and plans to seasons and changing weather.",
+    "Explain whether people changed what they did or changed a place."
+  ],
+  "adultGuidance": "Read the mini-textbook first, then complete the practice pages together. Invite your child to point, circle, match, or explain answers aloud before writing. Ask what changed in the weather or season, what the people changed, and why that choice was safer or more useful.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["weather-and-seasons-change-our-day"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "geography-grade-1", "skills": ["weather-and-seasons-change-our-day-practice"]},
+  "keywords": ["Grade 1 weather worksheets", "seasons practice", "weather clothing activities", "geography practice pack"],
+  "pages": [
+    {"label": "What Would You Wear or Bring?"},
+    {"label": "Change the Plan"},
+    {"label": "Same Park, Four Seasons"},
+    {"label": "Change What We Do or Change the Place?"},
+    {"label": "Tell About a Rainy Market"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/social-studies/weather-and-seasons-change-our-day-practice/weather-and-seasons-change-our-day-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/social-studies/weather-and-seasons-change-our-day-practice/weather-and-seasons-change-our-day-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/social-studies/weather-and-seasons-change-our-day-practice/weather-and-seasons-change-our-day-practice",
+    "previewDirectory": "thumbnails/grade-1/social-studies/geography/weather-and-seasons-change-our-day-practice",
+    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}
+  },
+  "seo": {
+    "title": "Weather and Seasons Change Our Day Practice Worksheets | Learning Made Simple",
+    "description": "Five free Grade 1 social studies worksheets about weather, seasons, clothing, activities, plans, and how people respond to change."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "worksheet-generator/content/weather-and-seasons-change-our-day-practice.json", "generatorConfig": null},
+  "ordering": {"catalog": 187, "withinTopic": 8},
+  "legacy": {"previewHref": "resource-preview.html?resource=weather-and-seasons-change-our-day-practice", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=Geography", "backLabel": "Back to Geography"}
+}

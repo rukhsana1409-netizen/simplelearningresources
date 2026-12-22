@@ -2756,5 +2756,40 @@ export const RESOURCE_METADATA = Object.freeze({
       "Match the Words",
       "A New Map and Globe"
     ]
+  },
+  "weather-and-seasons-change-our-day": {
+    "title": "Weather and Seasons Change Our Day",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "Weather Can Change",
+      "Seasons Change Slowly",
+      "Dress for the Day",
+      "Plans Can Change",
+      "Play Changes with the Seasons",
+      "Getting There Can Change",
+      "One Rainy Market, Two Changes",
+      "We Change the Place",
+      "Weather and Seasons Change What We Do"
+    ]
+  },
+  "weather-and-seasons-change-our-day-practice": {
+    "title": "Weather and Seasons Change Our Day Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "geography-grade-1"
+    },
+    "pages": [
+      "What Would You Wear or Bring?",
+      "Change the Plan",
+      "Same Park, Four Seasons",
+      "Change What We Do or Change the Place?",
+      "Tell About a Rainy Market"
+    ]
   }
 });

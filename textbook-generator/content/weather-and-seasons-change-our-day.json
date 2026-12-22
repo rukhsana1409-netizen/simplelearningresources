@@ -1,0 +1,13 @@
+{
+  "title": "Weather and Seasons Change Our Day",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "weather-and-seasons-change-our-day.pdf",
+  "asset_output": {
+    "resource_id": "weather-and-seasons-change-our-day",
+    "expected_page_count": 10,
+    "page_pdf_directory": "textbooks/grade-1/social-studies/weather-and-seasons-change-our-day/weather-and-seasons-change-our-day",
+    "preview_directory": "thumbnails/grade-1/social-studies/geography/weather-and-seasons-change-our-day",
+    "preview_dpi": 144
+  }
+}
