@@ -17,7 +17,7 @@ class AboutCreatorTests(unittest.TestCase):
 
     def test_about_page_contains_approved_creator_content(self) -> None:
         self.assertIn('id="meet-the-creator"', self.about)
-        self.assertIn("Hi, I'm Rukhsana Parveen, the mom behind Learning Made Simple!", self.about)
+        self.assertIn("Hi, I'm Rukhsana, the mom behind Learning Made Simple!", self.about)
         self.assertIn("How Our Resources Are Created", self.about)
         self.assertIn("background in software engineering and quality assurance", self.about)
         self.assertIn("guided by Michigan's academic standards", self.about)
