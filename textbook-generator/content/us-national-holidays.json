@@ -1,0 +1,13 @@
+{
+  "title": "U.S. National Holidays",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "us-national-holidays.pdf",
+  "asset_output": {
+    "resource_id": "us-national-holidays",
+    "expected_page_count": 8,
+    "page_pdf_directory": "textbooks/grade-1/social-studies/us-national-holidays/us-national-holidays",
+    "preview_directory": "thumbnails/grade-1/social-studies/history/us-national-holidays",
+    "preview_dpi": 144
+  }
+}

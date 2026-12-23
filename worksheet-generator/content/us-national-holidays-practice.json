@@ -1,0 +1,14 @@
+{
+  "title": "U.S. National Holidays Practice",
+  "grade": "Grade 1",
+  "subject": "Social Studies",
+  "filename": "us-national-holidays-practice.pdf",
+  "answer_key_pdf": "worksheets/grade-1/social-studies/us-national-holidays-practice/us-national-holidays-parent-guide.pdf",
+  "asset_output": {
+    "resource_id": "us-national-holidays-practice",
+    "expected_page_count": 5,
+    "page_pdf_directory": "worksheets/grade-1/social-studies/us-national-holidays-practice/us-national-holidays-practice",
+    "preview_directory": "thumbnails/grade-1/social-studies/history/us-national-holidays-practice",
+    "preview_dpi": 144
+  }
+}

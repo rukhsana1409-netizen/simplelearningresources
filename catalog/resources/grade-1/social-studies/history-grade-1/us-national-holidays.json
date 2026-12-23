@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "us-national-holidays",
+  "status": "published",
+  "routing": {"slug": "us-national-holidays", "aliases": []},
+  "publication": {"publishedAt": "2026-12-23", "updatedAt": "2026-12-23"},
+  "title": "U.S. National Holidays",
+  "description": "An eight-page Grade 1 social studies mini-textbook about national holidays that help people remember important events and honor important people.",
+  "learningFocus": [
+    "Explain why people observe national holidays.",
+    "Connect selected holidays with the people or events they honor or remember.",
+    "Compare ways communities remember, celebrate, honor, and help others."
+  ],
+  "adultGuidance": "Read one or two pages at a time and ask who or what each holiday helps people remember or honor. Talk about the pictures and connect the holidays to familiar family or community experiences. Keep difficult history simple and honest, and welcome pointing or spoken answers before writing.",
+  "resourceType": "mini-textbook",
+  "relatedResources": ["us-national-holidays-practice"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "history-grade-1", "skills": ["us-national-holidays-book"]},
+  "keywords": ["Grade 1 national holidays book", "U.S. holidays for kids", "national holiday history", "social studies mini-textbook"],
+  "pages": [
+    {"label": "Cover"},
+    {"label": "Why We Have National Holidays"},
+    {"label": "Thanksgiving"},
+    {"label": "Two Freedom Days"},
+    {"label": "Remember and Thank"},
+    {"label": "Martin Luther King Jr. Day"},
+    {"label": "Presidents Day and Labor Day"},
+    {"label": "Holidays We Learned About"}
+  ],
+  "assets": {
+    "bundlePdf": "textbooks/grade-1/social-studies/us-national-holidays/us-national-holidays.pdf",
+    "pagePdfDirectory": "textbooks/grade-1/social-studies/us-national-holidays/us-national-holidays",
+    "previewDirectory": "thumbnails/grade-1/social-studies/history/us-national-holidays",
+    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}
+  },
+  "seo": {
+    "title": "U.S. National Holidays Mini-Textbook | Learning Made Simple",
+    "description": "Read a free eight-page Grade 1 social studies mini-textbook about why people observe U.S. national holidays."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "textbook-generator/content/us-national-holidays.json", "generatorConfig": null},
+  "ordering": {"catalog": 188, "withinTopic": 1},
+  "legacy": {"previewHref": "resource-preview.html?resource=us-national-holidays", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=History", "backLabel": "Back to History"}
+}

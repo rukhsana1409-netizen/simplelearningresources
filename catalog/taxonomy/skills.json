@@ -1414,5 +1414,21 @@
     "order": 8,
     "subject": "social-studies",
     "topic": "geography-grade-1"
+  },
+  {
+    "grade": "grade-1",
+    "id": "us-national-holidays-book",
+    "label": "U.S. National Holidays: Learn",
+    "order": 1,
+    "subject": "social-studies",
+    "topic": "history-grade-1"
+  },
+  {
+    "grade": "grade-1",
+    "id": "us-national-holidays-practice",
+    "label": "U.S. National Holidays: Practice",
+    "order": 2,
+    "subject": "social-studies",
+    "topic": "history-grade-1"
   }
 ]

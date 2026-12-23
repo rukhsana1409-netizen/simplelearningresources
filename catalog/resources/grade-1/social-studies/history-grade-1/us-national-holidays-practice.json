@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "us-national-holidays-practice",
+  "status": "published",
+  "routing": {"slug": "us-national-holidays-practice", "aliases": []},
+  "publication": {"publishedAt": "2026-12-23", "updatedAt": "2026-12-23"},
+  "title": "U.S. National Holidays Practice",
+  "description": "Five Grade 1 social studies worksheets for matching national holidays, explaining why they are observed, comparing remembrance days, and using picture clues.",
+  "learningFocus": [
+    "Match selected national holidays with familiar pictures and purposes.",
+    "Explain who or what a holiday helps people remember or honor.",
+    "Compare holidays using evidence from words and pictures."
+  ],
+  "adultGuidance": "Read the mini-textbook first, then complete the practice pages together. Ask who or what each holiday helps people remember or honor. Let your child point, match, circle, draw, or explain answers aloud before writing, and accept different family traditions while keeping the history accurate.",
+  "resourceType": "worksheet-pack",
+  "relatedResources": ["us-national-holidays"],
+  "taxonomy": {"grade": "grade-1", "subject": "social-studies", "topic": "history-grade-1", "skills": ["us-national-holidays-practice"]},
+  "keywords": ["Grade 1 national holidays worksheets", "U.S. holidays practice", "holiday matching worksheet", "social studies practice pack"],
+  "pages": [
+    {"label": "Match the Holiday"},
+    {"label": "Why Do We Observe It?"},
+    {"label": "Which Holiday Fits the Clue?"},
+    {"label": "How Are They Alike and Different?"},
+    {"label": "Tell About This Holiday"}
+  ],
+  "assets": {
+    "bundlePdf": "worksheets/grade-1/social-studies/us-national-holidays-practice/us-national-holidays-practice.pdf",
+    "answerKeyPdf": "worksheets/grade-1/social-studies/us-national-holidays-practice/us-national-holidays-parent-guide.pdf",
+    "pagePdfDirectory": "worksheets/grade-1/social-studies/us-national-holidays-practice/us-national-holidays-practice",
+    "previewDirectory": "thumbnails/grade-1/social-studies/history/us-national-holidays-practice",
+    "preview": {"width": 1224, "height": 1584, "dpi": 144, "format": "png"}
+  },
+  "seo": {
+    "title": "U.S. National Holidays Practice Worksheets | Learning Made Simple",
+    "description": "Five free Grade 1 social studies worksheets about U.S. national holidays, remembrance, honor, and historical meaning."
+  },
+  "source": {"type": "approved-bundle", "publisherContract": "worksheet-generator/content/us-national-holidays-practice.json", "generatorConfig": null},
+  "ordering": {"catalog": 189, "withinTopic": 2},
+  "legacy": {"previewHref": "resource-preview.html?resource=us-national-holidays-practice", "backHref": "topic.html?grade=Grade%201&subject=Social%20Studies&topic=History", "backLabel": "Back to History"}
+}

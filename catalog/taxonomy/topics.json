@@ -971,5 +971,12 @@
     "grade": "grade-1",
     "subject": "social-studies",
     "order": 1
+  },
+  {
+    "id": "history-grade-1",
+    "label": "History",
+    "grade": "grade-1",
+    "subject": "social-studies",
+    "order": 3
   }
 ]

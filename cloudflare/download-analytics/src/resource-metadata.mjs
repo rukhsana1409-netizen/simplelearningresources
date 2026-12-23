@@ -2791,5 +2791,38 @@ export const RESOURCE_METADATA = Object.freeze({
       "Change What We Do or Change the Place?",
       "Tell About a Rainy Market"
     ]
+  },
+  "us-national-holidays": {
+    "title": "U.S. National Holidays",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "history-grade-1"
+    },
+    "pages": [
+      "Cover",
+      "Why We Have National Holidays",
+      "Thanksgiving",
+      "Two Freedom Days",
+      "Remember and Thank",
+      "Martin Luther King Jr. Day",
+      "Presidents Day and Labor Day",
+      "Holidays We Learned About"
+    ]
+  },
+  "us-national-holidays-practice": {
+    "title": "U.S. National Holidays Practice",
+    "taxonomy": {
+      "grade": "grade-1",
+      "subject": "social-studies",
+      "topic": "history-grade-1"
+    },
+    "pages": [
+      "Match the Holiday",
+      "Why Do We Observe It?",
+      "Which Holiday Fits the Clue?",
+      "How Are They Alike and Different?",
+      "Tell About This Holiday"
+    ]
   }
 });
